@@ -7,6 +7,10 @@ description: 常用工具、项目与课题组链接整理
 
 ## 科研工具
 
+### [科研手记]({{ '/tools/research-desk/' | relative_url }})
+
+按栏目浏览、搜索和收藏科研推送。收藏仅保存在当前浏览器。
+
 ### [AutoVASP Configurator]({{ '/tools/autovasp/' | relative_url }})
 
 图形化配置 AutoVASP 的全部设置变量与高对称路径，支持常用计算模板、参数帮助、实时脚本预览、复制与下载。

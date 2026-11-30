@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 370" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#142656"/><stop offset="0.58" stop-color="#254b86"/><stop offset="1" stop-color="#18254f"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#76a2df" stop-opacity=".32"/><stop offset="1" stop-color="#6069c7" stop-opacity="0"/></radialGradient>
+    <linearGradient id="upper" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#99c0ef" stop-opacity=".22"/><stop offset="1" stop-color="#a9c8ef" stop-opacity=".05"/></linearGradient>
+    <linearGradient id="lower" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#aeaeee" stop-opacity=".05"/><stop offset="1" stop-color="#abace5" stop-opacity=".19"/></linearGradient>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#d7e3fa" stroke-opacity=".09"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h660v370H0z"/>
+  <path fill="url(#grid)" d="M0 0h660v370H0z"/>
+  <ellipse cx="410" cy="178" rx="248" ry="171" fill="url(#halo)"/>
+  <g font-family="ui-monospace, Menlo, monospace" fill="#d8e9ff">
+    <text x="35" y="53" font-size="13" letter-spacing="2.5">MODE CROSSING</text>
+    <text x="35" y="87" font-size="11" opacity=".7" letter-spacing="1.7">FIG. 01</text>
+    <path d="M35 66h119" stroke="#9cb9ec" stroke-opacity=".55" />
+    <text x="35" y="323" font-size="11" opacity=".76" letter-spacing="1.6">SCHEMATIC / NOT TO SCALE</text>
+  </g>
+  <g transform="translate(409 181) rotate(-13)">
+    <g fill="none" stroke="#d6e0fa" stroke-width="1.15" opacity=".37" stroke-dasharray="4 5">
+      <path d="M0-148v300M-175 0h362M-82 49l172-99"/>
+    </g>
+    <g stroke="#9ed5fd" stroke-width="1.4">
+      <path d="M0 0-116-102a116 31 0 0 1 232 0Z" fill="url(#upper)"/>
+      <ellipse cy="-102" rx="116" ry="31" fill="none"/>
+      <path d="M-90-80C-59-60 58-60 90-80 M-65-57C-46-43 45-43 65-57 M-40-35C-30-25 29-25 40-35 M-20-17C-14-13 14-13 20-17 M-65-111 0 0l65-111" fill="none" opacity=".58"/>
+    </g>
+    <g stroke="#bbbef8" stroke-width="1.4">
+      <path d="M0 0 116 102a116 31 0 0 1-232 0Z" fill="url(#lower)"/>
+      <ellipse cy="102" rx="116" ry="31" fill="none"/>
+      <path d="M-90 80C-59 101 58 101 90 80 M-65 57C-46 71 45 71 65 57 M-40 35C-30 46 29 46 40 35 M-20 17C-14 22 14 22 20 17 M-63 118 0 0l63 118" fill="none" opacity=".56"/>
+    </g>
+    <circle r="15" fill="none" stroke="#ffe0ae" stroke-opacity=".44"/>
+    <circle r="6" fill="#ffe3b2"/>
+  </g>
+  <g fill="none" stroke="#ffe0ae" stroke-opacity=".63"><path d="M408 181h43l46-31h55"/><circle cx="552" cy="150" r="3"/></g>
+  <text x="503" y="139" font-family="ui-monospace, Menlo, monospace" fill="#ffe3b2" font-size="12" letter-spacing="1.2">WEYL POINT</text>
+</svg>

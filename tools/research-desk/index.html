@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="desk.css">
+  <script src="articles.js" defer></script>
+  <script src="desk.js" defer></script>
+  <meta name="description" content="浏览科研推送、离线阅读并收藏研究笔记。">
+  <title>科研手记 · Hwei’s Signals</title>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 5C9 3.4 6 3.4 2.5 4.6V20c3.5-1.2 6.5-1.2 9.5.4 3-1.6 6-1.6 9.5-.4V4.6C18 3.4 15 3.4 12 5Zm0 0v15.4"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M6.5 15.8v-7l5.5-2 5.5 2v7l-5.5-1.7-5.5 1.7Zm5.5-9v7.3"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M3 4h18v13H10l-5 4v-4H3z"/><path d="M7.5 10.5h.1m4.4 0h.1m4.4 0h.1" stroke-width="2.55"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="4.2"/><path d="M3 22a9 8 0 0 1 18 0"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.9 5.9 6.6.9-4.8 4.6 1.2 6.6-5.9-3.1-5.9 3.1 1.2-6.6-4.8-4.6 6.6-.9Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="6.4"/><path d="m15.2 15.2 4.7 4.7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.1"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M6 12h12"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4h4"/></symbol>
+  </svg>
+  <div class="shell">
+    <div class="site-bar"><a href="../../">Hwei’s Signals</a><span aria-hidden="true">/</span><span>科研手记</span></div>
+    <noscript><p class="empty">开启 JavaScript 后，才能搜索、阅读和收藏。</p></noscript>
+    <main id="workspace">
+      <section id="feed" class="panel feed-panel" aria-labelledby="feed-title" hidden>
+        <header class="blue-header"><h1 id="feed-title" tabindex="-1">科研推送</h1></header>
+        <div class="category-bar">
+          <div class="categories" aria-label="科研栏目">
+            <button type="button" data-category="all" aria-pressed="true">推荐</button>
+            <button type="button" data-category="paper" aria-pressed="false">论文解读</button>
+            <button type="button" data-category="note" aria-pressed="false">研究笔记</button>
+            <button type="button" data-category="event" aria-pressed="false">学术动态</button>
+          </div>
+          <button type="button" class="icon-button" id="search-open" aria-label="搜索科研推送" aria-expanded="false" aria-controls="search-row"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></button>
+        </div>
+        <div class="search-row" id="search-row" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+          <input type="search" id="search-input" placeholder="搜索本地文章" aria-label="搜索本地文章">
+          <button type="button" id="search-close" class="icon-button" aria-label="关闭搜索"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+        <div id="feed-entries"></div>
+        <p class="empty" id="feed-empty" hidden></p>
+      </section>
+
+      <section id="services" class="panel subpanel" aria-labelledby="services-title" hidden>
+        <header class="plain-header"><h1 id="services-title" tabindex="-1">服务</h1></header>
+        <div class="sub-content"><div class="shortcut-card">
+          <button type="button" data-tab="feed"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>科研推送</button>
+          <button type="button" data-search><svg class="icon" aria-hidden="true"><use href="#search"/></svg>本地搜索</button>
+          <button type="button" data-tab="library"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>我的收藏</button>
+          <button type="button" data-about><svg class="icon" aria-hidden="true"><use href="#info"/></svg>离线模式</button>
+        </div></div>
+      </section>
+
+      <section id="home" class="panel home-panel" aria-labelledby="home-title">
+        <div class="home-hero">
+          <h1 id="home-title" class="visually-hidden" tabindex="-1">科研手记</h1>
+          <div class="home-top">
+            <button type="button" class="home-avatar icon-button" data-tab="library" aria-label="我的"><svg class="icon" aria-hidden="true"><use href="#user"/></svg></button>
+            <div class="home-search"><button type="button" data-search><svg class="icon" aria-hidden="true"><use href="#search"/></svg>搜索</button><button type="button" data-about aria-label="离线模式"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg></button></div>
+          </div>
+          <div class="hero-shortcuts">
+            <button type="button" data-tab="feed"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>科研推送</button>
+            <button type="button" data-tab="library"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>我的收藏</button>
+            <button type="button" data-tab="services"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>本地服务</button>
+            <button type="button" data-tab="messages"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>消息</button>
+          </div>
+        </div>
+        <div class="home-body">
+          <button class="home-banner" id="home-article" type="button"><img id="home-article-cover" alt=""><span>科研推送</span><strong id="home-article-title"></strong><span>查看示例 <span aria-hidden="true">›</span></span></button>
+          <div class="shortcut-card">
+            <button type="button" data-tab="feed"><svg class="icon" aria-hidden="true"><use href="#note"/></svg>推送</button>
+            <button type="button" data-search><svg class="icon" aria-hidden="true"><use href="#search"/></svg>搜索</button>
+            <button type="button" data-tab="library"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>收藏</button>
+            <button type="button" data-about><svg class="icon" aria-hidden="true"><use href="#info"/></svg>离线</button>
+            <button type="button" data-tab="services"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>更多</button>
+          </div>
+          <section class="home-reading">
+            <h2>本地阅读</h2>
+            <div id="home-entries"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="messages" class="panel subpanel" aria-labelledby="messages-title" hidden>
+        <header class="plain-header"><h1 id="messages-title" tabindex="-1">消息</h1></header>
+        <div class="sub-content"><p class="empty">暂时没有消息。这个子站不接收在线通知。</p></div>
+      </section>
+
+      <section id="library" class="panel subpanel" aria-labelledby="library-title" hidden>
+        <header class="plain-header"><h1 id="library-title" tabindex="-1">我的</h1><button type="button" class="icon-button" id="offline" data-about aria-label="离线模式"><svg class="icon" aria-hidden="true"><use href="#info"/></svg></button></header>
+        <div class="section-label"><h2>我的收藏</h2><span id="library-count"></span></div>
+        <div id="library-entries"></div>
+        <div class="empty" id="library-empty" hidden>
+          <p>还没有收藏</p>
+          <button type="button" class="text-button" data-tab="feed">去看推送</button>
+        </div>
+      </section>
+
+      <section id="reader" aria-label="文章详情" hidden>
+        <header class="plain-header reader-bar">
+          <button type="button" class="icon-button back" id="reader-back" aria-label="返回"><svg class="icon" aria-hidden="true"><use href="#back"/></svg></button>
+          <span id="reader-label"></span>
+        </header>
+        <article id="story" class="story"></article>
+        <footer class="reader-actions"><span>离线阅读</span><button type="button" class="icon-button save-button" id="reader-save" aria-label="收藏文章" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button></footer>
+      </section>
+    </main>
+
+    <nav id="tabs" class="bottom-nav" aria-label="主导航">
+      <button type="button" data-tab="feed"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span>科研</span></button>
+      <button type="button" data-tab="services"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span>服务</span></button>
+      <button type="button" data-tab="home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg><span>手记</span></button>
+      <button type="button" data-tab="messages"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg><span>消息</span></button>
+      <button type="button" data-tab="library"><svg class="icon" aria-hidden="true"><use href="#user"/></svg><span>我的</span></button>
+    </nav>
+  </div>
+  <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="dialog-header"><h2 id="about-title">离线模式</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form></div>
+    <p>首次打开需要联网。缓存完成后可离线重访。收藏仅保存在这个浏览器，不会上传。</p>
+  </dialog>
+</body>
+</html>
