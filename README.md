@@ -59,6 +59,8 @@ ruby scripts/validate_site_structure.rb
 
 ## 发布研究简报
 
-在 `tools/research-desk/_briefs/` 中复制一篇 Markdown 稿件，保留字段并把文件名和 `slug` 一起改为新的文章标识。用原论文在线发表日填写 `published`。没有合适的封面时，`cover` 留空；有封面时将图片放入 `figures/`，填写路径、替代文本和图注。正文内的图片使用相对于下载稿的 `../figures/文件名`。
+在 `tools/research-desk/_briefs/` 中复制一篇 Markdown 稿件，保留字段并把文件名和 `slug` 一起改为新的文章标识。用原论文在线发表日填写 `published`。标题用陈述句写出受到证据支持的结论。正文依次使用 `## 摘要`、`## 研究背景`、`## 研究内容` 和 `## 结果分析`。摘要只写一个普通文本段落，构建时同时用在文章开头和列表，不必另填 `summary`。旧稿仅有 YAML `summary` 时仍可使用。
+
+没有合适的封面时，`cover` 留空；有封面时将图片放入 `figures/`，填写路径、替代文本和图注。正文内的图片使用相对于下载稿的 `../figures/文件名`。
 
 运行 `bundle exec jekyll serve` 后打开 `/tools/research-desk/`。构建会按日期编排简报，生成可离线阅读的文章索引、原始 Markdown 下载和编辑手册网页。编辑规范保存在 `tools/research-desk/editorial-guide.md`。

@@ -9,7 +9,7 @@ description: 常用工具、项目与课题组链接整理
 
 ### [科研头条 · 研究台]({{ '/tools/research-desk/' | relative_url }})
 
-读凝聚态研究简报，查看证据图与原始论文，或下载 Markdown 编辑手册。收藏保存在当前浏览器。
+按实验、理论和方法浏览凝聚态简报。每篇附关键证据和文献链接，可下载 Markdown 或保存在本机收藏。
 
 ### [AutoVASP Configurator]({{ '/tools/autovasp/' | relative_url }})
 

@@ -18,12 +18,27 @@ module ResearchDesk
                            syntax_highlighter: nil).to_html
   end
 
+  # New briefs keep the summary in the readable Markdown. Older briefs keep it
+  # in front matter; both feed the same plain-text field in the article index.
+  def self.summary_and_body(markdown, metadata, path)
+    heading = /\A\s*## 摘要[ \t]*\r?\n/.match(markdown)
+    return [metadata.fetch("summary"), markdown] unless heading
+
+    summary, body = heading.post_match.split(/(?=^##[ \t]+)/, 2)
+    summary = summary.to_s.strip
+    if summary.empty? || summary.match?(/\n[ \t]*\r?\n/) || !body
+      raise "Expected one summary paragraph followed by the article sections: #{path}"
+    end
+    [summary.lines.map(&:strip).join(" "), body]
+  end
+
   def self.build(src, out)
     FileUtils.mkdir_p(File.join(out, "briefs"))
     entries = Dir[File.join(src, "_briefs", "*.md")].sort.map do |path|
       raw = File.read(path, encoding: "UTF-8")
       parts = raw.match(/\A---\r?\n(.*?)\r?\n---\r?\n(.*)\z/m) or raise "Missing front matter: #{path}"
       m = YAML.safe_load(parts[1], permitted_classes: [Date])
+      summary, body = summary_and_body(parts[2], m, path)
       id = m.fetch("slug")
       unless id == File.basename(path, ".md") && id.match?(/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/)
         raise "Slug must match its filename: #{path}"
@@ -37,10 +52,10 @@ module ResearchDesk
       {
         id: id, title: m.fetch("title"), date: Date.iso8601(m.fetch("published").to_s).iso8601,
         category: CATEGORIES.fetch(category), categoryLabel: category, label: m.fetch("journal"),
-        field: m.fetch("field", ""), summary: m.fetch("summary"), cover: cover,
+        field: m.fetch("field", ""), summary: summary, cover: cover,
         coverAlt: m.fetch("coverAlt", ""), caption: m.fetch("caption", ""),
         # Downloads sit in briefs/, but the browser article is at the desk root.
-        bodyHtml: html(parts[2]).gsub(%r{(src|href)="\.\./figures/}, '\1="figures/'),
+        bodyHtml: html(body).gsub(%r{(src|href)="\.\./figures/}, '\1="figures/'),
         source: m.fetch("source"), markdown: markdown
       }
     end
@@ -53,10 +68,10 @@ module ResearchDesk
       <html lang="zh-CN">
       <head>
         <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>科研简报怎么编 · 科研编辑台</title><link rel="stylesheet" href="desk.css">
+        <title>科研简报编辑手册 · 研究台</title><link rel="stylesheet" href="desk.css">
       </head>
       <body><main class="guide-page">
-        <nav aria-label="编辑手册导航"><a href="./">返回科研编辑台</a><a href="editorial-guide.md" download>下载 Markdown</a></nav>
+        <nav aria-label="编辑手册导航"><a href="./">返回研究台</a><a href="editorial-guide.md" download>下载 Markdown</a></nav>
         <article class="prose">#{html(guide)}</article>
       </main></body></html>
     HTML

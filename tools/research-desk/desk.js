@@ -2,280 +2,178 @@
 
 const byId = (id) => document.getElementById(id);
 const storageKey = "hwei.researchdesk.saved.v1";
-const articleById = new Map(articles.map((article) => [article.id, article]));
-const routes = { home: "#/home", feed: "#/research", services: "#/services",
-  messages: "#/messages", library: "#/saved" };
-const panels = Object.keys(routes);
-const panelByRoute = new Map(Object.entries(routes).map(([panel, hash]) => [hash, panel]));
-const articleByRoute = new Map(articles.map((article) => ["#/article/" + encodeURIComponent(article.id), article]));
-
-function initialBookmarks() {
+const byRoute = new Map(articles.map((article) => ["#/article/" + encodeURIComponent(article.id), article]));
+function savedIds() {
   try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-    return Array.isArray(stored) ? stored.filter((id) => typeof id === "string") : [];
-  } catch {
-    return [];
-  }
+    const ids = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    if (Array.isArray(ids)) return new Set(ids);
+  } catch { /* The desk can be read without browser storage. */ }
+  return new Set();
 }
-
-let bookmarks = new Set(initialBookmarks());
-let tab = "feed";
-let category = "all";
-let reading = null;
-let previousScroll = 0;
-let previousOpener = null;
-let previousTab = "feed";
-let displayedHash;
-let toastTimer;
-
+let bookmarks = savedIds();
+let category = "all", reading = null, noteURL = null;
+let feedScroll = 0, feedbackTimer;
 function escapeText(value) {
-  const encoded = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-  return String(value).replace(/[&<>"']/g, (character) => encoded[character]);
+  const escaped = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value).replace(/[&<>"']/g, c => escaped[c]);
 }
 
-function icon(name) {
-  return '<svg class="icon" aria-hidden="true"><use href="#' + name + '"/></svg>';
-}
-
-function entry(article, withRemove = false) {
-  const id = escapeText(article.id);
+function entry(article) {
+  const [year, month, day] = article.date.split("-");
   const title = escapeText(article.title);
-  const [, month, day] = article.date.split("-");
-  return '<article class="entry"><button type="button" class="entry-open" data-open="' + id +
-    '" aria-label="阅读：' + title + '"><time class="date" datetime="' + escapeText(article.date) +
-    '" aria-hidden="true"><span class="day">' + escapeText(day) + '</span><span>' +
-    escapeText(month) + '</span></time><span class="entry-copy"><span class="entry-title">' +
-    title + '</span><span class="entry-meta">' + escapeText(article.categoryLabel) + ' · ' +
-    escapeText(article.date.slice(0, 4)) + '</span>' +
-    '<span class="entry-deck">' + escapeText(article.summary) + '</span></span>' +
+  return '<article class="entry"><a class="entry-open" data-open="' + escapeText(article.id) +
+    '" href="#/article/' + encodeURIComponent(article.id) + '" aria-label="阅读：' + title +
+    '"><time class="date" datetime="' + escapeText(article.date) + '"><span class="day">' + day +
+    '</span><span>' + month + '</span></time><span class="entry-copy"><span class="entry-title">' +
+    title + '</span><span class="entry-meta">' + escapeText(article.categoryLabel) + ' · ' + year +
+    (bookmarks.has(article.id) ? ' · 已收藏' : '') + '</span><span class="entry-deck">' +
+    escapeText(article.summary) + '</span></span>' +
     (article.cover ? '<img class="entry-thumb" src="' + escapeText(article.cover) + '" alt="">' : '') +
-    '</button>' +
-    (withRemove ? '<button type="button" class="icon-button save-button" data-save="' + id + '">' +
-      icon("star") + '</button>' : '') + '</article>';
-}
-
-function updateSaveButtons() {
-  document.querySelectorAll("[data-save]").forEach((button) => {
-    const isSaved = bookmarks.has(button.dataset.save);
-    button.setAttribute("aria-pressed", String(isSaved));
-    button.setAttribute("aria-label", isSaved ? "取消收藏" : "收藏文章");
-  });
+    '</a></article>';
 }
 
 function renderFeed() {
   const query = byId("search-input").value.trim().toLocaleLowerCase();
-  const visible = articles.filter((item) => (category === "all" || item.category === category) &&
-    [item.title, item.summary, item.field, item.label, item.categoryLabel, item.date].some((value) => value.toLocaleLowerCase().includes(query)));
-  const papers = visible.filter((item) => item.source);
-  const notes = visible.filter((item) => !item.source);
-  byId("feed-entries").innerHTML = papers.map((item) => entry(item)).join("") +
-    (notes.length ? '<div class="archive-label">编辑部笔记</div>' : '') +
-    notes.map((item) => entry(item)).join("");
-  const empty = byId("feed-empty");
-  empty.hidden = visible.length !== 0;
-  empty.textContent = query ? "没有找到对应的本地文章" : "本栏暂时没有本地文章";
+  const onlySaved = byId("saved-only").checked;
+  const visible = articles.filter(a => (category === "all" || a.category === category) &&
+    (!onlySaved || bookmarks.has(a.id)) && [a.title, a.summary, a.field, a.label, a.categoryLabel, a.date]
+      .some(value => value.toLocaleLowerCase().includes(query)));
+  const papers = visible.filter(a => a.source), notes = visible.filter(a => !a.source);
+  byId("feed-entries").innerHTML = papers.map(entry).join("") +
+    (notes.length ? '<div class="archive-label">编辑部笔记</div>' + notes.map(entry).join("") : '');
+  byId("feed-empty").hidden = visible.length > 0;
+  byId("feed-empty").textContent = onlySaved && !bookmarks.size ? "还没有收藏的文章" : "没有符合条件的文章";
 }
 
-function renderLibrary() {
-  const saved = articles.filter((item) => bookmarks.has(item.id));
-  byId("library-count").textContent = saved.length + " 篇";
-  byId("library-entries").innerHTML = saved.map((item) => entry(item, true)).join("");
-  byId("library-empty").hidden = saved.length !== 0;
-}
-
-function toggleBookmark(id) {
-  if (!articleById.has(id)) return;
-  const focused = document.activeElement;
-  const next = new Set(bookmarks);
-  const saving = !next.has(id);
-  if (saving) next.add(id);
-  else next.delete(id);
-
-  try {
-    localStorage.setItem(storageKey, JSON.stringify([...next]));
-  } catch {
-    notify("保存失败，请重试");
-    return;
+function showSearch(open, focus = true) {
+  byId("search-row").hidden = !open;
+  byId("search-open").setAttribute("aria-expanded", String(open));
+  if (!open) {
+    byId("search-input").value = "";
+    byId("saved-only").checked = false;
+    renderFeed();
   }
-
-  bookmarks = next;
-  renderLibrary();
-  updateSaveButtons();
-  if (!saving && tab === "library" && !reading && !focused?.isConnected) {
-    const target = byId("library-empty").querySelector("button");
-    (byId("library-empty").hidden ? byId("library-title") : target).focus({ preventScroll: true });
-  }
-  notify(saving ? "已收藏" : "已取消收藏");
+  if (focus) byId(open ? "search-input" : "search-open").focus();
 }
 
-function notify(message) {
-  const feedback = byId("feedback");
-  clearTimeout(toastTimer);
-  feedback.textContent = message;
-  toastTimer = setTimeout(() => { feedback.textContent = ""; }, 1750);
+function updateSaveButton() {
+  const saved = bookmarks.has(reading.id), button = byId("reader-save");
+  button.setAttribute("aria-pressed", String(saved));
+  button.setAttribute("aria-label", saved ? "取消收藏" : "收藏文章");
+  button.querySelector("span").textContent = saved ? "已收藏" : "收藏";
 }
 
-function showTab(name, focus = true) {
-  if (!panels.includes(name)) return;
-  document.title = (name === "feed" ? "科研头条" : byId(name + "-title").textContent) + " · Hwei’s Signals";
-  tab = name;
-  reading = null;
-  byId("reader").hidden = true;
-  byId("tabs").hidden = false;
-  for (const panel of panels) byId(panel).hidden = panel !== tab;
-  byId("tabs").querySelectorAll("[data-tab]").forEach((button) => {
-    if (button.dataset.tab === tab) button.setAttribute("aria-current", "page");
-    else button.removeAttribute("aria-current");
-  });
-  if (focus) byId(tab + "-title").focus({ preventScroll: true });
+function notify(text) {
+  clearTimeout(feedbackTimer);
+  byId("feedback").textContent = text;
+  feedbackTimer = setTimeout(() => { byId("feedback").textContent = ""; }, 3000);
 }
 
-function pickCategory(name) {
-  category = name;
-  document.querySelectorAll("[data-category]").forEach((item) =>
-    item.setAttribute("aria-pressed", String(item.dataset.category === category)));
-  renderFeed();
+function noteMarkdown(a) {
+  return "# " + a.title + "\n\n## 摘要\n\n" + a.summary + "\n\n" +
+    a.sections.map(([h,p]) => "## " + h + "\n\n" + p).join("\n\n") +
+    (a.takeaway ? "\n\n" + a.takeaway : "") +
+    (a.reference ? "\n\n[参考论文](" + a.reference + ")" : "") + "\n";
 }
 
-function openSearch() {
-  if (tab !== "feed") {
-    pickCategory("all");
-    navigate(routes.feed, { focus: false });
-  }
-  byId("search-row").hidden = false;
-  byId("search-open").setAttribute("aria-expanded", "true");
-  byId("search-input").focus();
-}
-
-function closeSearch() {
-  byId("search-row").hidden = true;
-  byId("search-input").value = "";
-  byId("search-open").setAttribute("aria-expanded", "false");
-  byId("search-open").focus();
-  renderFeed();
-}
-
-function openReader(id, opener) {
-  const article = articleById.get(id);
-  if (!article) return;
-  previousScroll = window.scrollY;
-  previousOpener = opener;
-  previousTab = tab;
-  reading = id;
-  byId(tab).hidden = true;
-  byId("tabs").hidden = true;
-  byId("reader").hidden = false;
-  byId("reader-save").dataset.save = id;
-  byId("reader-label").textContent = article.title;
-  document.title = article.title + " · 科研头条";
+function renderStory(a) {
+  byId("reader-label").textContent = a.title;
   const paper = byId("reader-paper"), download = byId("reader-download");
-  paper.textContent = article.source ? "阅读论文原文" : "阅读编辑手册";
-  paper.href = article.source || "guide.html";
-  download.hidden = !article.markdown;
-  if (article.markdown) download.href = article.markdown;
-  byId("story").innerHTML = '<h1 id="story-title" tabindex="-1">' + escapeText(article.title) +
-    '</h1><div class="story-meta"><time datetime="' + escapeText(article.date) + '">' +
-    escapeText(article.date) + '</time><span>' + escapeText(article.categoryLabel) +
-    '</span><span>' + escapeText(article.label) + '</span></div>' +
-    (article.cover ? '<figure><img class="cover" src="' + escapeText(article.cover) +
-    '" alt="' + escapeText(article.coverAlt) + '"><figcaption>' +
-    escapeText(article.caption) + '</figcaption></figure>' : '') +
-    '<p class="summary">' + escapeText(article.summary) + '</p>' +
-    (article.bodyHtml ? '<div class="prose">' + article.bodyHtml + '</div>' :
-      article.sections.map(([heading, paragraph]) => '<section><h2>' + escapeText(heading) +
-      '</h2><p>' + escapeText(paragraph) + '</p></section>').join("") +
-      '<p class="takeaway">' + escapeText(article.takeaway) + '</p>');
-  updateSaveButtons();
-  window.scrollTo(0, 0);
-  byId("story-title").focus({ preventScroll: true });
+  paper.hidden = !(a.source || a.reference);
+  paper.textContent = a.source ? "阅读论文原文" : "阅读参考论文";
+  if (!paper.hidden) paper.href = a.source || a.reference;
+  if (!a.markdown) noteURL = URL.createObjectURL(new Blob([noteMarkdown(a)], {type: "text/markdown;charset=utf-8"}));
+  download.href = a.markdown || noteURL;
+  download.download = a.id + ".md";
+  const cover = a.cover ? '<figure><img class="cover" src="' + escapeText(a.cover) +
+    '" alt="' + escapeText(a.coverAlt) + '"><figcaption>' + escapeText(a.caption) + '</figcaption></figure>' : '';
+  const body = a.bodyHtml ?? a.sections.map(([h,p]) =>
+    '<h2>' + escapeText(h) + '</h2><p>' + escapeText(p) + '</p>').join("") +
+    (a.takeaway ? '<p>' + escapeText(a.takeaway) + '</p>' : '');
+  byId("story").innerHTML = '<h1 id="story-title" tabindex="-1">' + escapeText(a.title) +
+    '</h1><div class="story-meta"><time datetime="' + escapeText(a.date) + '">' + escapeText(a.date) +
+    '</time><span>' + escapeText(a.categoryLabel) + '</span><span>' + escapeText(a.label) +
+    '</span></div><section class="abstract" aria-labelledby="abstract-title"><h2 id="abstract-title">摘要</h2>' +
+    '<p class="summary">' + escapeText(a.summary) + '</p></section>' + cover + '<div class="prose">' + body + '</div>';
+  updateSaveButton();
 }
 
-function syncRoute({ focus = true, opener = null } = {}) {
-  if (displayedHash === location.hash) return;
-  displayedHash = location.hash;
-  const article = articleByRoute.get(displayedHash);
-  if (article) {
-    const from = history.state?.researchFrom;
-    if (!opener) tab = panels.includes(from) ? from : "feed";
-    openReader(article.id, opener);
-    if (!opener) previousScroll = 0;
-    return;
-  }
-  const panel = panelByRoute.get(displayedHash) ?? "feed";
-  const restore = Boolean(reading) && panel === previousTab;
-  showTab(panel, focus && !restore);
-  window.scrollTo(0, restore ? previousScroll : 0);
-  if (restore) (previousOpener?.isConnected ? previousOpener : byId(panel + "-title")).focus({ preventScroll: true });
-}
-
-function navigate(hash, { focus = true, opener = null } = {}) {
-  if (location.hash === hash) {
+function syncView(initial = false) {
+  const previous = reading;
+  if (noteURL) { URL.revokeObjectURL(noteURL); noteURL = null; }
+  reading = byRoute.get(location.hash) || null;
+  byId("desk").classList.toggle("reading", Boolean(reading));
+  byId("reader").hidden = !reading;
+  byId("feed").hidden = Boolean(reading);
+  byId("feedback").textContent = "";
+  document.title = (reading ? reading.title : "科研头条") + " · Hwei’s Signals";
+  if (reading) {
+    renderStory(reading);
     window.scrollTo(0, 0);
+    if (!initial) byId("story-title").focus({preventScroll:true});
     return;
   }
-  history.pushState(opener ? { researchFrom: tab } : null, "",
-    hash || location.pathname + location.search);
-  syncRoute({ focus, opener });
+  if (location.hash === "#/saved") {
+    showSearch(true, false);
+    byId("saved-only").checked = true;
+  }
+  if (location.hash && location.hash !== "#/research") {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  renderFeed();
+  if (previous) {
+    window.scrollTo(0, feedScroll);
+    const opener = [...byId("feed-entries").querySelectorAll("[data-open]")].find(a => a.dataset.open === previous.id);
+    (opener || byId("feed-title")).focus({preventScroll:true});
+  }
 }
 
-window.addEventListener("popstate", () => syncRoute());
-window.addEventListener("hashchange", () => syncRoute());
+byId("feed-entries").addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-open]");
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  feedScroll = window.scrollY;
+  history.pushState({researchFrom:"feed"}, "", link.hash);
+  syncView();
+});
+window.addEventListener("hashchange", () => syncView());
 byId("reader-back").addEventListener("click", () => {
-  if (panels.includes(history.state?.researchFrom)) history.back();
-  else navigate(routes.feed);
+  if (history.state?.researchFrom === "feed") history.back();
+  else { history.replaceState(null, "", location.pathname + location.search); syncView(); }
 });
-byId("search-open").addEventListener("click", () => byId("search-row").hidden ? openSearch() : closeSearch());
-byId("search-close").addEventListener("click", closeSearch);
+document.querySelector(".categories").addEventListener("click", event => {
+  const tab = event.target.closest("button[data-category]");
+  if (!tab) return;
+  category = tab.dataset.category;
+  document.querySelectorAll("[data-category]").forEach(b => b.setAttribute("aria-pressed", String(b === tab)));
+  renderFeed();
+});
+byId("search-open").addEventListener("click", () => showSearch(byId("search-row").hidden));
+byId("search-close").addEventListener("click", () => showSearch(false));
 byId("search-input").addEventListener("input", renderFeed);
-byId("search-input").addEventListener("keydown", (event) => { if (event.key === "Escape") closeSearch(); });
-
-document.addEventListener("click", (event) => {
-  const button = event.target.closest?.("button");
-  if (!button) return;
-  if (button.dataset.tab) {
-    navigate(routes[button.dataset.tab], { focus: !byId("tabs").contains(button) });
-  } else if (button.dataset.category) {
-    pickCategory(button.dataset.category);
-  } else if (button.hasAttribute("data-search")) openSearch();
-  else if (button.hasAttribute("data-about")) byId("about").showModal();
-  else if (button.dataset.open && articleById.has(button.dataset.open)) {
-    navigate("#/article/" + encodeURIComponent(button.dataset.open), { opener: button });
-  }
-  else if (button.dataset.save) toggleBookmark(button.dataset.save);
+byId("search-row").addEventListener("keydown", e => { if (e.key === "Escape") showSearch(false); });
+byId("saved-only").addEventListener("change", renderFeed);
+byId("reader-save").addEventListener("click", () => {
+  if (!reading) return;
+  const next = new Set(bookmarks), saving = !next.has(reading.id);
+  if (saving) next.add(reading.id); else next.delete(reading.id);
+  try { localStorage.setItem(storageKey, JSON.stringify([...next])); }
+  catch { notify("当前浏览器无法保存收藏"); return; }
+  bookmarks = next;
+  updateSaveButton();
+  notify(saving ? "已存入本机收藏" : "已取消收藏");
 });
-
 byId("reader-share").addEventListener("click", async () => {
   if (!reading) return;
   try {
-    if (navigator.share) await navigator.share({ title: articleById.get(reading).title, url: location.href });
+    if (navigator.share) await navigator.share({title: reading.title, url: location.href});
     else { await navigator.clipboard.writeText(location.href); notify("已复制文章链接"); }
   } catch (error) { if (error.name !== "AbortError") notify("可复制地址栏中的文章链接"); }
 });
-
-const banner = byId("home-article");
-const firstArticle = articles[0];
-banner.hidden = !firstArticle;
-if (firstArticle) {
-  banner.dataset.open = firstArticle.id;
-  byId("home-article-title").replaceChildren(...(firstArticle.bannerTitle ?? [firstArticle.title]).map((line) => {
-    const span = document.createElement("span");
-    span.textContent = line;
-    return span;
-  }));
-  byId("home-article-cover").hidden = !firstArticle.cover;
-  if (firstArticle.cover) byId("home-article-cover").src = firstArticle.cover;
-  byId("home-entries").innerHTML = entry(firstArticle);
-}
-renderFeed();
-renderLibrary();
-updateSaveButtons();
-
-syncRoute({ focus: false });
+syncView(true);
 
 if (window.isSecureContext && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {
-      // Search, reading and bookmarks continue to work without an offline cache.
-    });
-  }, { once: true });
+    navigator.serviceWorker.register("./sw.js").catch(() => { /* Reading still works online. */ });
+  }, {once:true});
 }

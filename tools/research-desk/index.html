@@ -15,25 +15,16 @@
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="book" viewBox="0 0 24 24"><path d="M12 5C9 3.4 6 3.4 2.5 4.6V20c3.5-1.2 6.5-1.2 9.5.4 3-1.6 6-1.6 9.5-.4V4.6C18 3.4 15 3.4 12 5Zm0 0v15.4"/></symbol>
-    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
-    <symbol id="mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M6.5 15.8v-7l5.5-2 5.5 2v7l-5.5-1.7-5.5 1.7Zm5.5-9v7.3"/></symbol>
-    <symbol id="chat" viewBox="0 0 24 24"><path d="M3 4h18v13H10l-5 4v-4H3z"/><path d="M7.5 10.5h.1m4.4 0h.1m4.4 0h.1" stroke-width="2.55"/></symbol>
-    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="4.2"/><path d="M3 22a9 8 0 0 1 18 0"/></symbol>
     <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.9 5.9 6.6.9-4.8 4.6 1.2 6.6-5.9-3.1-5.9 3.1 1.2-6.6-4.8-4.6 6.6-.9Z"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="6.4"/><path d="m15.2 15.2 4.7 4.7"/></symbol>
-    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
-    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.1"/></symbol>
-    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M6 12h12"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     <symbol id="share" viewBox="0 0 24 24"><path d="M12 14V3m-4 4 4-4 4 4M8 9H5v12h14V9h-3"/></symbol>
-    <symbol id="note" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4h4"/></symbol>
   </svg>
-  <div class="shell">
+  <div class="shell" id="desk">
     <div class="site-bar"><a href="../../">Hwei’s Signals</a><span aria-hidden="true">/</span><span>研究台</span></div>
-    <noscript><p class="empty">阅读<a href="guide.html">编辑手册</a>或下载<a href="briefs/mn-hot-electrons.md">头条 Markdown</a>。搜索和收藏需要 JavaScript。</p></noscript>
+    <noscript><p class="empty"><a href="briefs/mn-hot-electrons.md">下载头条 Markdown</a>，或开启 JavaScript 浏览全部文章。</p></noscript>
     <main id="workspace">
       <section id="feed" class="panel feed-panel" aria-labelledby="feed-title">
         <header class="blue-header">
@@ -52,78 +43,29 @@
         </div>
         <div class="search-row" id="search-row" hidden>
           <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
-          <input type="search" id="search-input" placeholder="搜索本地文章" aria-label="搜索本地文章">
+          <input type="search" id="search-input" placeholder="搜索标题、材料或期刊" aria-label="搜索研究台文章">
+          <label class="saved-filter"><input type="checkbox" id="saved-only">只看收藏</label>
           <button type="button" id="search-close" class="icon-button" aria-label="关闭搜索"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
         </div>
         <div class="feed-index"><span>论文简报</span><span>按论文发表日期排列</span></div>
         <div id="feed-entries"></div>
         <p class="empty" id="feed-empty" hidden></p>
-        <a class="mobile-guide" href="guide.html">科研简报怎么编 <span>编辑手册 ›</span></a>
-        </div><aside class="desk-rail" aria-label="编辑选读">
-          <div class="rail-label">编辑选读 <span>FIGURE NOTES</span></div>
-          <button class="rail-feature" type="button" data-open="mn-hot-electrons"><span class="journal-tag">NATURE <i>/</i> 输运实验</span>
-            <strong>热电子到底走了多远？</strong><span class="figure-inset"><b>65 <small>μm</small></b><span>光斑到电极的<br>最大实验距离</span></span>
-            <span class="rail-prose">用渡越时间拟合漂移速度，再结合有效寿命，才能得到约 0.15 mm 的特征漂移长度。</span>
-            <span class="rail-link">读这篇简报 <b aria-hidden="true">›</b></span></button>
-          <div class="rail-label guide-label">编辑手册 <span>FIELD GUIDE</span></div>
-          <a href="guide.html" class="guide-link"><strong>从一篇论文到一条头条</strong><span>跟着原稿的五张图，拆解选题、取数和编排。</span></a>
-          <a class="download-md" href="editorial-guide.md" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载 Markdown</a>
-        </aside></div>
-      </section>
-
-      <section id="services" class="panel subpanel" aria-labelledby="services-title" hidden>
-        <header class="plain-header"><h1 id="services-title" tabindex="-1">服务</h1></header>
-        <div class="sub-content"><a href="guide.html" class="service-guide"><b>科研简报编辑手册</b><span>从证据图到首页导语 · 阅读与下载</span></a><div class="shortcut-card">
-          <button type="button" data-tab="feed"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>科研推送</button>
-          <button type="button" data-search><svg class="icon" aria-hidden="true"><use href="#search"/></svg>本地搜索</button>
-          <button type="button" data-tab="library"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>我的收藏</button>
-          <button type="button" data-about><svg class="icon" aria-hidden="true"><use href="#info"/></svg>离线模式</button>
-        </div></div>
-      </section>
-
-      <section id="home" class="panel home-panel" aria-labelledby="home-title" hidden>
-        <div class="home-hero">
-          <h1 id="home-title" class="visually-hidden" tabindex="-1">科研手记</h1>
-          <div class="home-top">
-            <button type="button" class="home-avatar icon-button" data-tab="library" aria-label="我的"><svg class="icon" aria-hidden="true"><use href="#user"/></svg></button>
-            <div class="home-search"><button type="button" data-search><svg class="icon" aria-hidden="true"><use href="#search"/></svg>搜索</button><button type="button" data-about aria-label="离线模式"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg></button></div>
-          </div>
-          <div class="hero-shortcuts">
-            <button type="button" data-tab="feed"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>科研推送</button>
-            <button type="button" data-tab="library"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>我的收藏</button>
-            <button type="button" data-tab="services"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>本地服务</button>
-            <button type="button" data-tab="messages"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>消息</button>
-          </div>
         </div>
-        <div class="home-body">
-          <button class="home-banner" id="home-article" type="button"><img id="home-article-cover" alt=""><span>本期精读</span><strong id="home-article-title"></strong><span>阅读简报 <span aria-hidden="true">›</span></span></button>
-          <div class="shortcut-card">
-            <button type="button" data-tab="feed"><svg class="icon" aria-hidden="true"><use href="#note"/></svg>推送</button>
-            <button type="button" data-search><svg class="icon" aria-hidden="true"><use href="#search"/></svg>搜索</button>
-            <button type="button" data-tab="library"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>收藏</button>
-            <button type="button" data-about><svg class="icon" aria-hidden="true"><use href="#info"/></svg>离线</button>
-            <button type="button" data-tab="services"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>更多</button>
-          </div>
-          <section class="home-reading">
-            <h2>本地阅读</h2>
-            <div id="home-entries"></div>
+        <aside class="desk-rail" aria-label="关于研究台与常用链接">
+          <section aria-labelledby="about-desk">
+            <h2 class="rail-label" id="about-desk">网站介绍 <span lang="en">ABOUT</span></h2>
+            <p class="rail-intro">这里收录计算与理论凝聚态简报，也选读相关实验。每篇从一个具体结果出发，交代研究背景、方法与证据，并附原文，方便查图和复算。</p>
           </section>
-        </div>
-      </section>
-
-      <section id="messages" class="panel subpanel" aria-labelledby="messages-title" hidden>
-        <header class="plain-header"><h1 id="messages-title" tabindex="-1">消息</h1></header>
-        <div class="sub-content"><p class="empty">本期编辑来信：怎样区分测量、拟合与估算？<br><a href="guide.html">读编辑手册</a></p></div>
-      </section>
-
-      <section id="library" class="panel subpanel" aria-labelledby="library-title" hidden>
-        <header class="plain-header"><h1 id="library-title" tabindex="-1">我的</h1><button type="button" class="icon-button" id="offline" data-about aria-label="离线模式"><svg class="icon" aria-hidden="true"><use href="#info"/></svg></button></header>
-        <div class="section-label"><h2>我的收藏</h2><span id="library-count"></span></div>
-        <div id="library-entries"></div>
-        <div class="empty" id="library-empty" hidden>
-          <p>还没有收藏</p>
-          <button type="button" class="text-button" data-tab="feed">去看推送</button>
-        </div>
+          <section aria-labelledby="research-links">
+            <h2 class="rail-label" id="research-links">常用链接 <span lang="en">RESOURCES</span></h2>
+            <ul class="resource-list">
+              <li><a href="https://arxiv.cquctcmp.com/new/">CTCMP Daily <small>每日论文</small></a></li>
+              <li><a href="https://scholar.google.com/">Google Scholar <small>学术检索</small></a></li>
+              <li><a href="https://journals.aps.org/">APS Journals <small>物理期刊</small></a></li>
+              <li><a href="https://arxiv.org/archive/cond-mat">arXiv <small>凝聚态预印本</small></a></li>
+            </ul>
+          </section>
+        </aside></div>
       </section>
 
       <section id="reader" aria-label="文章详情" hidden>
@@ -132,25 +74,15 @@
           <span id="reader-label"></span>
         </header>
         <article id="story" class="story"></article>
-        <footer class="reader-actions">
-          <a id="reader-paper" class="source-pill">阅读论文原文</a>
-          <button type="button" class="icon-button" id="reader-share" aria-label="分享简报" title="分享简报"><svg class="icon" aria-hidden="true"><use href="#share"/></svg></button>
-          <a class="icon-button" id="reader-download" aria-label="下载这篇 Markdown" title="下载 Markdown" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a><button type="button" class="icon-button save-button" id="reader-save" aria-label="收藏文章" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg></button></footer>
+        <footer class="reader-actions" aria-label="文章操作">
+          <a id="reader-paper">阅读论文原文</a>
+          <button type="button" id="reader-share"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>分享</button>
+          <a id="reader-download" aria-label="下载这篇 Markdown" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载</a>
+          <button type="button" id="reader-save" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg><span>收藏</span></button>
+        </footer>
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
       </section>
     </main>
-
-    <nav id="tabs" class="bottom-nav" aria-label="主导航">
-      <button type="button" data-tab="feed" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span>科研</span></button>
-      <button type="button" data-tab="services"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span>服务</span></button>
-      <button type="button" data-tab="home"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg><span>手记</span></button>
-      <button type="button" data-tab="messages"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg><span>消息</span></button>
-      <button type="button" data-tab="library"><svg class="icon" aria-hidden="true"><use href="#user"/></svg><span>我的</span></button>
-    </nav>
   </div>
-  <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
-  <dialog id="about" aria-labelledby="about-title">
-    <div class="dialog-header"><h2 id="about-title">离线模式</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form></div>
-    <p>首次打开需要联网。缓存完成后可离线重访。收藏仅保存在这个浏览器，不会上传。</p>
-  </dialog>
 </body>
 </html>
