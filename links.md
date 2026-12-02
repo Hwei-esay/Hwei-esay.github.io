@@ -7,9 +7,9 @@ description: 常用工具、项目与课题组链接整理
 
 ## 科研工具
 
-### [科研手记]({{ '/tools/research-desk/' | relative_url }})
+### [科研头条 · 研究台]({{ '/tools/research-desk/' | relative_url }})
 
-按栏目浏览、搜索和收藏科研推送。收藏仅保存在当前浏览器。
+读凝聚态研究简报，查看证据图与原始论文，或下载 Markdown 编辑手册。收藏保存在当前浏览器。
 
 ### [AutoVASP Configurator]({{ '/tools/autovasp/' | relative_url }})
 

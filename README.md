@@ -56,3 +56,9 @@ ruby scripts/validate_site_structure.rb
 - `_data/sections.yml`：站点 section registry，集中维护导航、集合入口和首页展示数量
 - `tools/`：随网站发布的独立研究工具
 - `CONTEXT.md`：仓库领域语言，方便后续人工和 AI agent 理解架构
+
+## 发布研究简报
+
+在 `tools/research-desk/_briefs/` 中复制一篇 Markdown 稿件，保留字段并把文件名和 `slug` 一起改为新的文章标识。用原论文在线发表日填写 `published`。没有合适的封面时，`cover` 留空；有封面时将图片放入 `figures/`，填写路径、替代文本和图注。正文内的图片使用相对于下载稿的 `../figures/文件名`。
+
+运行 `bundle exec jekyll serve` 后打开 `/tools/research-desk/`。构建会按日期编排简报，生成可离线阅读的文章索引、原始 Markdown 下载和编辑手册网页。编辑规范保存在 `tools/research-desk/editorial-guide.md`。

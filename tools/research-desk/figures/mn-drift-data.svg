@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="460.8pt" height="234pt" viewBox="0 0 460.8 234" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T13:42:03.569197</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 234
+L 460.8 234
+L 460.8 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 73.728 156.78
+L 426.24 156.78
+L 426.24 44.46
+L 73.728 44.46
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m0ade2ed3b1" d="M 0 0
+L 0 3
+" style="stroke: #53647a; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m0ade2ed3b1" x="73.728" y="156.78" style="fill: #53647a; stroke: #53647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 14px; font-family: 'Arial Unicode MS'; text-anchor: middle; fill: #202e50" x="73.728" y="176.800938" transform="rotate(-0 73.728 176.800938)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m0ade2ed3b1" x="141.518769" y="156.78" style="fill: #53647a; stroke: #53647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 14px; font-family: 'Arial Unicode MS'; text-anchor: middle; fill: #202e50" x="141.518769" y="176.800938" transform="rotate(-0 141.518769 176.800938)">5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m0ade2ed3b1" x="209.309538" y="156.78" style="fill: #53647a; stroke: #53647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 14px; font-family: 'Arial Unicode MS'; text-anchor: middle; fill: #202e50" x="209.309538" y="176.800938" transform="rotate(-0 209.309538 176.800938)">10</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m0ade2ed3b1" x="277.100308" y="156.78" style="fill: #53647a; stroke: #53647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 14px; font-family: 'Arial Unicode MS'; text-anchor: middle; fill: #202e50" x="277.100308" y="176.800938" transform="rotate(-0 277.100308 176.800938)">15</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m0ade2ed3b1" x="344.891077" y="156.78" style="fill: #53647a; stroke: #53647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 14px; font-family: 'Arial Unicode MS'; text-anchor: middle; fill: #202e50" x="344.891077" y="176.800938" transform="rotate(-0 344.891077 176.800938)">20</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m0ade2ed3b1" x="412.681846" y="156.78" style="fill: #53647a; stroke: #53647a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 14px; font-family: 'Arial Unicode MS'; text-anchor: middle; fill: #202e50" x="412.681846" y="176.800938" transform="rotate(-0 412.681846 176.800938)">25</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 14px; font-family: 'Arial Unicode MS'; text-anchor: middle; fill: #202e50" x="249.984" y="195.334688" transform="rotate(-0 249.984 195.334688)">漂移速度（μm/ns）</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7"/>
+     <g id="text_8">
+      <text style="font-size: 14px; font-family: 'Arial Unicode MS'; text-anchor: end; fill: #202e50" x="66.728" y="134.718469" transform="rotate(-0 66.728 134.718469)">70 V</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8"/>
+     <g id="text_9">
+      <text style="font-size: 14px; font-family: 'Arial Unicode MS'; text-anchor: end; fill: #202e50" x="66.728" y="77.118469" transform="rotate(-0 66.728 77.118469)">100 V</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 73.728 156.78
+L 426.24 156.78
+" style="fill: none; stroke: #53647a; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 359.805046 72.108
+L 370.651569 72.108
+" clip-path="url(#p680373e30e)" style="fill: none; stroke: #274a92; stroke-width: 1.8"/>
+   </g>
+   <g id="line2d_9">
+    <defs>
+     <path id="mffa7d1e157" d="M 0 4.5
+L 0 -4.5
+" style="stroke: #274a92; stroke-width: 1.8"/>
+    </defs>
+    <g clip-path="url(#p680373e30e)">
+     <use xlink:href="#mffa7d1e157" x="359.805046" y="72.108" style="fill: #274a92; stroke: #274a92; stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="line2d_10">
+    <g clip-path="url(#p680373e30e)">
+     <use xlink:href="#mffa7d1e157" x="370.651569" y="72.108" style="fill: #274a92; stroke: #274a92; stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 13px; font-family: 'Arial Unicode MS'; text-anchor: middle; fill: #202e50" x="365.228308" y="58.518156" transform="rotate(-0 365.228308 58.518156)">21.5 ± 0.4</text>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 275.744492 129.708
+L 286.591015 129.708
+" clip-path="url(#p680373e30e)" style="fill: none; stroke: #274a92; stroke-width: 1.8"/>
+   </g>
+   <g id="line2d_11">
+    <g clip-path="url(#p680373e30e)">
+     <use xlink:href="#mffa7d1e157" x="275.744492" y="129.708" style="fill: #274a92; stroke: #274a92; stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="line2d_12">
+    <g clip-path="url(#p680373e30e)">
+     <use xlink:href="#mffa7d1e157" x="286.591015" y="129.708" style="fill: #274a92; stroke: #274a92; stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 13px; font-family: 'Arial Unicode MS'; text-anchor: middle; fill: #202e50" x="281.167754" y="116.118156" transform="rotate(-0 281.167754 116.118156)">15.3 ± 0.4</text>
+   </g>
+   <g id="line2d_13">
+    <defs>
+     <path id="m296decdff6" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #274a92"/>
+    </defs>
+    <g clip-path="url(#p680373e30e)">
+     <use xlink:href="#m296decdff6" x="365.228308" y="72.108" style="fill: #274a92; stroke: #274a92"/>
+    </g>
+   </g>
+   <g id="line2d_14">
+    <g clip-path="url(#p680373e30e)">
+     <use xlink:href="#m296decdff6" x="281.167754" y="129.708" style="fill: #274a92; stroke: #274a92"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 19px; font-family: 'Arial Unicode MS'; text-anchor: start; fill: #202e50" x="29.952" y="22.23" transform="rotate(-0 29.952 22.23)">偏压升高，热电子漂移加快</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 10.5px; font-family: 'Arial Unicode MS'; text-anchor: start; fill: #53647a" x="29.952" y="221.13" transform="rotate(-0 29.952 221.13)">数据：Kim 等，Nature（2026），图 4a 插图线性拟合</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p680373e30e">
+   <rect x="73.728" y="44.46" width="352.512" height="112.32"/>
+  </clipPath>
+ </defs>
+</svg>

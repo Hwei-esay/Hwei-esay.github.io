@@ -1,5 +1,5 @@
-/* 将下一篇本地稿件加到此数组；id 在更新后也应保持不变。 */
-const articles = [
+/* 新简报来自 _briefs/*.md；保留旧示例的文章地址和已存收藏。 */
+const articles = [...deskBriefs,
   {
     id: "weyl-projection",
     label: "示例文章",
@@ -7,8 +7,8 @@ const articles = [
     title: "从 Weyl 点投影看懂声子弧",
     bannerTitle: ["从 Weyl 点投影", "看懂声子弧"],
     date: "2026-11-30",
-    category: "paper",
-    categoryLabel: "论文解读",
+    category: "method",
+    categoryLabel: "方法笔记",
     summary: "表面谱的亮线不一定是声子弧。先核对投影电荷，再追踪表面谱流。",
     minutes: 2,
     cover: "weyl-cone.svg",

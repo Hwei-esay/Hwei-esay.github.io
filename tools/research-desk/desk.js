@@ -3,7 +3,7 @@
 const byId = (id) => document.getElementById(id);
 const storageKey = "hwei.researchdesk.saved.v1";
 const articleById = new Map(articles.map((article) => [article.id, article]));
-const routes = { home: "", feed: "#/research", services: "#/services",
+const routes = { home: "#/home", feed: "#/research", services: "#/services",
   messages: "#/messages", library: "#/saved" };
 const panels = Object.keys(routes);
 const panelByRoute = new Map(Object.entries(routes).map(([panel, hash]) => [hash, panel]));
@@ -19,12 +19,12 @@ function initialBookmarks() {
 }
 
 let bookmarks = new Set(initialBookmarks());
-let tab = "home";
+let tab = "feed";
 let category = "all";
 let reading = null;
 let previousScroll = 0;
 let previousOpener = null;
-let previousTab = "home";
+let previousTab = "feed";
 let displayedHash;
 let toastTimer;
 
@@ -46,7 +46,10 @@ function entry(article, withRemove = false) {
     '" aria-hidden="true"><span class="day">' + escapeText(day) + '</span><span>' +
     escapeText(month) + '</span></time><span class="entry-copy"><span class="entry-title">' +
     title + '</span><span class="entry-meta">' + escapeText(article.categoryLabel) + ' · ' +
-    escapeText(article.label) + '</span></span></button>' +
+    escapeText(article.date.slice(0, 4)) + '</span>' +
+    '<span class="entry-deck">' + escapeText(article.summary) + '</span></span>' +
+    (article.cover ? '<img class="entry-thumb" src="' + escapeText(article.cover) + '" alt="">' : '') +
+    '</button>' +
     (withRemove ? '<button type="button" class="icon-button save-button" data-save="' + id + '">' +
       icon("star") + '</button>' : '') + '</article>';
 }
@@ -62,8 +65,12 @@ function updateSaveButtons() {
 function renderFeed() {
   const query = byId("search-input").value.trim().toLocaleLowerCase();
   const visible = articles.filter((item) => (category === "all" || item.category === category) &&
-    [item.title, item.summary, item.field].some((value) => value.toLocaleLowerCase().includes(query)));
-  byId("feed-entries").innerHTML = visible.map((item) => entry(item)).join("");
+    [item.title, item.summary, item.field, item.label, item.categoryLabel, item.date].some((value) => value.toLocaleLowerCase().includes(query)));
+  const papers = visible.filter((item) => item.source);
+  const notes = visible.filter((item) => !item.source);
+  byId("feed-entries").innerHTML = papers.map((item) => entry(item)).join("") +
+    (notes.length ? '<div class="archive-label">编辑部笔记</div>' : '') +
+    notes.map((item) => entry(item)).join("");
   const empty = byId("feed-empty");
   empty.hidden = visible.length !== 0;
   empty.textContent = query ? "没有找到对应的本地文章" : "本栏暂时没有本地文章";
@@ -110,6 +117,7 @@ function notify(message) {
 
 function showTab(name, focus = true) {
   if (!panels.includes(name)) return;
+  document.title = (name === "feed" ? "科研头条" : byId(name + "-title").textContent) + " · Hwei’s Signals";
   tab = name;
   reading = null;
   byId("reader").hidden = true;
@@ -159,16 +167,24 @@ function openReader(id, opener) {
   byId("reader").hidden = false;
   byId("reader-save").dataset.save = id;
   byId("reader-label").textContent = article.title;
+  document.title = article.title + " · 科研头条";
+  const paper = byId("reader-paper"), download = byId("reader-download");
+  paper.textContent = article.source ? "阅读论文原文" : "阅读编辑手册";
+  paper.href = article.source || "guide.html";
+  download.hidden = !article.markdown;
+  if (article.markdown) download.href = article.markdown;
   byId("story").innerHTML = '<h1 id="story-title" tabindex="-1">' + escapeText(article.title) +
     '</h1><div class="story-meta"><time datetime="' + escapeText(article.date) + '">' +
-    escapeText(article.date.slice(5)) + '</time><span>' + escapeText(article.categoryLabel) +
-    '</span><span>' + escapeText(article.label) + '</span></div><figure><img class="cover" src="' +
-    escapeText(article.cover) + '" alt="' + escapeText(article.coverAlt) +
-    '"><figcaption>' + escapeText(article.caption) + '</figcaption></figure><p class="summary">' +
-    escapeText(article.summary) + '</p>' +
-    article.sections.map(([heading, paragraph]) => '<section><h2>' + escapeText(heading) +
+    escapeText(article.date) + '</time><span>' + escapeText(article.categoryLabel) +
+    '</span><span>' + escapeText(article.label) + '</span></div>' +
+    (article.cover ? '<figure><img class="cover" src="' + escapeText(article.cover) +
+    '" alt="' + escapeText(article.coverAlt) + '"><figcaption>' +
+    escapeText(article.caption) + '</figcaption></figure>' : '') +
+    '<p class="summary">' + escapeText(article.summary) + '</p>' +
+    (article.bodyHtml ? '<div class="prose">' + article.bodyHtml + '</div>' :
+      article.sections.map(([heading, paragraph]) => '<section><h2>' + escapeText(heading) +
       '</h2><p>' + escapeText(paragraph) + '</p></section>').join("") +
-    '<p class="takeaway">' + escapeText(article.takeaway) + '</p>';
+      '<p class="takeaway">' + escapeText(article.takeaway) + '</p>');
   updateSaveButtons();
   window.scrollTo(0, 0);
   byId("story-title").focus({ preventScroll: true });
@@ -185,7 +201,7 @@ function syncRoute({ focus = true, opener = null } = {}) {
     if (!opener) previousScroll = 0;
     return;
   }
-  const panel = panelByRoute.get(displayedHash) ?? "home";
+  const panel = panelByRoute.get(displayedHash) ?? "feed";
   const restore = Boolean(reading) && panel === previousTab;
   showTab(panel, focus && !restore);
   window.scrollTo(0, restore ? previousScroll : 0);
@@ -228,6 +244,14 @@ document.addEventListener("click", (event) => {
   else if (button.dataset.save) toggleBookmark(button.dataset.save);
 });
 
+byId("reader-share").addEventListener("click", async () => {
+  if (!reading) return;
+  try {
+    if (navigator.share) await navigator.share({ title: articleById.get(reading).title, url: location.href });
+    else { await navigator.clipboard.writeText(location.href); notify("已复制文章链接"); }
+  } catch (error) { if (error.name !== "AbortError") notify("可复制地址栏中的文章链接"); }
+});
+
 const banner = byId("home-article");
 const firstArticle = articles[0];
 banner.hidden = !firstArticle;
@@ -238,7 +262,8 @@ if (firstArticle) {
     span.textContent = line;
     return span;
   }));
-  byId("home-article-cover").src = firstArticle.cover;
+  byId("home-article-cover").hidden = !firstArticle.cover;
+  if (firstArticle.cover) byId("home-article-cover").src = firstArticle.cover;
   byId("home-entries").innerHTML = entry(firstArticle);
 }
 renderFeed();
