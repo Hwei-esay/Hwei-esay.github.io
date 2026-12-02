@@ -63,4 +63,4 @@ ruby scripts/validate_site_structure.rb
 
 没有合适的封面时，`cover` 留空；有封面时将图片放入 `figures/`，填写路径、替代文本和图注。正文内的图片使用相对于下载稿的 `../figures/文件名`。
 
-运行 `bundle exec jekyll serve` 后打开 `/tools/research-desk/`。构建会按日期编排简报，生成可离线阅读的文章索引、原始 Markdown 下载和编辑手册网页。编辑规范保存在 `tools/research-desk/editorial-guide.md`。
+运行 `bundle exec jekyll serve` 后打开 `/tools/research-desk/`。首页把论文发表日期最新的一篇列为「焦点论文」，其余条目归入「论文与笔记」。切换栏目或搜索时，所有匹配稿件均在同一列表展示。构建同时生成离线文章索引、原始 Markdown 下载和编辑手册网页。编辑规范保存在 `tools/research-desk/editorial-guide.md`。

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#203478">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="journal.css">
   <script src="briefs.js" defer></script>
   <script src="articles.js" defer></script>
   <script src="desk.js" defer></script>
   <meta name="description" content="计算与理论凝聚态研究简报：从实验读数、理论计算追溯到原始论文。">
-  <title>科研头条 · Hwei’s Signals</title>
+  <title>凝聚态研究台 · Hwei’s Signals</title>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -22,67 +22,59 @@
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     <symbol id="share" viewBox="0 0 24 24"><path d="M12 14V3m-4 4 4-4 4 4M8 9H5v12h14V9h-3"/></symbol>
   </svg>
-  <div class="shell" id="desk">
-    <div class="site-bar"><a href="../../">Hwei’s Signals</a><span aria-hidden="true">/</span><span>研究台</span></div>
-    <noscript><p class="empty"><a href="briefs/mn-hot-electrons.md">下载头条 Markdown</a>，或开启 JavaScript 浏览全部文章。</p></noscript>
-    <main id="workspace">
-      <section id="feed" class="panel feed-panel" aria-labelledby="feed-title">
-        <header class="blue-header">
-          <div class="mast-copy"><span class="mast-kicker">HWEI’S SIGNALS <b>/</b> RESEARCH DESK</span><h1 id="feed-title" tabindex="-1">科研头条</h1><p>计算与理论凝聚态研究简报</p></div>
-          <span class="mast-discipline">CONDENSED MATTER <i>/</i> PHYSICS</span>
-        </header>
-        <div class="feed-grid"><div class="feed-main">
-        <div class="category-bar">
-          <div class="categories" aria-label="科研栏目">
-            <button type="button" data-category="all" aria-pressed="true">焦点简报</button>
-            <button type="button" data-category="experiment" aria-pressed="false">实验进展</button>
-            <button type="button" data-category="theory" aria-pressed="false">理论计算</button>
-            <button type="button" data-category="method" aria-pressed="false">方法笔记</button>
-          </div>
-          <button type="button" class="icon-button" id="search-open" aria-label="搜索科研推送" aria-expanded="false" aria-controls="search-row"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></button>
+  <header class="brandbar">
+    <div class="brandinner wrap"><div class="identity">
+      <div class="brandline"><a class="brand" href="../../">Hwei’s Signals</a><span class="kicker">RESEARCH DESK</span></div>
+      <div id="mast-title" class="mast-title" role="heading" aria-level="1" tabindex="-1">凝聚态研究台</div>
+    </div></div>
+  </header>
+  <div id="feed">
+    <nav class="navband" aria-label="简报分类">
+      <div class="navinner wrap">
+        <div class="tabs">
+          <button type="button" class="tab" data-category="all" aria-pressed="true">全部简报</button>
+          <button type="button" class="tab" data-category="experiment" aria-pressed="false">实验进展</button>
+          <button type="button" class="tab" data-category="theory" aria-pressed="false">理论计算</button>
+          <button type="button" class="tab" data-category="method" aria-pressed="false">方法笔记</button>
         </div>
-        <div class="search-row" id="search-row" hidden>
-          <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
-          <input type="search" id="search-input" placeholder="搜索标题、材料或期刊" aria-label="搜索研究台文章">
+        <button type="button" id="search-open" class="mobile-search" aria-expanded="false" aria-controls="search-row" aria-label="展开或收起搜索"><svg class="ico" aria-hidden="true"><use href="#search"/></svg></button>
+        <div class="searchbox" id="search-row" role="search">
+          <svg class="ico" aria-hidden="true"><use href="#search"/></svg>
+          <input type="search" id="search-input" placeholder="搜索标题、材料或期刊" aria-label="搜索标题、材料或期刊">
           <label class="saved-filter"><input type="checkbox" id="saved-only">只看收藏</label>
-          <button type="button" id="search-close" class="icon-button" aria-label="关闭搜索"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
         </div>
-        <div class="feed-index"><span>论文简报</span><span>按论文发表日期排列</span></div>
-        <div id="feed-entries"></div>
-        <p class="empty" id="feed-empty" hidden></p>
-        </div>
-        <aside class="desk-rail" aria-label="关于研究台与常用链接">
-          <section aria-labelledby="about-desk">
-            <h2 class="rail-label" id="about-desk">网站介绍 <span lang="en">ABOUT</span></h2>
-            <p class="rail-intro">这里收录计算与理论凝聚态简报，也选读相关实验。每篇从一个具体结果出发，交代研究背景、方法与证据，并附原文，方便查图和复算。</p>
-          </section>
-          <section aria-labelledby="research-links">
-            <h2 class="rail-label" id="research-links">常用链接 <span lang="en">RESOURCES</span></h2>
-            <ul class="resource-list">
-              <li><a href="https://arxiv.cquctcmp.com/new/">CTCMP Daily <small>每日论文</small></a></li>
-              <li><a href="https://scholar.google.com/">Google Scholar <small>学术检索</small></a></li>
-              <li><a href="https://journals.aps.org/">APS Journals <small>物理期刊</small></a></li>
-              <li><a href="https://arxiv.org/archive/cond-mat">arXiv <small>凝聚态预印本</small></a></li>
-            </ul>
-          </section>
-        </aside></div>
-      </section>
-
-      <section id="reader" aria-label="文章详情" hidden>
-        <header class="plain-header reader-bar">
-          <button type="button" class="icon-button back" id="reader-back" aria-label="返回"><svg class="icon" aria-hidden="true"><use href="#back"/></svg></button>
-          <span id="reader-label"></span>
-        </header>
-        <article id="story" class="story"></article>
-        <footer class="reader-actions" aria-label="文章操作">
-          <a id="reader-paper">阅读论文原文</a>
-          <button type="button" id="reader-share"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>分享</button>
-          <a id="reader-download" aria-label="下载这篇 Markdown" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载</a>
-          <button type="button" id="reader-save" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#star"/></svg><span>收藏</span></button>
-        </footer>
-        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
-      </section>
+      </div>
+    </nav>
+    <main class="wrap">
+      <noscript><p class="empty">开启 JavaScript 浏览全部简报，或<a href="briefs/mn-hot-electrons.md">下载头条 Markdown</a>。</p></noscript>
+      <section class="lead" id="lead" aria-label="焦点论文" hidden></section>
+      <div class="cols">
+        <section aria-labelledby="list-title">
+          <header class="sectionline"><h2 id="list-title">论文与笔记</h2><span id="count" aria-live="polite"></span></header>
+          <div id="feed-entries"></div><p class="empty" id="feed-empty" hidden></p>
+        </section>
+        <aside class="side">
+          <section><h2>网站介绍</h2><p>选读计算与理论凝聚态研究及相关实验。每篇简报交代研究背景、方法和关键证据，并链接原始论文。</p></section>
+          <section><h2>常用链接</h2><ul>
+            <li><a href="https://arxiv.cquctcmp.com/new/">CTCMP Daily <span>每日论文</span></a></li>
+            <li><a href="https://scholar.google.com/">Google Scholar <span>学术检索</span></a></li>
+            <li><a href="https://journals.aps.org/">APS Journals <span>物理期刊</span></a></li>
+            <li><a href="https://arxiv.org/archive/cond-mat">arXiv <span>凝聚态预印本</span></a></li>
+          </ul></section>
+        </aside>
+      </div>
     </main>
   </div>
-</body>
-</html>
+  <main class="reader" id="reader" hidden>
+    <a class="back" id="reader-back" href="#/research"><svg class="ico" aria-hidden="true"><use href="#back"/></svg>研究台首页</a>
+    <article id="story"></article>
+        <footer class="actions" aria-label="文章操作">
+          <a id="reader-paper">阅读论文原文</a>
+          <button type="button" id="reader-share"><svg class="ico" aria-hidden="true"><use href="#share"/></svg>分享</button>
+          <a id="reader-download" aria-label="下载这篇 Markdown" download><svg class="ico" aria-hidden="true"><use href="#download"/></svg>下载</a>
+          <button type="button" id="reader-save" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#star"/></svg><span>收藏</span></button>
+        </footer>
+        <p id="feedback" class="status" role="status" aria-live="polite"></p>
+  </main>
+  <footer class="bottom"><div class="wrap"><em>Hwei’s Signals</em><span>凝聚态研究台</span></div></footer>
+</body></html>

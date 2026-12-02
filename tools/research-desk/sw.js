@@ -4,9 +4,9 @@ importScripts("./briefs.js");
 
 const scope = new URL("./", self.location.href);
 const cachePrefix = "hwei-research-desk:";
-const cacheName = cachePrefix + "3";
+const cacheName = cachePrefix + "4";
 const resources = [
-  "./", "./index.html", "./desk.css", "./desk.js", "./articles.js",
+  "./", "./index.html", "./desk.css", "./journal.css", "./desk.js", "./articles.js",
   "./campus-lines.svg", "./weyl-cone.svg", "./briefs.js", "./guide.html", "./editorial-guide.md",
   "./figures/mn-drift-data.svg", ...deskBriefs.flatMap((item) => [item.markdown, item.cover].filter(Boolean))
 ].map((path) => new URL(path, scope).href);

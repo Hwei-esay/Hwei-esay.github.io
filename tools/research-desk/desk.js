@@ -18,42 +18,80 @@ function escapeText(value) {
   return String(value).replace(/[&<>"']/g, c => escaped[c]);
 }
 
-function entry(article) {
-  const [year, month, day] = article.date.split("-");
-  const title = escapeText(article.title);
-  return '<article class="entry"><a class="entry-open" data-open="' + escapeText(article.id) +
-    '" href="#/article/' + encodeURIComponent(article.id) + '" aria-label="阅读：' + title +
-    '"><time class="date" datetime="' + escapeText(article.date) + '"><span class="day">' + day +
-    '</span><span>' + month + '</span></time><span class="entry-copy"><span class="entry-title">' +
-    title + '</span><span class="entry-meta">' + escapeText(article.categoryLabel) + ' · ' + year +
-    (bookmarks.has(article.id) ? ' · 已收藏' : '') + '</span><span class="entry-deck">' +
-    escapeText(article.summary) + '</span></span>' +
-    (article.cover ? '<img class="entry-thumb" src="' + escapeText(article.cover) + '" alt="">' : '') +
-    '</a></article>';
+const shortJournal = {
+  "Nature Communications": "Nat. Commun.", "Physical Review B": "Phys. Rev. B",
+  "Journal of the Physical Society of Japan": "J. Phys. Soc. Jpn."
+};
+
+function scientific(text) {
+  return escapeText(text).replace(/(\d+(?:\.\d+)? (?:μm|mm|meV|eV|V|K|THz))\b/g, '<span class="nowrap">$1</span>');
+}
+
+function title(article) {
+  return scientific(article.title).replace(/(特征|LiIO₃|Weyl)/g, '<span class="nowrap">$1</span>');
+}
+
+function linkAttrs(article) {
+  return 'data-open="' + escapeText(article.id) + '" href="#/article/' + encodeURIComponent(article.id) + '"';
+}
+
+function meta(a, compact = false) {
+  const dot = '<i class="dot" aria-hidden="true"></i>';
+  const label = (compact && shortJournal[a.label]) || a.label;
+  return '<div class="meta"><span>' + escapeText(a.categoryLabel) + '</span>' + dot +
+    '<span class="journal">' + escapeText(label) + '</span>' + dot +
+    '<time datetime="' + escapeText(a.date) + '">' + escapeText(a.date.replaceAll("-", ".")) + '</time>' +
+    (compact && bookmarks.has(a.id) ? '<span class="saved-mark">已收藏</span>' : '') + '</div>';
+}
+
+function entry(a) {
+  const link = linkAttrs(a);
+  return '<article class="entry"><a ' + link + '>' + meta(a, true) + '<h3>' + title(a) +
+    '</h3><p class="desk-abstract">' + scientific(a.summary) + '</p></a>' +
+    (a.cover ? '<a ' + link + ' aria-hidden="true" tabindex="-1"><img src="' + escapeText(a.cover) + '" alt=""></a>' : '') +
+    '</article>';
+}
+
+function renderLead(a) {
+  const lead = byId("lead");
+  lead.hidden = !a;
+  if (!a) return;
+  lead.classList.toggle("text-only", !a.cover);
+  const link = linkAttrs(a);
+  lead.innerHTML = '<div class="leadtext"><div class="eyebrow">焦点论文</div><h2><a ' + link + '>' +
+    title(a) + '</a></h2><p>' + scientific(a.summary) + '</p>' + meta(a) + '</div>' +
+    (a.cover ? '<figure><a ' + link + ' aria-label="阅读焦点论文"><img src="' + escapeText(a.cover) +
+      '" alt="' + escapeText(a.coverAlt) + '"></a><figcaption>' + escapeText(a.caption) + '</figcaption></figure>' : '');
 }
 
 function renderFeed() {
   const query = byId("search-input").value.trim().toLocaleLowerCase();
   const onlySaved = byId("saved-only").checked;
-  const visible = articles.filter(a => (category === "all" || a.category === category) &&
+  const feature = category === "all" && !query && !onlySaved ? articles.find(a => a.source) : null;
+  renderLead(feature);
+  const visible = articles.filter(a => a !== feature && (category === "all" || a.category === category) &&
     (!onlySaved || bookmarks.has(a.id)) && [a.title, a.summary, a.field, a.label, a.categoryLabel, a.date]
       .some(value => value.toLocaleLowerCase().includes(query)));
-  const papers = visible.filter(a => a.source), notes = visible.filter(a => !a.source);
-  byId("feed-entries").innerHTML = papers.map(entry).join("") +
-    (notes.length ? '<div class="archive-label">编辑部笔记</div>' + notes.map(entry).join("") : '');
-  byId("feed-empty").hidden = visible.length > 0;
+  const tab = document.querySelector(".tabs [aria-pressed=true]");
+  byId("list-title").textContent = query ? "搜索结果" : onlySaved ? "我的收藏" : category === "all" ? "论文与笔记" : tab.textContent;
+  byId("count").textContent = visible.length + " 篇";
+  byId("feed-entries").innerHTML = visible.map(entry).join("");
+  byId("feed-empty").hidden = visible.length > 0 || Boolean(feature);
   byId("feed-empty").textContent = onlySaved && !bookmarks.size ? "还没有收藏的文章" : "没有符合条件的文章";
 }
 
 function showSearch(open, focus = true) {
-  byId("search-row").hidden = !open;
+  document.querySelector(".navinner").classList.toggle("searching", open);
   byId("search-open").setAttribute("aria-expanded", String(open));
   if (!open) {
     byId("search-input").value = "";
     byId("saved-only").checked = false;
     renderFeed();
   }
-  if (focus) byId(open ? "search-input" : "search-open").focus();
+  if (focus) {
+    const target = !open && byId("search-open").offsetWidth ? "search-open" : "search-input";
+    byId(target).focus();
+  }
 }
 
 function updateSaveButton() {
@@ -77,7 +115,6 @@ function noteMarkdown(a) {
 }
 
 function renderStory(a) {
-  byId("reader-label").textContent = a.title;
   const paper = byId("reader-paper"), download = byId("reader-download");
   paper.hidden = !(a.source || a.reference);
   paper.textContent = a.source ? "阅读论文原文" : "阅读参考论文";
@@ -90,11 +127,9 @@ function renderStory(a) {
   const body = a.bodyHtml ?? a.sections.map(([h,p]) =>
     '<h2>' + escapeText(h) + '</h2><p>' + escapeText(p) + '</p>').join("") +
     (a.takeaway ? '<p>' + escapeText(a.takeaway) + '</p>' : '');
-  byId("story").innerHTML = '<h1 id="story-title" tabindex="-1">' + escapeText(a.title) +
-    '</h1><div class="story-meta"><time datetime="' + escapeText(a.date) + '">' + escapeText(a.date) +
-    '</time><span>' + escapeText(a.categoryLabel) + '</span><span>' + escapeText(a.label) +
-    '</span></div><section class="abstract" aria-labelledby="abstract-title"><h2 id="abstract-title">摘要</h2>' +
-    '<p class="summary">' + escapeText(a.summary) + '</p></section>' + cover + '<div class="prose">' + body + '</div>';
+  byId("story").innerHTML = meta(a) + '<h1 id="story-title" tabindex="-1">' + title(a) +
+    '</h1><section class="abstract" aria-label="摘要"><strong>摘要</strong><p class="summary">' +
+    scientific(a.summary) + '</p></section>' + cover + '<div class="prose">' + body + '</div>';
   updateSaveButton();
 }
 
@@ -102,11 +137,12 @@ function syncView(initial = false) {
   const previous = reading;
   if (noteURL) { URL.revokeObjectURL(noteURL); noteURL = null; }
   reading = byRoute.get(location.hash) || null;
-  byId("desk").classList.toggle("reading", Boolean(reading));
+  document.body.classList.toggle("in-reader", Boolean(reading));
+  byId("mast-title").setAttribute("role", reading ? "presentation" : "heading");
   byId("reader").hidden = !reading;
   byId("feed").hidden = Boolean(reading);
   byId("feedback").textContent = "";
-  document.title = (reading ? reading.title : "科研头条") + " · Hwei’s Signals";
+  document.title = (reading ? reading.title : "凝聚态研究台") + " · Hwei’s Signals";
   if (reading) {
     renderStory(reading);
     window.scrollTo(0, 0);
@@ -123,12 +159,12 @@ function syncView(initial = false) {
   renderFeed();
   if (previous) {
     window.scrollTo(0, feedScroll);
-    const opener = [...byId("feed-entries").querySelectorAll("[data-open]")].find(a => a.dataset.open === previous.id);
-    (opener || byId("feed-title")).focus({preventScroll:true});
+    const opener = [...byId("feed").querySelectorAll("[data-open]")].find(a => a.dataset.open === previous.id);
+    (opener || byId("mast-title")).focus({preventScroll:true});
   }
 }
 
-byId("feed-entries").addEventListener("click", (event) => {
+byId("feed").addEventListener("click", (event) => {
   const link = event.target.closest("a[data-open]");
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
@@ -137,19 +173,20 @@ byId("feed-entries").addEventListener("click", (event) => {
   syncView();
 });
 window.addEventListener("hashchange", () => syncView());
-byId("reader-back").addEventListener("click", () => {
+byId("reader-back").addEventListener("click", event => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
   if (history.state?.researchFrom === "feed") history.back();
   else { history.replaceState(null, "", location.pathname + location.search); syncView(); }
 });
-document.querySelector(".categories").addEventListener("click", event => {
+document.querySelector(".tabs").addEventListener("click", event => {
   const tab = event.target.closest("button[data-category]");
   if (!tab) return;
   category = tab.dataset.category;
   document.querySelectorAll("[data-category]").forEach(b => b.setAttribute("aria-pressed", String(b === tab)));
   renderFeed();
 });
-byId("search-open").addEventListener("click", () => showSearch(byId("search-row").hidden));
-byId("search-close").addEventListener("click", () => showSearch(false));
+byId("search-open").addEventListener("click", () => showSearch(byId("search-open").getAttribute("aria-expanded") !== "true"));
 byId("search-input").addEventListener("input", renderFeed);
 byId("search-row").addEventListener("keydown", e => { if (e.key === "Escape") showSearch(false); });
 byId("saved-only").addEventListener("change", renderFeed);
