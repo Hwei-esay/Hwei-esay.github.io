@@ -32,11 +32,11 @@ class EditorTests(TestCase):
     def setUp(self):
         self.paper, self.draft = fixture()
 
-    def render(self, verdict="通过"):
+    def render(self, verdict="通过", basis="计算或推导"):
         def complete(messages, schema):
             if schema is editor.REVIEW:
                 self.assertIn("passage", messages[1]["content"])
-                return json.dumps({"verdict":verdict})
+                return json.dumps({"basis":basis, "verdict":verdict})
             return json.dumps(self.draft)
         return editor.generate_brief(self.paper, complete)
 
@@ -104,7 +104,7 @@ class EditorTests(TestCase):
             if schema is editor.DRAFT:
                 self.assertIn('revision',messages[-1]['content'])
                 return json.dumps(self.draft)
-            return '{"verdict":"通过"}'
+            return '{"basis":"计算或推导","verdict":"通过"}'
         self.assertIn("## 结果分析",editor.generate_brief(self.paper,complete))
         self.assertEqual(attempts,[editor.DRAFT,editor.DRAFT,editor.REVIEW])
         with patch.object(editor,"build_opener") as op:
@@ -117,3 +117,43 @@ class EditorTests(TestCase):
         self.draft["method"] = self.draft["result"]
         with self.assertRaisesRegex(editor.Rejected,"不同"):
             self.render()
+
+    def test_theory_framing_of_first_published_brief(self):
+        # First run, arXiv:2611.41036v1: its Fig. 3 is a calculated spatial map.
+        title = "Dissipation fingerprints of chiral topological superconductors"
+        self.paper["title"] = title
+        self.paper["evidence"][0]["text"] = (
+            "A half-quantized electrical conductance plateau alone does not distinguish the relevant phases.")
+        self.draft["background"]["quote"] = self.paper["evidence"][0]["text"]
+        bad = [
+            ("title", "空间分辨的能量耗散作为拓扑超导体的指纹", "指纹"),
+            ("title", "静态涡旋改变拓扑超导体边缘的耗散分布", "手性"),
+            ("result", "通过扫描涡旋分布的器件，研究发现远离涡旋的区域几乎检测不到耗散。", "实测依据"),
+            ("background", "半量子化电导率 plateau 本身并不能区分这两种可能的超导相。", "电导"),
+            ("background", "半量子化电导率平台本身并不能区分这两种可能的超导相。", "电导"),
+        ]
+        for key, wording, err in bad:
+            with self.subTest(key=key, wording=wording):
+                part, field = (self.draft, key) if key == "title" else (self.draft[key], "text")
+                previous = part[field]
+                part[field] = wording
+                with self.assertRaisesRegex(editor.Rejected, err):
+                    self.render()
+                part[field] = previous
+
+    def test_theory_requires_visible_basis_and_a_computational_method(self):
+        self.draft["title"] = "层间距增大时剪切模频率降低"
+        self.draft["summary"] = "作者比较了两种层状结构。在相同压力下，层间距增大伴随剪切模频率降低。"
+        with self.assertRaisesRegex(editor.Rejected, "理论性质"):
+            self.render()
+        self.draft["summary"] = "计算表明层间距增大时剪切模的频率降低，作者比较了相同压力下的两种结构。"
+        self.draft["background"]["text"] = "前人曾在样品上实测到层间振动，但层间距的影响仍不清楚。"
+        self.assertIn("前人", self.render())
+        self.draft["method"]["text"] = "研究者比较了两种结构中层间距与剪切模频率的对应关系。"
+        with self.assertRaisesRegex(editor.Rejected, "求解"):
+            self.render()
+
+    def test_misclassification_cannot_bypass_modality_gate(self):
+        self.draft["category"] = "实验进展"
+        with self.assertRaisesRegex(editor.Rejected, "不属于实验进展"):
+            self.render(basis="计算或推导")
