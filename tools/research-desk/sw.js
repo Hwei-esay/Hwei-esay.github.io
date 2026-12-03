@@ -4,7 +4,7 @@ importScripts("./briefs.js");
 
 const scope = new URL("./", self.location.href);
 const cachePrefix = "hwei-research-desk:";
-const cacheName = cachePrefix + "4";
+const cacheName = cachePrefix + "5";
 const resources = [
   "./", "./index.html", "./desk.css", "./journal.css", "./desk.js", "./articles.js",
   "./campus-lines.svg", "./weyl-cone.svg", "./briefs.js", "./guide.html", "./editorial-guide.md",

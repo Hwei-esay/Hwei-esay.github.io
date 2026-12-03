@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">高压拉曼光谱拟合的两个超导能隙</title>
+  <desc id="desc">两枚金刚石对向加压，光束经上砧照射夹在中间的晶体。19.5 GPa 下，偏振拉曼联合拟合给出的最大超导能隙为 α 口袋 9.0 meV、β 口袋 12.2 meV。横线从同一零点起，长度与能隙成正比。</desc>
+  <!-- Values: Zhang et al., arXiv:2611.39741v1, section II.C and Fig. 3.
+       The diamond cell is an original schematic, not a structural or scale drawing. -->
+  <defs>
+    <linearGradient id="navy" x2="1" y2=".8" gradientUnits="objectBoundingBox">
+      <stop stop-color="#101b3c"/><stop offset=".55" stop-color="#213a61"/><stop offset="1" stop-color="#101c33"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#7cb8ba" stop-opacity=".36"/><stop offset="1" stop-color="#31526d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#81b5cb" stop-opacity=".78"/><stop offset=".46" stop-color="#49769b" stop-opacity=".69"/><stop offset="1" stop-color="#233c64" stop-opacity=".79"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="1" y2=".1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#466887"/><stop offset=".62" stop-color="#a2c5d1"/><stop offset="1" stop-color="#577d9f"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#a9ead7" stop-opacity="0"/><stop offset=".4" stop-color="#b3ffdf" stop-opacity=".55"/><stop offset="1" stop-color="#dcffe5"/>
+    </linearGradient>
+    <radialGradient id="sample">
+      <stop stop-color="#fff6bd"/><stop offset=".14" stop-color="#ffc893" stop-opacity=".8"/><stop offset="1" stop-color="#f39d76" stop-opacity="0"/>
+    </radialGradient>
+    <g id="anvil" stroke="#a3c9db" stroke-width="1.1" stroke-linejoin="round">
+      <!-- The polished face towards the sample is flat, not pointed. -->
+      <path d="M113 107 157 77 347 77 399 107 299 195 217 195Z" fill="url(#facet)"/>
+      <path d="M113 107 157 77 347 77 399 107 348 116 163 116Z" fill="url(#table)"/>
+      <path d="m157 77 6 39 54 79-104-88Z" fill="#315778" fill-opacity=".68"/>
+      <path d="m157 77 57 32 84 0 49-32" fill="none" stroke="#ccdfeb" opacity=".78"/>
+      <path d="m163 116 51-7 15 86-12 0Z" fill="#769bb3" fill-opacity=".45"/>
+      <path d="m214 109 84 0-16 86-53 0Z" fill="#345777" fill-opacity=".45"/>
+      <path d="m298 109 50 7-49 79-17 0Z" fill="#9ac5d8" fill-opacity=".60"/>
+      <path d="m348 116 51-9-100 88Z" fill="#28476c" fill-opacity=".74"/>
+      <path d="M217 195h82" stroke="#d7e6ec" stroke-width="2.2"/>
+    </g>
+  </defs>
+  <rect width="900" height="420" fill="url(#navy)"/>
+  <ellipse cx="263" cy="208" rx="312" ry="234" fill="url(#light)"/>
+  <use href="#anvil"/>
+  <g transform="translate(0 420) scale(1 -1)" opacity=".78"><use href="#anvil"/></g>
+  <path d="M239 10h33l-14 196h-4Z" fill="url(#ray)" opacity=".75"/>
+  <path d="M253 50l3.2 155" fill="none" stroke="url(#ray)" stroke-width="2.8"/>
+  <path d="m245 197 34 0 6 8-59 0Z" fill="#60738c"/>
+  <path d="M222 208h64l-5 6h-57Z" fill="#ffd3a1"/>
+  <path d="M225 214h55l-3 9h-51Z" fill="#657f96"/>
+  <ellipse cx="256" cy="209" rx="49" ry="18" fill="url(#sample)"/>
+
+  <g font-family="system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+    <text x="455" y="115" fill="#d6e3ee" font-size="27">拟合最大能隙</text>
+    <g fill="#edf4fa" font-size="41" font-weight="600">
+      <text x="456" y="179">α</text><text x="518" y="179">9.0 <tspan font-size="26" font-weight="400">meV</tspan></text>
+      <text x="456" y="273">β</text><text x="518" y="273">12.2 <tspan font-size="26" font-weight="400">meV</tspan></text>
+    </g>
+  </g>
+  <!-- Common zero, 20 svg units per meV. -->
+  <g fill="none" stroke-width="6">
+    <path d="M458 204h180" stroke="#a1d6df"/>
+    <path d="M458 298h244" stroke="#ffc496"/>
+  </g>
+  <g stroke="#91a1b9" stroke-width="1.5"><path d="M458 198v12m0 82v12"/></g>
+</svg>
