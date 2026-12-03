@@ -64,3 +64,13 @@ ruby scripts/validate_site_structure.rb
 没有合适的封面时，`cover` 留空；有封面时将图片放入 `figures/`，填写路径、替代文本和图注。正文内的图片使用相对于下载稿的 `../figures/文件名`。
 
 运行 `bundle exec jekyll serve` 后打开 `/tools/research-desk/`。首页把论文发表日期最新的一篇列为「焦点论文」，其余条目归入「论文与笔记」。切换栏目或搜索时，所有匹配稿件均在同一列表展示。构建同时生成离线文章索引、原始 Markdown 下载和编辑手册网页。编辑规范保存在 `tools/research-desk/editorial-guide.md`。
+
+### 每日自动选编
+
+[Daily research briefs](https://github.com/Hwei-esay/Hwei-esay.github.io/actions/workflows/research-desk-daily.yml) 每天北京时间 **18:17** 检查[选题库](https://hwei-esay.github.io/daily-arXiv-ai-enhanced/)的默认中文归档。每个新批次最多发一篇。优先考虑与研究台相关的凝聚态论文；已有人编稿或自动稿的 arXiv 编号不会再次刊登。上游休刊时不重复发旧批次。
+
+工作流从 arXiv 作者 HTML 正文选取带锚点的证据，在 GitHub 运行器内用 Qwen2.5-7B-Instruct 写稿并再次核对，不需要 API 密钥。数值与单位、原文短引或结论核验未通过，就改选候选或不发布。自动稿标明编写方式，区分 arXiv 首次提交日和论文库收录日；引用处可回到对应原文。工作流只新增 Markdown，不覆盖已有稿件。
+
+- **手动试跑**：打开上述 Actions 页面 → **Run workflow**。取消勾选「发布至研究台」，即可从本次运行的 **Artifacts → research-brief** 下载预览稿，有效期 7 天。
+- **查看发布**：选编成功后，机器人提交新稿，再调用已有的 [Pages 工作流](https://github.com/Hwei-esay/Hwei-esay.github.io/actions/workflows/jekyll.yml)部署最新的 master。无新候选时不提交、不部署。
+- **处理失败**：在运行摘要和失败步骤中区分取源、模型、稿件核验或发布错误。网络或发布中断可重跑失败任务；若仅 Pages 构建失败，重跑对应 Pages 工作流即可。暂停每日更新时，在选编工作流菜单中选择 **Disable workflow**，不影响已上线内容。

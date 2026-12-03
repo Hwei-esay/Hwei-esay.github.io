@@ -107,3 +107,4 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - scripts/research_desk

@@ -9,3 +9,5 @@ vendor/
 .idea/
 .DS_Store
 assets/.DS_Store
+
+__pycache__/

@@ -1,0 +1,111 @@
+name: Daily research briefs
+
+on:
+  schedule:
+    # 18:17 Asia/Shanghai; upstream normally starts at 07:30 UTC.
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "发布至研究台（取消勾选则只生成可下载的预览稿）"
+        type: boolean
+        required: true
+        default: true
+
+permissions: {}
+concurrency:
+  group: research-desk-daily
+  cancel-in-progress: false
+
+jobs:
+  edition:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    permissions:
+      contents: read
+    outputs:
+      ready: ${{ steps.write.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: master
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check editorial rules
+        run: |
+          python -m pip install --disable-pip-version-check beautifulsoup4==4.13.5
+          python -m unittest discover -s scripts/research_desk
+      - name: Select unseen papers
+        id: select
+        run: python scripts/research_desk/daily.py prepare "$RUNNER_TEMP/desk"
+      - name: Restore model weights
+        if: steps.select.outputs.available == 'true'
+        id: weights
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/research-desk/gguf
+          key: research-desk-qwen25-7b-q4km-bb5d59e0-v1
+      - name: Start editor on the runner
+        if: steps.select.outputs.available == 'true'
+        run: bash scripts/research_desk/start-model.sh
+      - name: Cache verified model weights
+        if: steps.select.outputs.available == 'true' && steps.weights.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.cache/research-desk/gguf
+          key: research-desk-qwen25-7b-q4km-bb5d59e0-v1
+      - name: Read the authors' evidence, write and check one brief
+        id: write
+        if: steps.select.outputs.available == 'true'
+        run: python -u scripts/research_desk/daily.py generate "$RUNNER_TEMP/desk"
+      - uses: actions/upload-artifact@v4
+        if: steps.write.outputs.ready == 'true'
+        with:
+          name: research-brief
+          path: ${{ runner.temp }}/desk/draft/*.md
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: edition
+    if: needs.edition.outputs.ready == 'true' && (github.event_name == 'schedule' || inputs.publish)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: master
+      - uses: actions/download-artifact@v4
+        with:
+          name: research-brief
+          path: ${{ runner.temp }}/desk/draft
+      - name: Recheck latest branch for duplicates
+        id: install
+        run: python3 scripts/research_desk/daily.py install "$RUNNER_TEMP/desk"
+      - uses: ruby/setup-ruby@v1
+        if: steps.install.outputs.result == 'new'
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+      - name: Compile before committing
+        if: steps.install.outputs.result == 'new'
+        run: |
+          bundle exec ruby _plugins/research_desk.rb "$RUNNER_TEMP/desk/build"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- tools/research-desk/_briefs/arxiv-*.md
+          git diff --cached --check
+          git commit -m 'Publish a daily condensed-matter research brief'
+          git push origin HEAD:master
+      # A push made by GITHUB_TOKEN does not fire a second push workflow.
+      - name: Deploy the committed edition with the existing Pages workflow
+        if: steps.install.outputs.result != 'superseded'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run jekyll.yml --repo "$GITHUB_REPOSITORY" --ref master
