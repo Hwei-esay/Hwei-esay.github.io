@@ -1,9 +1,11 @@
 import json
 from datetime import date
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from scripts.research_desk import source
 
@@ -47,6 +49,45 @@ BODY = f"""
 
 
 class SourceTests(unittest.TestCase):
+    def test_github_auth_only_on_exact_ref_without_redirect_forwarding(self):
+        urls = [source.REF_API, source.REF_API + "/other", ROOT + "/data.jsonl",
+                "https://arxiv.org/abs/2611.39681"]
+        captured = []
+        def fake_open(req, timeout):
+            captured.append(req)
+            return BytesIO(b"ok")
+        with patch.dict(source.os.environ, {"GITHUB_TOKEN": "test-only"}), \
+                patch.object(source.opener, "open", side_effect=fake_open), patch.object(source.time, "sleep"):
+            for url in urls:
+                self.assertEqual(source._read(url, 4), "ok")
+        self.assertEqual([r.get_header("Authorization") for r in captured],
+                         ["Bearer test-only", None, None, None])
+        self.assertNotIn("Authorization", captured[0].headers)  # not a redirectable header
+        self.assertIsNone(source.NoRedirect().redirect_request(captured[0], None, 302, "", {}, urls[-1]))
+        with patch.dict(source.os.environ, clear=True), patch.object(source.opener, "open", side_effect=fake_open):
+            source._read(source.REF_API, 4)
+        self.assertIsNone(captured[-1].get_header("Authorization"))
+
+    def test_ref_short_rate_limit_retries_once_but_long_limit_and_denial_do_not(self):
+        def error(code, headers, body=b""):
+            return HTTPError(source.REF_API, code, "request failed", headers, BytesIO(body))
+        with patch.object(source.opener, "open", side_effect=[
+                error(403, {"Retry-After": "2"}), BytesIO(b"ok")]), patch.object(source.time, "sleep") as sleep:
+            self.assertEqual(source._read(source.REF_API, 4), "ok")
+            sleep.assert_called_once_with(2)
+        for responses, message, count in [
+                ([error(429, {"X-RateLimit-Remaining":"0", "X-RateLimit-Reset":"2000"})], "rate limit", 1),
+                ([error(403, {}, b'{"message":"Resource not accessible"}')], "HTTP 403", 1),
+                ([error(403, {}, b'{"message":"API rate limit exceeded"}'),
+                  error(403, {}, b'{"message":"API rate limit exceeded"}')], "rate limit", 2)]:
+            with self.subTest(message=message, count=count), patch.object(source.time, "time", return_value=1000), \
+                    patch.object(source.time, "sleep") as sleep, \
+                    patch.object(source.opener, "open", side_effect=responses) as net:
+                with self.assertRaisesRegex(RuntimeError, message):
+                    source._read(source.REF_API, 64)
+                self.assertEqual(net.call_count, count)
+                self.assertEqual(sleep.call_count, count - 1)
+
     def test_discovery_recent_batches_scoped_ranked_pinned_and_deduplicated(self):
         listing = [f"2026-{day}_AI_enhanced_Chinese.jsonl"
                    for day in ("11-25", "11-27", "11-28", "11-29", "12-02", "12-04")]

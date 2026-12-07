@@ -7,6 +7,7 @@ from collections import defaultdict, deque
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import json
+import os
 import re
 import time
 from urllib.error import HTTPError, URLError
@@ -47,6 +48,36 @@ opener = build_opener(NoRedirect())
 _last_arxiv = 0.0
 
 
+def _open(req):
+    if req.full_url != REF_API:
+        return opener.open(req, timeout=30)
+    token = os.getenv("GITHUB_TOKEN")
+    if token:
+        if not re.fullmatch(r"[!-~]+", token):
+            raise RuntimeError("Invalid GITHUB_TOKEN format")
+        req.add_unredirected_header("Authorization", "Bearer " + token)
+    for attempt in range(2):
+        try:
+            return opener.open(req, timeout=30)
+        except HTTPError as e:
+            if e.code not in (403, 429):
+                raise
+            with e:
+                remaining = e.headers.get("X-RateLimit-Remaining")
+                retry = e.headers.get("Retry-After", "")
+                reset = e.headers.get("X-RateLimit-Reset", "")
+                if (e.code != 429 and remaining != "0" and not retry
+                        and b"rate limit" not in e.read(4096).lower()):
+                    raise
+            waits = [int(retry)] if retry.isdecimal() else []
+            if remaining == "0" and reset.isdecimal():
+                waits.append(int(reset) - int(time.time()) + 1)
+            wait = max(1, max(waits, default=60))
+            if attempt or wait > 60:
+                raise RuntimeError(f"GitHub API rate limit for upstream data ref; retry in {wait} seconds") from None
+            time.sleep(wait)
+
+
 def _read(url, limit):
     global _last_arxiv
     if url.startswith("https://arxiv.org/"):
@@ -54,7 +85,7 @@ def _read(url, limit):
         _last_arxiv = time.monotonic()
     req = Request(url, headers={"User-Agent": "Hwei-Research-Desk/1.0 (+https://hwei-esay.github.io/tools/research-desk/)"})
     try:
-        with opener.open(req, timeout=30) as response:
+        with _open(req) as response:
             data = response.read(limit + 1)
     except HTTPError as e:
         if url.startswith("https://arxiv.org/") and e.code in (404, 410):

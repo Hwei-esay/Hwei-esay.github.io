@@ -1,11 +1,27 @@
+import json
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
-from daily import install, previous_edition, shortlist
+from daily import generate, install, previous_edition, shortlist
+from editor import Rejected
 
 
 class EditionTests(unittest.TestCase):
+    def test_rejected_batch_reports_candidates_but_does_not_publish(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            rows = [{"id": f"2612.0000{i}", "day": "2026-12-04"} for i in range(1, 5)]
+            (work / "choices.json").write_text(json.dumps(rows))
+            with (patch("source.fetch_paper", side_effect=lambda row: row),
+                  patch("editor.generate_brief", side_effect=Rejected("结果分析：原文依据无效")),
+                  patch("daily.note") as summary, self.assertRaises(SystemExit)):
+                generate(work)
+            self.assertIn("arXiv:2612.00003", summary.call_args.args[0])
+            self.assertNotIn("arXiv:2612.00004", summary.call_args.args[0])
+            self.assertFalse((work / "draft").exists())
+
     def test_latest_batch_only_and_order(self):
         rows = [{"day": x, "n": n} for n, x in enumerate(["2026-12-02", "2026-12-01", "2026-12-02"])]
         self.assertEqual([r["n"] for r in shortlist(rows, "")], [0, 2])

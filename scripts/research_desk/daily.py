@@ -1,5 +1,6 @@
 """Choose at most one brief per new digest edition. Run from the repository root."""
 import argparse
+from html import escape
 import json
 import os
 from pathlib import Path
@@ -57,7 +58,7 @@ def prepare(work):
 def generate(work):
     from source import fetch_paper, UnusablePaper
     from editor import make_client, generate_brief, Rejected
-    complete, attempts = make_client(), 0
+    complete, rejections = make_client(), []
     for row in json.loads((work / "choices.json").read_text(encoding="utf-8")):
         ident = row["id"]
         print(f"Checking arXiv:{ident}", flush=True)
@@ -66,12 +67,12 @@ def generate(work):
         except UnusablePaper as exc:
             print(f"Skip {ident}: {exc}", flush=True)
             continue
-        attempts += 1
         try:
             text = generate_brief(paper, complete)
         except Rejected as exc:
             print(f"Skip {ident}: {exc}", flush=True)
-            if attempts >= 3:
+            rejections.append((ident, str(exc)))
+            if len(rejections) >= 3:
                 break
             continue
         output = work / "draft"
@@ -81,8 +82,10 @@ def generate(work):
         status("ready", "true")
         note(f"已生成 {row['day']} 批次 [arXiv:{ident}]({paper['source']}) 的中文简报。")
         return
-    if attempts:
-        raise SystemExit(f"检查了 {attempts} 篇作者稿，均未通过稿件核验；没有发布。")
+    if rejections:
+        note("以下作者稿未通过核验，本批次没有发布：\n\n" + "\n".join(
+            f"- arXiv:{ident}：<code>{escape(reason)}</code>" for ident, reason in rejections))
+        raise SystemExit(f"检查了 {len(rejections)} 篇作者稿，均未通过稿件核验；没有发布。")
     note("候选缺少可核对的作者 HTML 正文，本次不发布。")
 
 

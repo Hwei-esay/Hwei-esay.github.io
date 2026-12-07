@@ -40,6 +40,8 @@ jobs:
           python -m unittest discover -s scripts/research_desk
       - name: Select unseen papers
         id: select
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/research_desk/daily.py prepare "$RUNNER_TEMP/desk"
       - name: Restore model weights
         if: steps.select.outputs.available == 'true'

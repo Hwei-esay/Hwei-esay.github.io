@@ -24,7 +24,7 @@ def fixture():
         "在层状晶体中，目前还不清楚声子频率会怎样随层间距改变。",
         "作者利用密度泛函理论，在同一压力下比较两种层状结构。",
         "层间距增大时，模型中剪切模的频率从 6 THz 降至 5 THz。"))):
-        draft[key] = {"id":"E"+str(i+1), "quote":texts[i], "text":s}
+        draft[key] = {"id":f"E{i+1}-1", "text":s}
     return p, draft
 
 
@@ -47,7 +47,7 @@ class EditorTests(TestCase):
                      "## 研究背景", "## 研究内容", "## 结果分析", "自动编写", self.paper["record_url"]):
             self.assertIn(term, md)
         self.assertEqual(md.count("[原文依据](https://arxiv.org/html/2401.10101v2#"), 3)
-        self.assertNotIn(self.draft["result"]["quote"], md)
+        self.assertNotIn(self.paper["evidence"][2]["text"], md)
         self.paper["journal_ref"]="Unknown Journal 4 (2023)"
         self.assertIn('journal: "arXiv 作者稿"', self.render())
 
@@ -57,10 +57,46 @@ class EditorTests(TestCase):
                 self.draft["result"]["text"]="作者计算得到较大层间距下的剪切模频率为 "+t+"。"
                 self.render()
 
-    def test_quote_must_be_in_the_corresponding_passage(self):
-        self.draft['result']['quote']=self.draft['background']['quote']
-        with self.assertRaisesRegex(editor.Rejected,"逐字复制"):
+    def test_quote_is_copied_by_program_from_valid_id_only(self):
+        item = self.paper["evidence"][2]
+        intro = "A long figure caption separates different temperature ranges, avoiding confusion between results for different samples."
+        original = item["text"]
+        item["text"] = intro + " " + original
+        self.draft["result"]["id"] = "E3-2"
+        def complete(messages, schema):
+            user = json.loads(messages[-1]["content"])
+            if schema is editor.REVIEW:
+                self.assertEqual(user["sections"]["result"]["quote"], original)
+                self.assertEqual(user["sections"]["result"]["passage"], item["text"])
+                return '{"basis":"计算或推导","verdict":"通过"}'
+            ids = schema["properties"]["result"]["properties"]["id"]["enum"]
+            self.assertIn("E3-2", ids)
+            self.assertEqual(next(e["text"] for e in user["evidence"] if e["id"]=="E3-2"),original)
+            return json.dumps(self.draft)
+        self.assertIn(item["url"], editor.generate_brief(self.paper,complete))
+        self.draft["method"]["id"]="E3-1"
+        with self.assertRaisesRegex(editor.Rejected,"不同"):
             self.render()
+        self.draft["result"]["id"]="E99-1"
+        with self.assertRaisesRegex(editor.Rejected,"结果分析的正文证据编号无效"):
+            self.render()
+
+    def test_scientific_notation_and_line_wraps_become_safe_literal_text(self):
+        # Common notation in the rejected 2612.06166 / 2612.04868 candidates.
+        text = "**WTe$_2$** 样品在 17 K 和\n297 K 的声子测量中表现出差异。"
+        self.assertEqual(editor._safe_prose(text, 15, 180, "摘要"),
+                         "WTe₂ 样品在 17 K 和 297 K 的声子测量中表现出差异。")
+        raw = r"模型在 [001] 方向预测 Josephson $\pi$ 结在温度 T < 10 K 时行为不同。"
+        self.assertIn("[001] 方向预测 Josephson π 结", editor._safe_prose(raw, 20, 180, "摘要"))
+        self.assertEqual(editor._safe_prose(r"研究者考察了 \(T_{d}\) 相的低温电导。", 10, 100,"方法"),
+                         "研究者考察了 T_d 相的低温电导。")
+
+    def test_failure_diagnostics_identify_field_and_codepoint_without_logging_model_text(self):
+        for payload in ("<svg/onload=PRIVATE_SNIPPET>", r"\unknown{PRIVATE_SNIPPET}", "\u202ePRIVATE_SNIPPET"):
+            self.draft["summary"]="研究者在模型中比较了两种层状晶体的声子频率。" + payload
+            with self.assertRaisesRegex(editor.Rejected, r"初稿：摘要：.*U\+[0-9A-F]+.*返修：摘要") as caught:
+                self.render()
+            self.assertNotIn("PRIVATE_SNIPPET",str(caught.exception))
 
     def test_tex_math_spacing_survives_unit_comparison(self):
         editor._validate_numbers("剪切模的频率为 5.2 THz。", r"we obtain 5.2\,\mathrm{THz}")
@@ -101,12 +137,12 @@ class EditorTests(TestCase):
             attempts.append(schema)
             if len(attempts)==1:
                 return '{}'
-            if schema is editor.DRAFT:
+            if schema is not editor.REVIEW:
                 self.assertIn('revision',messages[-1]['content'])
                 return json.dumps(self.draft)
             return '{"basis":"计算或推导","verdict":"通过"}'
         self.assertIn("## 结果分析",editor.generate_brief(self.paper,complete))
-        self.assertEqual(attempts,[editor.DRAFT,editor.DRAFT,editor.REVIEW])
+        self.assertEqual([s is editor.REVIEW for s in attempts], [False,False,True])
         with patch.object(editor,"build_opener") as op:
             op.return_value.open.side_effect=OSError("service unavailable")
             with self.assertRaisesRegex(RuntimeError,"推理服务"):
@@ -124,7 +160,6 @@ class EditorTests(TestCase):
         self.paper["title"] = title
         self.paper["evidence"][0]["text"] = (
             "A half-quantized electrical conductance plateau alone does not distinguish the relevant phases.")
-        self.draft["background"]["quote"] = self.paper["evidence"][0]["text"]
         bad = [
             ("title", "空间分辨的能量耗散作为拓扑超导体的指纹", "指纹"),
             ("title", "静态涡旋改变拓扑超导体边缘的耗散分布", "手性"),
