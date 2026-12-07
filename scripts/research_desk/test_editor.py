@@ -192,3 +192,49 @@ class EditorTests(TestCase):
         self.draft["category"] = "实验进展"
         with self.assertRaisesRegex(editor.Rejected, "不属于实验进展"):
             self.render(basis="计算或推导")
+
+    def test_experiment_must_name_the_correct_probe_sample_and_observable(self):
+        # Real failure pattern, arXiv:2612.06166v1, methods and Fig. 1b.
+        self.paper["title"] = "Electron-Phonon Coupling in the Weyl Semimetal WTe$_2$"
+        for item, body in zip(self.paper["evidence"], [
+                "Previous work on two-dimensional materials motivates a test of electron-phonon coupling.",
+                "We performed inelastic x-ray scattering (IXS) on single crystals in transmission geometry. "
+                "Linewidths were fitted to each phonon spectrum.",
+                "The experimental phonon linewidth and calculated electronic response yield the electron-phonon "
+                "coupling matrix elements. Figure 5 shows a 2D density plot."]):
+            item["text"] = body
+        self.draft.update(title="不同温度下二碲化钨单晶的电子–声子耦合表现出方向差异",
+                          category="实验进展", summary="作者测量二碲化钨的声子谱，并结合计算得到耦合矩阵元。")
+        self.draft["background"]["text"]="已有工作考察了二维材料，这里研究其他体系中耦合的方向依赖性。"
+        self.draft["method"]["text"]="作者使用非弹性 X 射线散射（IXS）测量单晶的声子谱，并拟合线宽（linewidth）。"
+        self.draft["result"]["text"]="研究者结合声子线宽和计算的电子响应，提取了电子–声子耦合矩阵元。"
+        self.assertIn("提取了", self.render(basis="计算与实测"))
+        for part, new_text, error in [
+                ("summary","通过中子散射实验，研究者考察了二碲化钨不同方向的电子–声子耦合。","中子散射"),
+                ("method","作者使用中子散射（IXS）技术测量单晶的声子振动频谱和线宽。","中子散射"),
+                ("title","钨碲二维材料中电子–声子耦合表现出明显的方向差异","样品维数"),
+                ("title","二维 WTe₂ 中电子–声子耦合表现出明显的方向差异","样品维数"),
+                ("summary","作者在单晶中直接测量了电子–声子耦合矩阵元随温度的变化。","直接测量"),
+                ("result","作者发现电子–声子耦合的 linewidth 随降温出现变化。","线宽")]:
+            obj, key = (self.draft[part],"text") if part in editor.SECTIONS else (self.draft,part)
+            with self.subTest(part=part, new=new_text):
+                prev,obj[key] = obj[key],new_text
+                with self.assertRaisesRegex(editor.Rejected,error):
+                    self.render(basis="计算与实测")
+                obj[key] = prev
+
+    def test_positive_grounded_dimension_and_direct_measurement_still_pass(self):
+        self.paper["title"]="Phonon linewidths in two-dimensional WTe$_2$"
+        self.paper["evidence"][1]["text"]=(
+            "We directly measured the phonon linewidth and extracted the coupling matrix element. "
+            "Both inelastic neutron scattering (INS) and x-ray scattering (IXS) were considered.")
+        self.draft["title"]="不同方向上二维材料的声子线宽具有明显差别"
+        self.draft["category"]="实验进展"
+        self.draft["method"]["text"]="作者用中子散射（INS）直接测量了声子线宽，再提取电子–声子耦合矩阵元。"
+        self.assertIn("提取电子", self.render(basis="计算与实测"))
+        self.draft["method"]["text"]=self.draft["method"]["text"].replace("（INS）","（IXS）")
+        with self.assertRaisesRegex(editor.Rejected,"缩写不符"):
+            self.render(basis="计算与实测")
+        self.draft["method"]["text"]="作者用散射实验直接测量了声子耦合矩阵元，从而考察它随温度的变化。"
+        with self.assertRaisesRegex(editor.Rejected,"直接测量"):
+            self.render(basis="计算与实测")
