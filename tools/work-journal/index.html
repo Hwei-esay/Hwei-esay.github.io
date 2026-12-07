@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ed"><title>行间 · 工作日志</title>
+<link rel="stylesheet" href="journal.css"><script defer src="journal.js"></script><script defer src="reports.js"></script>
+</head><body>
+<header class="mast"><div class="mast-inner"><div class="brand"><svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="6" fill="currentColor"/><g fill="none" stroke="#fff4e6" stroke-width="1.6"><path d="M8 9h8c1.3 0 2 .7 2 2v16c0-1.5-1-2-2-2H8z M28 9h-8c-1.3 0-2 .7-2 2v16c0-1.5 1-2 2-2h8z"/><path d="M10 14h5m-5 4h5m6-4h4m-4 4h4"/></g></svg><b>行间</b><i></i><span>工作手记</span></div><nav class="viewnav" aria-label="工作记录"><a id="dailyLink" href="#day" aria-current="page">写日志</a><a id="weeklyLink" href="#week">周工作记录</a><a id="monthlyLink" href="#month">月工作记录</a></nav><span class="local"><i></i>本地笔记本</span></div></header>
+<main><div id="dayView"><div class="intro"><div><div class="eyebrow"><span></span> WORK JOURNAL</div><h1>工作日志</h1></div><button class="submit" id="submit" title="提交当前日期的日志（⌘ / Ctrl + Enter）"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>提交日志</span></button></div>
+<div class="desk"><section class="paper" aria-labelledby="pageDate">
+<div class="sheethead"><div class="folio">日 录 <i></i> DAILY ENTRY</div><div class="seal" aria-hidden="true">行間</div>
+<div class="dateline"><h2 id="pageDate"></h2><button class="week" id="week" title="选择日志日期"></button></div>
+</div>
+<div class="ruling"><textarea rows="1" id="entry" aria-label="工作日志正文" placeholder="今天完成了哪些工作？" spellcheck="false"></textarea></div>
+<footer class="sheetfoot"><span id="saveState" role="status"></span><div class="sheet-tools"><span id="chars">0 字</span><button id="clearDay" class="text-action" hidden>清除当日提交</button><button id="undoClear" class="text-action" hidden>撤销清除</button></div></footer>
+</section>
+<aside><section class="calendar" aria-label="日志日历"><div class="side-label">日历 <i></i> CALENDAR</div><div class="monthbar"><h2 id="month"></h2><div><button id="prev" class="arrow" aria-label="上个月"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button id="next" class="arrow" aria-label="下个月"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+<div class="weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div id="days"></div>
+<div class="calfoot"><span><i></i>已提交</span><button id="today">回到今天 ↗</button></div></section>
+<section class="archive"><div class="archivehead"><div class="side-label">近期日志 <i></i> ARCHIVE</div><span id="total">00</span></div><div id="history"></div><button id="export" hidden>导出全部日志 ↓</button></section></aside></div>
+</div>
+<section id="reportView" hidden aria-labelledby="reportTitle">
+  <div class="intro"><div><div class="eyebrow"><span></span><b id="reportEnglish"></b></div><h1 id="reportTitle" tabindex="-1"></h1></div></div>
+  <div class="desk">
+    <article class="paper report-paper" aria-labelledby="rangeTitle">
+      <header class="report-head">
+        <div class="folio">合 订 <i></i> COLLECTED ENTRIES</div>
+        <div class="seal" id="reportSeal" aria-hidden="true"></div>
+        <h2 id="rangeTitle"></h2>
+        <div class="report-meta"><span id="reportCount"></span><a id="reportDownload" hidden>下载 Markdown ↓</a></div>
+      </header>
+      <div id="reportEntries"></div>
+    </article>
+    <aside class="report-rail">
+      <section class="calendar"><div class="side-label">翻阅 <i></i> PERIOD</div>
+        <div class="period-step"><a id="earlier"></a><a id="present"></a><a id="later"></a></div>
+      </section>
+      <section class="archive"><div class="side-label" id="periodIndexTitle"></div><div id="periodIndex"></div></section>
+    </aside>
+  </div>
+</section>
+<footer class="colophon"><span>行间 · 个人工作手记</span><span>WORK JOURNAL <b>/</b> VOL. 01</span></footer></main>
+<dialog id="clearDialog" aria-labelledby="clearTitle" aria-describedby="clearHint">
+  <form method="dialog"><div class="folio">日 录 <i></i> DAILY ENTRY</div>
+    <h2 id="clearTitle">清除当日提交？</h2><p id="clearHint"></p>
+    <div class="dialog-actions"><button id="cancelClear" autofocus value="cancel">取消</button><button id="confirmClear" value="confirm">确认清除</button></div>
+  </form>
+</dialog>
+</body></html>
