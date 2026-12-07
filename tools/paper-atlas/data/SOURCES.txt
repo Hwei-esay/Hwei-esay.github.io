@@ -1,0 +1,9 @@
+Paper Atlas — public demonstration dataset
+Source: OpenAlex (https://openalex.org/W2787217498).
+Seed: Observation of chiral phonons. DOI: 10.1126/science.aar2711.
+The sampling time, limits and source are recorded in example.json (coverage).
+The graph is calculated locally from a bounded sample of matched citations.
+OpenAlex bibliographic metadata: https://openalex.org/terms.
+This public sample contains no abstract text or abstract indices. The visitor's
+browser requests abstracts from OpenAlex as needed and caches them locally.
+No full papers or personal browsing history are distributed.

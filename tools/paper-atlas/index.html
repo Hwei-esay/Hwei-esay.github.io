@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN" data-runtime="pages">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f2" />
+    <title>Paper Atlas · 论文图谱</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./lib/d3.v7.min.js"></script>
+    <script defer src="./network.js"></script>
+    <script defer src="./graph-engine.js"></script>
+    <script defer src="./pages-api.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="./" aria-label="Paper Atlas 首页"
+        ><svg viewBox="0 0 46 44" aria-hidden="true">
+          <path
+            d="M6 27 18 5 36 17 25 37 6 27 36 17M18 5l7 32"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+          />
+          <g fill="currentColor">
+            <circle cx="6" cy="27" r="4.6" />
+            <circle cx="18" cy="5" r="3.3" />
+            <circle cx="36" cy="17" r="5" />
+            <circle cx="25" cy="37" r="3.7" />
+          </g></svg
+        ><span>Paper Atlas</span></a
+      >
+      <div class="search-wrap">
+        <form id="search-form" role="search">
+          <i data-icon="search"></i
+          ><input
+            type="search"
+            id="search-input"
+            autocomplete="off"
+            aria-label="输入论文标题或 DOI"
+            placeholder="输入论文标题或 DOI"
+          /><button type="submit" title="搜索论文" aria-label="搜索论文">
+            <i data-icon="enter"></i>
+          </button>
+        </form>
+        <div class="popover search-results" id="results" hidden></div>
+      </div>
+      <div class="history-wrap">
+        <button id="history-btn" class="quiet" aria-expanded="false">
+          <i data-icon="history"></i><span>历史图谱</span>
+        </button>
+        <div id="history-pop" class="popover" hidden></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="kicker">
+            <span class="k-line"></span> 文献图谱
+            <span class="divider"></span> PAPER ATLAS
+          </div>
+          <h1 id="seed-title">论文关系图谱</h1>
+          <div id="seed-info" class="seed-info">正在打开本地示例…</div>
+        </div>
+        <div id="stats" class="stats"></div>
+      </section>
+      <div
+        id="feedback"
+        class="feedback"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+      <section class="workspace" aria-label="论文探索工作台">
+        <nav class="tabs">
+          <div id="tab-group">
+            <button data-tab="similar" id="tab-similar" class="active">
+              <i data-icon="network"></i>相似图谱</button
+            ><button data-tab="prior" id="tab-prior">
+              <i data-icon="prior"></i>基础文献</button
+            ><button data-tab="derivative" id="tab-derivative">
+              <i data-icon="next"></i>后续研究
+            </button>
+          </div>
+          <div class="tools">
+            <button id="back" class="quiet" hidden>
+              <i data-icon="back"></i>返回上一图
+            </button>
+            <div class="tool-group">
+              <button id="year-menu" class="quiet" aria-expanded="false">
+                <i data-icon="filter"></i><span>年份</span>
+              </button>
+              <div id="year-pop" class="popover" hidden></div>
+            </div>
+            <div class="tool-group">
+              <button id="export-menu" class="quiet" aria-expanded="false">
+                <i data-icon="export"></i>导出
+              </button>
+              <div id="export-pop" class="popover" hidden>
+                <button id="export-bib">
+                  <i data-icon="book"></i> 当前列表 · BibTeX</button
+                ><button id="export-json">
+                  <i data-icon="code"></i> 完整图谱 · JSON
+                </button>
+              </div>
+            </div>
+          </div>
+        </nav>
+        <div class="columns">
+          <aside id="papers-panel">
+            <div class="panel-heading">
+              <h2>图内论文</h2>
+              <span id="paper-total" class="badge">—</span>
+            </div>
+            <div class="column-sub">按与中心论文的相似度排列</div>
+            <div id="papers" class="scroll-list"></div>
+          </aside>
+          <section id="middle">
+            <div class="map-top">
+              <div class="eyebrow">
+                <span class="dot"></span><span id="middle-label">关系网络</span>
+              </div>
+              <div id="views" class="segments">
+                <button
+                  id="view-map"
+                  class="active"
+                  aria-label="图谱视图"
+                  title="图谱视图"
+                >
+                  <i data-icon="network"></i></button
+                ><button id="view-list" aria-label="列表视图" title="列表视图">
+                  <i data-icon="list"></i>
+                </button>
+              </div>
+            </div>
+            <div id="atlas-graph" aria-label="论文相似关系图"></div>
+            <div id="map-list" hidden></div>
+            <div id="map-foot">
+              <div id="legend"></div>
+              <div class="zoom">
+                <button id="zoom-out" aria-label="缩小图谱" title="缩小">
+                  <i data-icon="minus"></i></button
+                ><button id="fit" aria-label="适应画布" title="适应画布">
+                  <i data-icon="fit"></i></button
+                ><button id="zoom-in" aria-label="放大图谱" title="放大">
+                  <i data-icon="plus"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+          <aside id="right">
+            <div class="panel-heading">
+              <h2 id="detail-heading">论文详情</h2>
+              <i data-icon="panel"></i>
+            </div>
+            <div id="inspector" tabindex="-1"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" aria-label="Paper Atlas 页脚">
+      <nav class="footer-nav" aria-label="论文工具快捷导航">
+        <a href="../../links/">网站工具</a>
+        <a href="#search-input">论文检索</a>
+        <a href="#tab-similar">相似图谱</a>
+        <a href="#tab-prior">基础文献</a>
+        <a href="#tab-derivative">后续研究</a>
+      </nav>
+      <div class="footer-source">
+        <span>数据来源：<a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a></span>
+        <details id="scope">
+          <summary>数据范围与计算方法</summary>
+          <div class="footer-method">
+            <span id="source-text">OpenAlex</span>
+            <p id="scope-text"></p>
+          </div>
+        </details>
+      </div>
+      <p class="footer-credit">
+        <span>© 2026 Paper Atlas</span><span>图谱设计基于 <a href="https://www.connectedpapers.com/" target="_blank" rel="noopener noreferrer">Connected Papers</a></span>
+      </p>
+    </footer>
+  </body>
+</html>

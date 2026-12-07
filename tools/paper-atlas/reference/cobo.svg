@@ -1,0 +1,566 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-85.50 -76.57 174.88 148.15" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="name desc">
+  <title id="name">原站实测对照 · Cobo 2011 / Sajovic 2022</title>
+  <desc id="desc">2026-12-02 公开图谱选中 Sajovic 2022 时的静态实测帧。保留节点位置、大小、年份色、全部可见连线与标签。青蓝边连接所选论文与种子。这是 Connected Papers 的可见几何，而非本地 OpenAlex 推荐集。</desc>
+  <metadata>{"source_url": "https://www.connectedpapers.com/main/0b4c513b66754d5e7c700508629e2d28b1061609/Science-mapping-software-tools%3A-Review%2C-analysis%2C-and-cooperative-study-among-tools/graph", "observed_date": "2026-12-02", "evidence_id": "ev_38329eec32f469eaee846d0f0d9cf4dafc4e63fed8e614bafe27ccff44dfa72e"}</metadata>
+  <defs>
+    <filter id="shadow" x="-160%" y="-160%" width="420%" height="420%">
+      <feDropShadow dx="0" dy=".7" stdDeviation="1.8" flood-color="#000" flood-opacity=".42" />
+    </filter>
+  </defs>
+  <rect x="-85.50471449999999" y="-76.5708215" width="174.88216169999998" height="148.1484552" fill="white" />
+  <g id="papers">
+    <g id="paper-edea882e8294537c76e16339ce32c2dd96753025">
+      <title>Software survey: VOSviewer, a computer program for bibliometric mapping</title>
+      <circle cx="-13.9912986" cy="-39.872947" r="15.9827255" fill="#83a4a5" />
+    </g>
+    <g id="paper-aa59bd28fb4ca88a8c5ad1ce81943b385090cd77">
+      <title>bibliometrix: An R-tool for comprehensive science mapping analysis</title>
+      <circle cx="3.8212428" cy="-15.3992348" r="14.8144557" fill="#3c7071" />
+    </g>
+    <g id="paper-da30b84925764b550b55c7d00596f8f1b9608fe2">
+      <title>Co-citation in the scientific literature: A new measure of the relationship between two documents</title>
+      <circle cx="-49.1332839" cy="-49.0392293" r="11.1538671" fill="#bfd1d1" />
+    </g>
+    <g id="paper-0b4c513b66754d5e7c700508629e2d28b1061609">
+      <title>Science mapping software tools: Review, analysis, and cooperative study among tools</title>
+      <circle cx="-3.5117636" cy="-6.8054108" r="9.7430974" fill="#6f9596" />
+    </g>
+    <g id="paper-68300052245f0f3aed1a4d65943e436cf1227242">
+      <title>Bibliographic coupling between scientific papers</title>
+      <circle cx="-65.6748443" cy="-36.1945777" r="9.62735" fill="#c9d8d8" />
+    </g>
+    <g id="paper-d593f5b20e23702e6ff3e0202380c651330be006">
+      <title>An approach for detecting, quantifying, and visualizing the evolution of a research field: A practical application to the Fuzzy Sets Theory field</title>
+      <circle cx="-16.0987234" cy="-0.6201176" r="9.0457093" fill="#6f9596" />
+    </g>
+    <g id="paper-35ae0fed98f86464db10e0f1fccf92d9842024cb">
+      <title>A unified approach to mapping and clustering of bibliometric networks</title>
+      <circle cx="-16.1435877" cy="-60.6617649" r="8.9090566" fill="#799d9d" />
+    </g>
+    <g id="paper-31e3b9e125f4bdc9055752c8285b28997fb99ff1">
+      <title>Co-word analysis as a tool for describing the network of interactions between basic and technological research: The case of polymer chemsitry</title>
+      <circle cx="-50.3114343" cy="-12.5369538" r="8.638777" fill="#abc2c2" />
+    </g>
+    <g id="paper-65a3454d7fd33dceafc1fff63eb63533b5504d77">
+      <title>From translations to problematic networks: An introduction to co-word analysis</title>
+      <circle cx="-63.4893188" cy="-19.1411953" r="8.6227562" fill="#b5c9c9" />
+    </g>
+    <g id="paper-00d52ad69f539e0419d6f3e42ff16d48e5dfc241">
+      <title>Visualizing knowledge domains</title>
+      <circle cx="-32.5910369" cy="-36.245646" r="8.5610367" fill="#8dacac" />
+    </g>
+    <g id="paper-abb8c261d3c9c42c9790ebe047782803c4a9d4f4">
+      <title>Software tools for conducting bibliometric analysis in science: An up-to-date review</title>
+      <circle cx="5.4281324" cy="4.8929484" r="8.5368481" fill="#1e5a5b" />
+    </g>
+    <g id="paper-af500c33bfbae242c507ce3c96ac43e7b4f56b40">
+      <title>A comparison of two techniques for bibliometric mapping: Multidimensional scaling and VOS</title>
+      <circle cx="3.3186442" cy="-56.249866" r="7.2582352" fill="#799d9d" />
+    </g>
+    <g id="paper-cdec7d8affbb07f53061b1bd786c1558c3b6ff7a">
+      <title>Knowledge Discovery Through Co-Word Analysis</title>
+      <circle cx="-73.5704275" cy="-42.5723335" r="6.934287" fill="#97b3b3" />
+    </g>
+    <g id="paper-bd24420218cac6f5039c7a40189568ff4fae6048">
+      <title>Software Engineering as Seen through Its Research Literature: A Study in Co-Word Analysis</title>
+      <circle cx="-66.9078647" cy="8.569467" r="6.3233602" fill="#a1babb" />
+    </g>
+    <g id="paper-1cf49db24053fb9c7a161aa9c12e35cdfb8923f2">
+      <title>Some bibliometric procedures for analyzing and evaluating research fields</title>
+      <circle cx="7.2242387" cy="20.0476033" r="6.1944306" fill="#3c7071" />
+    </g>
+    <g id="paper-22a6d8614eabe7d845be61fb954c8079d7f8f71e">
+      <title>Mapping the Evolution of Social Research and Data Science on 30 Years of Social Indicators Research</title>
+      <circle cx="19.1143024" cy="-24.3735213" r="6.1329367" fill="#1e5a5b" />
+    </g>
+    <g id="paper-a64218494f148f6adda3e9e4008828956daf9118">
+      <title>Bibliometric visualisation: an application in tourism crisis and disaster management research</title>
+      <circle cx="61.1845245" cy="-26.0296715" r="5.8200966" fill="#286262" />
+    </g>
+    <g id="paper-fb6e9d81fa58d5806860a9e2d1acf4eb181f14a4">
+      <title>Analyzing the Scientific Evolution of Social Work Using Science Mapping</title>
+      <circle cx="-16.3024716" cy="18.3292978" r="5.7475791" fill="#507f80" />
+    </g>
+    <g id="paper-e5a54d0deedb9614b8e6385394dcd5b1da86fec4">
+      <title>Twenty years of the Journal of Knowledge Management: a bibliometric analysis</title>
+      <circle cx="30.5745654" cy="32.9454315" r="5.7016667" fill="#32696a" />
+    </g>
+    <g id="paper-0ec5ae5afe2bb2f196dffee827901fc2e2ae9ebb">
+      <title>Past, Present, and Future of Electronic Word of Mouth (EWOM)</title>
+      <circle cx="36.2588109" cy="-10.0120006" r="5.6803711" fill="#145354" />
+    </g>
+    <g id="paper-dc50627feef176184bab12ecb744c5b252589b29">
+      <title>An application of co-word analysis and bibliometric maps for detecting the most highlighting themes in the consumer behaviour research from a longitudinal perspective</title>
+      <circle cx="-37.5995738" cy="34.862264" r="5.2896836" fill="#658e8f" />
+    </g>
+    <g id="paper-29d45300008824ed59dca92db2270f336653a8d8">
+      <title>25years at Knowledge-Based Systems</title>
+      <circle cx="-19.0709259" cy="40.0676357" r="5.0409433" fill="#507f80" />
+    </g>
+    <g id="paper-4b03578963a29ead562afae64339b0597208c25e">
+      <title>Industry 4.0: a perspective based on bibliometric analysis</title>
+      <circle cx="5.923541" cy="51.8569047" r="4.7421608" fill="#32696a" />
+    </g>
+    <g id="paper-8160e7507bcd93294a7ae79e86b09adf85cda62b">
+      <title>Science Mapping Analysis Software Tools: A Review</title>
+      <circle cx="19.8847" cy="10.79625" r="4.5010641" fill="#286262" />
+    </g>
+    <g id="paper-c1cf4458371f71934d55efdec44029143af9b1fa">
+      <title>Knowledge management: A global examination based on bibliometric analysis</title>
+      <circle cx="54.11152" cy="16.7146066" r="4.042418" fill="#286262" />
+    </g>
+    <g id="paper-8c02a0ac6e415ff0d4d66efb2f83e479c69a9869">
+      <title>Bibliometric Analysis of Visualizations in Computer Graphics: A Study</title>
+      <circle cx="40.9443364" cy="60.6945797" r="3.883054" fill="#0a4b4c" filter="url(#shadow)" />
+    </g>
+    <g id="paper-95de0bfd5d921f5bebc1c1a436fb0aa59c0dbaeb">
+      <title>Emotions and Sport Management: A Bibliometric Overview</title>
+      <circle cx="68.2274472" cy="31.3952938" r="3.8353987" fill="#1e5a5b" />
+    </g>
+    <g id="paper-8017c56654d1e5c91a925e344f45d251b9d874a6">
+      <title>Analyzing the research in Integrative &amp; Complementary Medicine by means of science mapping.</title>
+      <circle cx="-8.0564854" cy="50.575336" r="3.7510392" fill="#5a8787" />
+    </g>
+    <g id="paper-2a2c5cc8720b6668b485760b11a971dd3d6006e0">
+      <title>A bibliometric study about the research based on hybridating the fuzzy logic field and the other computational intelligent techniques: A visual approach</title>
+      <circle cx="-37.7257165" cy="20.6109064" r="3.659374" fill="#799d9d" />
+    </g>
+    <g id="paper-818772765366bc421d5cbfc107c018ca53615704">
+      <title>Bibliometric Tools for Discovering Information in Database</title>
+      <circle cx="-3.9009972" cy="28.9362905" r="3.4927539" fill="#467878" />
+    </g>
+    <g id="paper-2101fd5a64e0884e7f10fbb1e97e881b23ac60ed">
+      <title>An Empirical Study on Visualizing the Intellectual Structure and Hotspots of Big Data Research from a Sustainable Perspective</title>
+      <circle cx="33.5717324" cy="54.0907589" r="3.4461335" fill="#32696a" />
+    </g>
+    <g id="paper-ab6ad596f09788fc82e2e56e18b45ad4f85191f9">
+      <title>Bibliometric Visualization and Analysis Software: State of the Art, Workflows, and Best Practices</title>
+      <circle cx="18.8612226" cy="-7.4910219" r="3.4219031" fill="#286262" />
+    </g>
+    <g id="paper-baa07b093b45fe670daefbb086f7ffdccf17fec7">
+      <title>A Bibliometric Overview of the International Journal of Interactive Multimedia and Artificial Intelligence</title>
+      <circle cx="51.9234902" cy="35.4904107" r="3.3713827" fill="#32696a" />
+    </g>
+    <g id="paper-e4d84e7a3604fe49d6520f9093be0e844486b374">
+      <title>Evolution of the Concept and Scientific Mapping of Sustainable Human Resource Management S-(HRM)</title>
+      <circle cx="19.2722992" cy="52.2074694" r="3.0961449" fill="#004445" />
+    </g>
+    <g id="paper-d0834e9f9acac03c9d0d94c55c8babcd5a5386b0">
+      <title>Bibliometric science mapping as a popular trend: chosen examples of visualisation of international research network results</title>
+      <circle cx="39.6850078" cy="-26.6196646" r="3.0584216" fill="#3c7071" />
+    </g>
+    <g id="paper-6b19a54f0bff4c8eac9f32e8fc135f67dbd804a1">
+      <title>Co-words Analysis of the Last Ten Years of the International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems</title>
+      <circle cx="2.883871" cy="41.3290828" r="2.9307822" fill="#32696a" />
+    </g>
+    <g id="paper-f1ea1afb05f7ba429875af6fcc7394f2715dd24e">
+      <title>Co-words Analysis of the Last Ten Years of the Fuzzy Decision Making Research Area</title>
+      <circle cx="12.0407911" cy="37.6118788" r="2.828448" fill="#3c7071" />
+    </g>
+    <g id="paper-6c49f32aaacfa2244a1e83eb39525c9b8df562be">
+      <title>Strategic planning research through fifty years of long range planning: A bibliometric overview</title>
+      <circle cx="29.1369328" cy="19.7457245" r="2.7693819" fill="#145354" />
+    </g>
+    <g id="paper-f61e4e17fbca6f27145fb9d273d136aa74c639ca">
+      <title>COMPETENCIAS PROFESIONALES: ESTRUCTURA INTELECTUAL DE LA INVESTIGACIÓN</title>
+      <circle cx="73.6163928" cy="-4.5821921" r="2.6250685" fill="#5a8787" />
+    </g>
+    <g id="paper-97dafcad6ef6a070750e25d239b61fd8492401a1">
+      <title>Understanding the Application of Science Mapping Tools in LIS and Non-LIS Domains</title>
+      <circle cx="42.5182735" cy="3.6191399" r="2.3992286" fill="#1e5a5b" />
+    </g>
+    <g id="paper-b4b4dfc0983e57c8968a01b94f3f088683436ecb">
+      <title>Identifying conflicts of interest of reviewers using authors bibliometric networks</title>
+      <circle cx="39.4292148" cy="30.7569895" r="2.0" fill="#32696a" />
+    </g>
+  </g>
+  <g id="relationships" pointer-events="none">
+    <line x1="7.2242387" y1="20.0476033" x2="19.2722992" y2="52.2074694" stroke="#5e5e5e" stroke-width="0.0261835" stroke-opacity="0.0425498" />
+    <line x1="5.923541" y1="51.8569047" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0261835" stroke-opacity="0.0425498" />
+    <line x1="40.9443364" y1="60.6945797" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0261835" stroke-opacity="0.0425498" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-8.0564854" y2="50.575336" stroke="#5e5e5e" stroke-width="0.0265767" stroke-opacity="0.0444956" />
+    <line x1="39.6850078" y1="-26.6196646" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.026587" stroke-opacity="0.0445475" />
+    <line x1="33.5717324" y1="54.0907589" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0266595" stroke-opacity="0.0449129" />
+    <line x1="-37.7257165" y1="20.6109064" x2="-66.9078647" y2="8.569467" stroke="#5e5e5e" stroke-width="0.0269036" stroke-opacity="0.0461581" />
+    <line x1="-63.4893188" y1="-19.1411953" x2="-13.9912986" y2="-39.872947" stroke="#5e5e5e" stroke-width="0.0269321" stroke-opacity="0.046305" />
+    <line x1="33.5717324" y1="54.0907589" x2="61.1845245" y2="-26.0296715" stroke="#5e5e5e" stroke-width="0.0269414" stroke-opacity="0.0463531" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-73.5704275" y2="-42.5723335" stroke="#5e5e5e" stroke-width="0.0269481" stroke-opacity="0.0463873" />
+    <line x1="19.1143024" y1="-24.3735213" x2="19.8847" y2="10.79625" stroke="#5e5e5e" stroke-width="0.0271014" stroke-opacity="0.0471836" />
+    <line x1="36.2588109" y1="-10.0120006" x2="-8.0564854" y2="50.575336" stroke="#5e5e5e" stroke-width="0.0272063" stroke-opacity="0.0477334" />
+    <line x1="19.1143024" y1="-24.3735213" x2="29.1369328" y2="19.7457245" stroke="#5e5e5e" stroke-width="0.0275541" stroke-opacity="0.0495878" />
+    <line x1="-8.0564854" y1="50.575336" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0275663" stroke-opacity="0.0496538" />
+    <line x1="2.883871" y1="41.3290828" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0276381" stroke-opacity="0.0500427" />
+    <line x1="-50.3114343" y1="-12.5369538" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0276412" stroke-opacity="0.0500598" />
+    <line x1="-16.1435877" y1="-60.6617649" x2="-63.4893188" y2="-19.1411953" stroke="#5e5e5e" stroke-width="0.0276922" stroke-opacity="0.0503371" />
+    <line x1="19.1143024" y1="-24.3735213" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0277248" stroke-opacity="0.0505153" />
+    <line x1="19.8847" y1="10.79625" x2="40.9443364" y2="60.6945797" stroke="#5e5e5e" stroke-width="0.0279444" stroke-opacity="0.0517253" />
+    <line x1="36.2588109" y1="-10.0120006" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0281098" stroke-opacity="0.0526489" />
+    <line x1="19.1143024" y1="-24.3735213" x2="5.923541" y2="51.8569047" stroke="#5e5e5e" stroke-width="0.0281242" stroke-opacity="0.0527301" />
+    <line x1="-16.1435877" y1="-60.6617649" x2="-65.6748443" y2="-36.1945777" stroke="#5e5e5e" stroke-width="0.0281819" stroke-opacity="0.0530553" />
+    <line x1="42.5182735" y1="3.6191399" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.0282721" stroke-opacity="0.0535664" />
+    <line x1="42.5182735" y1="3.6191399" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.0285108" stroke-opacity="0.0549346" />
+    <line x1="18.8612226" y1="-7.4910219" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.0285108" stroke-opacity="0.0549346" />
+    <line x1="42.5182735" y1="3.6191399" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0285443" stroke-opacity="0.0551281" />
+    <line x1="-32.5910369" y1="-36.245646" x2="3.3186442" y2="-56.249866" stroke="#5e5e5e" stroke-width="0.0287379" stroke-opacity="0.0562577" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-66.9078647" y2="8.569467" stroke="#5e5e5e" stroke-width="0.0287585" stroke-opacity="0.0563789" />
+    <line x1="29.1369328" y1="19.7457245" x2="61.1845245" y2="-26.0296715" stroke="#5e5e5e" stroke-width="0.0288044" stroke-opacity="0.0566492" />
+    <line x1="19.8847" y1="10.79625" x2="68.2274472" y2="31.3952938" stroke="#5e5e5e" stroke-width="0.0288044" stroke-opacity="0.0566492" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="68.2274472" y2="31.3952938" stroke="#5e5e5e" stroke-width="0.0290055" stroke-opacity="0.0578436" />
+    <line x1="5.4281324" y1="4.8929484" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.0290117" stroke-opacity="0.057881" />
+    <line x1="19.8847" y1="10.79625" x2="-13.9912986" y2="-39.872947" stroke="#5e5e5e" stroke-width="0.0290685" stroke-opacity="0.0582219" />
+    <line x1="36.2588109" y1="-10.0120006" x2="-3.9009972" y2="28.9362905" stroke="#5e5e5e" stroke-width="0.0291174" stroke-opacity="0.0585162" />
+    <line x1="-66.9078647" y1="8.569467" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0291175" stroke-opacity="0.0585165" />
+    <line x1="36.2588109" y1="-10.0120006" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0291762" stroke-opacity="0.0588708" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="39.4292148" y2="30.7569895" stroke="#5e5e5e" stroke-width="0.0294261" stroke-opacity="0.0603969" />
+    <line x1="7.2242387" y1="20.0476033" x2="39.6850078" y2="-26.6196646" stroke="#5e5e5e" stroke-width="0.0294261" stroke-opacity="0.0603969" />
+    <line x1="-8.0564854" y1="50.575336" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0297504" stroke-opacity="0.062416" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="36.2588109" y2="-10.0120006" stroke="#5e5e5e" stroke-width="0.0297917" stroke-opacity="0.0626761" />
+    <line x1="-3.9009972" y1="28.9362905" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0298169" stroke-opacity="0.0628352" />
+    <line x1="40.9443364" y1="60.6945797" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0298826" stroke-opacity="0.0632519" />
+    <line x1="-3.9009972" y1="28.9362905" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.0299032" stroke-opacity="0.0633825" />
+    <line x1="40.9443364" y1="60.6945797" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.029967" stroke-opacity="0.0637893" />
+    <line x1="-63.4893188" y1="-19.1411953" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0300183" stroke-opacity="0.064117" />
+    <line x1="5.923541" y1="51.8569047" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.0300207" stroke-opacity="0.0641325" />
+    <line x1="3.8212428" y1="-15.3992348" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0300493" stroke-opacity="0.0643158" />
+    <line x1="19.2722992" y1="52.2074694" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0301879" stroke-opacity="0.0652104" />
+    <line x1="-3.9009972" y1="28.9362905" x2="-37.5995738" y2="34.862264" stroke="#5e5e5e" stroke-width="0.0302597" stroke-opacity="0.0656762" />
+    <line x1="54.11152" y1="16.7146066" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0302817" stroke-opacity="0.0658201" />
+    <line x1="-19.0709259" y1="40.0676357" x2="19.2722992" y2="52.2074694" stroke="#5e5e5e" stroke-width="0.0304116" stroke-opacity="0.0666703" />
+    <line x1="-3.9009972" y1="28.9362905" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.0304116" stroke-opacity="0.0666703" />
+    <line x1="19.8847" y1="10.79625" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.0304891" stroke-opacity="0.0671814" />
+    <line x1="5.923541" y1="51.8569047" x2="-37.5995738" y2="34.862264" stroke="#5e5e5e" stroke-width="0.0305023" stroke-opacity="0.0672689" />
+    <line x1="-37.5995738" y1="34.862264" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.030601" stroke-opacity="0.0679241" />
+    <line x1="68.2274472" y1="31.3952938" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0306056" stroke-opacity="0.0679546" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.0306521" stroke-opacity="0.068265" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-19.0709259" y2="40.0676357" stroke="#5e5e5e" stroke-width="0.0309375" stroke-opacity="0.0701896" />
+    <line x1="68.2274472" y1="31.3952938" x2="39.4292148" y2="30.7569895" stroke="#5e5e5e" stroke-width="0.0310082" stroke-opacity="0.0706715" />
+    <line x1="-73.5704275" y1="-42.5723335" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0310936" stroke-opacity="0.0712574" />
+    <line x1="5.923541" y1="51.8569047" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0312882" stroke-opacity="0.0726034" />
+    <line x1="18.8612226" y1="-7.4910219" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0313402" stroke-opacity="0.0729658" />
+    <line x1="3.8212428" y1="-15.3992348" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0314352" stroke-opacity="0.0736316" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-37.7257165" y2="20.6109064" stroke="#5e5e5e" stroke-width="0.0314437" stroke-opacity="0.0736915" />
+    <line x1="51.9234902" y1="35.4904107" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0316939" stroke-opacity="0.0754647" />
+    <line x1="2.883871" y1="41.3290828" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.0319486" stroke-opacity="0.0772988" />
+    <line x1="2.883871" y1="41.3290828" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0325878" stroke-opacity="0.0820319" />
+    <line x1="3.8212428" y1="-15.3992348" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.0326123" stroke-opacity="0.0822166" />
+    <line x1="39.4292148" y1="30.7569895" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.03277" stroke-opacity="0.0834152" />
+    <line x1="-65.6748443" y1="-36.1945777" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0328485" stroke-opacity="0.0840162" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0329521" stroke-opacity="0.0848136" />
+    <line x1="-50.3114343" y1="-12.5369538" x2="-37.5995738" y2="34.862264" stroke="#5e5e5e" stroke-width="0.0329696" stroke-opacity="0.084949" />
+    <line x1="-16.1435877" y1="-60.6617649" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0330295" stroke-opacity="0.0854128" />
+    <line x1="33.5717324" y1="54.0907589" x2="68.2274472" y2="31.3952938" stroke="#5e5e5e" stroke-width="0.0331094" stroke-opacity="0.0860337" />
+    <line x1="-16.1435877" y1="-60.6617649" x2="-49.1332839" y2="-49.0392293" stroke="#5e5e5e" stroke-width="0.0332456" stroke-opacity="0.0870998" />
+    <line x1="-3.9009972" y1="28.9362905" x2="40.9443364" y2="60.6945797" stroke="#5e5e5e" stroke-width="0.0334846" stroke-opacity="0.0889923" />
+    <line x1="-37.7257165" y1="20.6109064" x2="-3.9009972" y2="28.9362905" stroke="#5e5e5e" stroke-width="0.0334879" stroke-opacity="0.0890185" />
+    <line x1="-32.5910369" y1="-36.245646" x2="-73.5704275" y2="-42.5723335" stroke="#5e5e5e" stroke-width="0.0336666" stroke-opacity="0.0904515" />
+    <line x1="61.1845245" y1="-26.0296715" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0337051" stroke-opacity="0.0907615" />
+    <line x1="5.923541" y1="51.8569047" x2="40.9443364" y2="60.6945797" stroke="#5e5e5e" stroke-width="0.0339266" stroke-opacity="0.0925628" />
+    <line x1="29.1369328" y1="19.7457245" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0339266" stroke-opacity="0.0925628" />
+    <line x1="-8.0564854" y1="50.575336" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.0339303" stroke-opacity="0.0925928" />
+    <line x1="19.8847" y1="10.79625" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.0339325" stroke-opacity="0.0926116" />
+    <line x1="-65.6748443" y1="-36.1945777" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0340514" stroke-opacity="0.0935883" />
+    <line x1="2.883871" y1="41.3290828" x2="-37.5995738" y2="34.862264" stroke="#5e5e5e" stroke-width="0.0341319" stroke-opacity="0.0942536" />
+    <line x1="-32.5910369" y1="-36.245646" x2="-16.1435877" y2="-60.6617649" stroke="#5e5e5e" stroke-width="0.0341797" stroke-opacity="0.0946505" />
+    <line x1="-3.9009972" y1="28.9362905" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0343215" stroke-opacity="0.095833" />
+    <line x1="40.9443364" y1="60.6945797" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0343305" stroke-opacity="0.0959081" />
+    <line x1="7.2242387" y1="20.0476033" x2="68.2274472" y2="31.3952938" stroke="#5e5e5e" stroke-width="0.0343449" stroke-opacity="0.0960293" />
+    <line x1="-8.0564854" y1="50.575336" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.0344093" stroke-opacity="0.0965703" />
+    <line x1="29.1369328" y1="19.7457245" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.034824" stroke-opacity="0.1001042" />
+    <line x1="18.8612226" y1="-7.4910219" x2="19.2722992" y2="52.2074694" stroke="#5e5e5e" stroke-width="0.0348447" stroke-opacity="0.1002824" />
+    <line x1="51.9234902" y1="35.4904107" x2="39.6850078" y2="-26.6196646" stroke="#5e5e5e" stroke-width="0.0350465" stroke-opacity="0.102035" />
+    <line x1="29.1369328" y1="19.7457245" x2="73.6163928" y2="-4.5821921" stroke="#5e5e5e" stroke-width="0.0353937" stroke-opacity="0.1050976" />
+    <line x1="40.9443364" y1="60.6945797" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.0355229" stroke-opacity="0.1062534" />
+    <line x1="33.5717324" y1="54.0907589" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0355645" stroke-opacity="0.1066271" />
+    <line x1="-73.5704275" y1="-42.5723335" x2="-37.5995738" y2="34.862264" stroke="#5e5e5e" stroke-width="0.0356454" stroke-opacity="0.1073564" />
+    <line x1="40.9443364" y1="60.6945797" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0356597" stroke-opacity="0.1074857" />
+    <line x1="-32.5910369" y1="-36.245646" x2="-65.6748443" y2="-36.1945777" stroke="#5e5e5e" stroke-width="0.0357008" stroke-opacity="0.1078576" />
+    <line x1="33.5717324" y1="54.0907589" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.035901" stroke-opacity="0.1096824" />
+    <line x1="7.2242387" y1="20.0476033" x2="42.5182735" y2="3.6191399" stroke="#5e5e5e" stroke-width="0.0359891" stroke-opacity="0.1104912" />
+    <line x1="7.2242387" y1="20.0476033" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.0361764" stroke-opacity="0.1122261" />
+    <line x1="3.3186442" y1="-56.249866" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0363682" stroke-opacity="0.1140206" />
+    <line x1="19.1143024" y1="-24.3735213" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0366192" stroke-opacity="0.1163969" />
+    <line x1="2.883871" y1="41.3290828" x2="40.9443364" y2="60.6945797" stroke="#5e5e5e" stroke-width="0.0369713" stroke-opacity="0.1197869" />
+    <line x1="-8.0564854" y1="50.575336" x2="19.2722992" y2="52.2074694" stroke="#5e5e5e" stroke-width="0.0370468" stroke-opacity="0.1205226" />
+    <line x1="-8.0564854" y1="50.575336" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.0373075" stroke-opacity="0.1230852" />
+    <line x1="33.5717324" y1="54.0907589" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.0374514" stroke-opacity="0.1245148" />
+    <line x1="5.4281324" y1="4.8929484" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0374514" stroke-opacity="0.1245148" />
+    <line x1="-37.7257165" y1="20.6109064" x2="5.923541" y2="51.8569047" stroke="#5e5e5e" stroke-width="0.0375119" stroke-opacity="0.1251194" />
+    <line x1="-66.9078647" y1="8.569467" x2="-37.5995738" y2="34.862264" stroke="#5e5e5e" stroke-width="0.0377734" stroke-opacity="0.1277539" />
+    <line x1="-50.3114343" y1="-12.5369538" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0377951" stroke-opacity="0.1279741" />
+    <line x1="7.2242387" y1="20.0476033" x2="40.9443364" y2="60.6945797" stroke="#5e5e5e" stroke-width="0.0383502" stroke-opacity="0.1336963" />
+    <line x1="-3.9009972" y1="28.9362905" x2="19.2722992" y2="52.2074694" stroke="#5e5e5e" stroke-width="0.0383697" stroke-opacity="0.1339005" />
+    <line x1="39.4292148" y1="30.7569895" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.0385839" stroke-opacity="0.1361553" />
+    <line x1="-37.7257165" y1="20.6109064" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0386487" stroke-opacity="0.1368421" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-37.5995738" y2="34.862264" stroke="#5e5e5e" stroke-width="0.0387995" stroke-opacity="0.138451" />
+    <line x1="18.8612226" y1="-7.4910219" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.038832" stroke-opacity="0.1387987" />
+    <line x1="5.4281324" y1="4.8929484" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.0393807" stroke-opacity="0.1447663" />
+    <line x1="5.923541" y1="51.8569047" x2="19.2722992" y2="52.2074694" stroke="#5e5e5e" stroke-width="0.0395727" stroke-opacity="0.1468941" />
+    <line x1="3.8212428" y1="-15.3992348" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.0395821" stroke-opacity="0.1469989" />
+    <line x1="7.2242387" y1="20.0476033" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0396016" stroke-opacity="0.1472153" />
+    <line x1="-32.5910369" y1="-36.245646" x2="-66.9078647" y2="8.569467" stroke="#5e5e5e" stroke-width="0.0396518" stroke-opacity="0.1477769" />
+    <line x1="19.2722992" y1="52.2074694" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0400276" stroke-opacity="0.1520178" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="19.1143024" y2="-24.3735213" stroke="#5e5e5e" stroke-width="0.0402328" stroke-opacity="0.1543677" />
+    <line x1="39.4292148" y1="30.7569895" x2="39.6850078" y2="-26.6196646" stroke="#5e5e5e" stroke-width="0.0403377" stroke-opacity="0.1555787" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.0403969" stroke-opacity="0.1562642" />
+    <line x1="2.883871" y1="41.3290828" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.0406163" stroke-opacity="0.1588247" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="19.2722992" y2="52.2074694" stroke="#5e5e5e" stroke-width="0.0406521" stroke-opacity="0.1592448" />
+    <line x1="5.4281324" y1="4.8929484" x2="-13.9912986" y2="-39.872947" stroke="#5e5e5e" stroke-width="0.0406707" stroke-opacity="0.1594638" />
+    <line x1="5.4281324" y1="4.8929484" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.0408156" stroke-opacity="0.1611742" />
+    <line x1="5.923541" y1="51.8569047" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.0411073" stroke-opacity="0.1646543" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.0412408" stroke-opacity="0.1662639" />
+    <line x1="-16.1435877" y1="-60.6617649" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0413207" stroke-opacity="0.1672316" />
+    <line x1="-19.0709259" y1="40.0676357" x2="29.1369328" y2="19.7457245" stroke="#5e5e5e" stroke-width="0.0418935" stroke-opacity="0.1742831" />
+    <line x1="18.8612226" y1="-7.4910219" x2="-13.9912986" y2="-39.872947" stroke="#5e5e5e" stroke-width="0.0419431" stroke-opacity="0.1749033" />
+    <line x1="29.1369328" y1="19.7457245" x2="42.5182735" y2="3.6191399" stroke="#5e5e5e" stroke-width="0.0423254" stroke-opacity="0.1797291" />
+    <line x1="2.883871" y1="41.3290828" x2="19.2722992" y2="52.2074694" stroke="#5e5e5e" stroke-width="0.0429926" stroke-opacity="0.1883637" />
+    <line x1="-3.9009972" y1="28.9362905" x2="39.4292148" y2="30.7569895" stroke="#5e5e5e" stroke-width="0.0436428" stroke-opacity="0.1970396" />
+    <line x1="3.8212428" y1="-15.3992348" x2="39.4292148" y2="30.7569895" stroke="#5e5e5e" stroke-width="0.0436933" stroke-opacity="0.1977249" />
+    <line x1="-50.3114343" y1="-12.5369538" x2="-49.1332839" y2="-49.0392293" stroke="#5e5e5e" stroke-width="0.0437631" stroke-opacity="0.1986735" />
+    <line x1="19.8847" y1="10.79625" x2="42.5182735" y2="3.6191399" stroke="#5e5e5e" stroke-width="0.0439241" stroke-opacity="0.2008745" />
+    <line x1="19.1143024" y1="-24.3735213" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.0440049" stroke-opacity="0.2019857" />
+    <line x1="18.8612226" y1="-7.4910219" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.0440881" stroke-opacity="0.2031326" />
+    <line x1="29.1369328" y1="19.7457245" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0441871" stroke-opacity="0.204504" />
+    <line x1="-8.0564854" y1="50.575336" x2="39.4292148" y2="30.7569895" stroke="#5e5e5e" stroke-width="0.0443715" stroke-opacity="0.2070752" />
+    <line x1="3.8212428" y1="-15.3992348" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.0446755" stroke-opacity="0.2113602" />
+    <line x1="-16.0987234" y1="-0.6201176" x2="-49.1332839" y2="-49.0392293" stroke="#5e5e5e" stroke-width="0.0447186" stroke-opacity="0.2119725" />
+    <line x1="-37.7257165" y1="20.6109064" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0454122" stroke-opacity="0.2219903" />
+    <line x1="-8.0564854" y1="50.575336" x2="-37.5995738" y2="34.862264" stroke="#5e5e5e" stroke-width="0.045774" stroke-opacity="0.2273377" />
+    <line x1="29.1369328" y1="19.7457245" x2="39.6850078" y2="-26.6196646" stroke="#5e5e5e" stroke-width="0.0465122" stroke-opacity="0.2385163" />
+    <line x1="19.8847" y1="10.79625" x2="39.4292148" y2="30.7569895" stroke="#5e5e5e" stroke-width="0.046683" stroke-opacity="0.2411533" />
+    <line x1="19.8847" y1="10.79625" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.0471843" stroke-opacity="0.2490057" />
+    <line x1="-37.7257165" y1="20.6109064" x2="2.883871" y2="41.3290828" stroke="#5e5e5e" stroke-width="0.0472373" stroke-opacity="0.2498448" />
+    <line x1="-37.7257165" y1="20.6109064" x2="-8.0564854" y2="50.575336" stroke="#5e5e5e" stroke-width="0.0474433" stroke-opacity="0.2531288" />
+    <line x1="33.5717324" y1="54.0907589" x2="29.1369328" y2="19.7457245" stroke="#5e5e5e" stroke-width="0.0477041" stroke-opacity="0.257326" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="73.6163928" y2="-4.5821921" stroke="#5e5e5e" stroke-width="0.0477622" stroke-opacity="0.2582678" />
+    <line x1="19.8847" y1="10.79625" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0482551" stroke-opacity="0.2663454" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-65.6748443" y2="-36.1945777" stroke="#5e5e5e" stroke-width="0.0482941" stroke-opacity="0.2669925" />
+    <line x1="18.8612226" y1="-7.4910219" x2="3.3186442" y2="-56.249866" stroke="#5e5e5e" stroke-width="0.0483424" stroke-opacity="0.2677939" />
+    <line x1="3.8212428" y1="-15.3992348" x2="39.6850078" y2="-26.6196646" stroke="#5e5e5e" stroke-width="0.0483572" stroke-opacity="0.2680406" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="33.5717324" y2="54.0907589" stroke="#5e5e5e" stroke-width="0.0484388" stroke-opacity="0.2693997" />
+    <line x1="-65.6748443" y1="-36.1945777" x2="-13.9912986" y2="-39.872947" stroke="#5e5e5e" stroke-width="0.0486258" stroke-opacity="0.2725307" />
+    <line x1="7.2242387" y1="20.0476033" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.0487473" stroke-opacity="0.2745794" />
+    <line x1="-32.5910369" y1="-36.245646" x2="-49.1332839" y2="-49.0392293" stroke="#5e5e5e" stroke-width="0.0488504" stroke-opacity="0.2763255" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="61.1845245" y2="-26.0296715" stroke="#5e5e5e" stroke-width="0.0508627" stroke-opacity="0.3118986" />
+    <line x1="-32.5910369" y1="-36.245646" x2="-50.3114343" y2="-12.5369538" stroke="#5e5e5e" stroke-width="0.0511155" stroke-opacity="0.3165738" />
+    <line x1="2.883871" y1="41.3290828" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0516032" stroke-opacity="0.3257209" />
+    <line x1="-8.0564854" y1="50.575336" x2="19.8847" y2="10.79625" stroke="#5e5e5e" stroke-width="0.0518842" stroke-opacity="0.3310713" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="40.9443364" y2="60.6945797" stroke="#005082" stroke-width="0.2522967" stroke-opacity="0.6890301" />
+    <line x1="5.4281324" y1="4.8929484" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0523682" stroke-opacity="0.3404242" />
+    <line x1="3.8212428" y1="-15.3992348" x2="-49.1332839" y2="-49.0392293" stroke="#5e5e5e" stroke-width="0.0528151" stroke-opacity="0.3492133" />
+    <line x1="19.8847" y1="10.79625" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0528721" stroke-opacity="0.3503455" />
+    <line x1="-37.5995738" y1="34.862264" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0549952" stroke-opacity="0.3942667" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-3.9009972" y2="28.9362905" stroke="#5e5e5e" stroke-width="0.0555195" stroke-opacity="0.4056517" />
+    <line x1="-63.4893188" y1="-19.1411953" x2="-73.5704275" y2="-42.5723335" stroke="#5e5e5e" stroke-width="0.0555328" stroke-opacity="0.4059427" />
+    <line x1="19.8847" y1="10.79625" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0556107" stroke-opacity="0.4076536" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="42.5182735" y2="3.6191399" stroke="#5e5e5e" stroke-width="0.055671" stroke-opacity="0.4089817" />
+    <line x1="5.923541" y1="51.8569047" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.055726" stroke-opacity="0.4101941" />
+    <line x1="7.2242387" y1="20.0476033" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.0566548" stroke-opacity="0.4310492" />
+    <line x1="42.5182735" y1="3.6191399" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0569273" stroke-opacity="0.437299" />
+    <line x1="-16.1435877" y1="-60.6617649" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.057229" stroke-opacity="0.4442888" />
+    <line x1="42.5182735" y1="3.6191399" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0576003" stroke-opacity="0.4529908" />
+    <line x1="68.2274472" y1="31.3952938" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.0579439" stroke-opacity="0.4611465" />
+    <line x1="-19.0709259" y1="40.0676357" x2="19.8847" y2="10.79625" stroke="#5e5e5e" stroke-width="0.0581251" stroke-opacity="0.4654879" />
+    <line x1="-66.9078647" y1="8.569467" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0596686" stroke-opacity="0.5035632" />
+    <line x1="-19.0709259" y1="40.0676357" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0599897" stroke-opacity="0.5117376" />
+    <line x1="7.2242387" y1="20.0476033" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0602561" stroke-opacity="0.5185829" />
+    <line x1="19.1143024" y1="-24.3735213" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0605685" stroke-opacity="0.5266916" />
+    <line x1="-16.0987234" y1="-0.6201176" x2="-37.5995738" y2="34.862264" stroke="#5e5e5e" stroke-width="0.0613497" stroke-opacity="0.5473353" />
+    <line x1="-37.7257165" y1="20.6109064" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0613652" stroke-opacity="0.5477496" />
+    <line x1="-32.5910369" y1="-36.245646" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0616718" stroke-opacity="0.5560006" />
+    <line x1="3.8212428" y1="-15.3992348" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0617329" stroke-opacity="0.5576555" />
+    <line x1="19.1143024" y1="-24.3735213" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0632938" stroke-opacity="0.6010362" />
+    <line x1="-32.5910369" y1="-36.245646" x2="-63.4893188" y2="-19.1411953" stroke="#5e5e5e" stroke-width="0.0635222" stroke-opacity="0.6075641" />
+    <line x1="42.5182735" y1="3.6191399" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.0636527" stroke-opacity="0.6113179" />
+    <line x1="5.4281324" y1="4.8929484" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0637729" stroke-opacity="0.6147875" />
+    <line x1="-8.0564854" y1="50.575336" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0640128" stroke-opacity="0.6217504" />
+    <line x1="7.2242387" y1="20.0476033" x2="39.4292148" y2="30.7569895" stroke="#5e5e5e" stroke-width="0.0641967" stroke-opacity="0.6271254" />
+    <line x1="29.1369328" y1="19.7457245" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.0652437" stroke-opacity="0.6583138" />
+    <line x1="19.8847" y1="10.79625" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.0660196" stroke-opacity="0.6820778" />
+    <line x1="-16.0987234" y1="-0.6201176" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0660452" stroke-opacity="0.6828725" />
+    <line x1="2.883871" y1="41.3290828" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0668547" stroke-opacity="0.7082917" />
+    <line x1="5.923541" y1="51.8569047" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.067097" stroke-opacity="0.7160198" />
+    <line x1="7.2242387" y1="20.0476033" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0674449" stroke-opacity="0.7272168" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-16.1435877" y2="-60.6617649" stroke="#5e5e5e" stroke-width="0.0679599" stroke-opacity="0.744001" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="3.3186442" y2="-56.249866" stroke="#5e5e5e" stroke-width="0.0683903" stroke-opacity="0.7582289" />
+    <line x1="29.1369328" y1="19.7457245" x2="-3.9009972" y2="28.9362905" stroke="#5e5e5e" stroke-width="0.0688486" stroke-opacity="0.7735747" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-49.1332839" y2="-49.0392293" stroke="#5e5e5e" stroke-width="0.0698046" stroke-opacity="0.806247" />
+    <line x1="5.923541" y1="51.8569047" x2="39.4292148" y2="30.7569895" stroke="#5e5e5e" stroke-width="0.0700929" stroke-opacity="0.8162801" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-63.4893188" y2="-19.1411953" stroke="#5e5e5e" stroke-width="0.0702023" stroke-opacity="0.820105" />
+    <line x1="-63.4893188" y1="-19.1411953" x2="-66.9078647" y2="8.569467" stroke="#5e5e5e" stroke-width="0.0711371" stroke-opacity="0.8533052" />
+    <line x1="12.0407911" y1="37.6118788" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.071361" stroke-opacity="0.8613901" />
+    <line x1="33.5717324" y1="54.0907589" x2="42.5182735" y2="3.6191399" stroke="#5e5e5e" stroke-width="0.0715335" stroke-opacity="0.8676514" />
+    <line x1="19.8847" y1="10.79625" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.0715497" stroke-opacity="0.8682391" />
+    <line x1="-37.7257165" y1="20.6109064" x2="-37.5995738" y2="34.862264" stroke="#5e5e5e" stroke-width="0.0718003" stroke-opacity="0.8773953" />
+    <line x1="39.4292148" y1="30.7569895" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0722834" stroke-opacity="0.8952227" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="7.2242387" y2="20.0476033" stroke="#5e5e5e" stroke-width="0.0730421" stroke-opacity="0.9237088" />
+    <line x1="29.1369328" y1="19.7457245" x2="-8.0564854" y2="50.575336" stroke="#5e5e5e" stroke-width="0.0733136" stroke-opacity="0.9340485" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-50.3114343" y2="-12.5369538" stroke="#5e5e5e" stroke-width="0.0734977" stroke-opacity="0.9411045" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="39.6850078" y2="-26.6196646" stroke="#5e5e5e" stroke-width="0.0746337" stroke-opacity="0.9854194" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.0747475" stroke-opacity="0.9899326" />
+    <line x1="19.8847" y1="10.79625" x2="-3.9009972" y2="28.9362905" stroke="#5e5e5e" stroke-width="0.075" stroke-opacity="1.0" />
+    <line x1="29.1369328" y1="19.7457245" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.0752817" stroke-opacity="1.0" />
+    <line x1="-16.0987234" y1="-0.6201176" x2="-13.9912986" y2="-39.872947" stroke="#5e5e5e" stroke-width="0.075556" stroke-opacity="1.0" />
+    <line x1="5.923541" y1="51.8569047" x2="19.8847" y2="10.79625" stroke="#5e5e5e" stroke-width="0.0756096" stroke-opacity="1.0" />
+    <line x1="-3.9009972" y1="28.9362905" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0761214" stroke-opacity="1.0" />
+    <line x1="-49.1332839" y1="-49.0392293" x2="-13.9912986" y2="-39.872947" stroke="#5e5e5e" stroke-width="0.0767846" stroke-opacity="1.0" />
+    <line x1="2.883871" y1="41.3290828" x2="19.8847" y2="10.79625" stroke="#5e5e5e" stroke-width="0.0780936" stroke-opacity="1.0" />
+    <line x1="-16.0987234" y1="-0.6201176" x2="19.2722992" y2="52.2074694" stroke="#5e5e5e" stroke-width="0.0800811" stroke-opacity="1.0" />
+    <line x1="19.8847" y1="10.79625" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0811214" stroke-opacity="1.0" />
+    <line x1="29.1369328" y1="19.7457245" x2="19.8847" y2="10.79625" stroke="#5e5e5e" stroke-width="0.0813953" stroke-opacity="1.0" />
+    <line x1="5.923541" y1="51.8569047" x2="29.1369328" y2="19.7457245" stroke="#5e5e5e" stroke-width="0.0821112" stroke-opacity="1.0" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="29.1369328" y2="19.7457245" stroke="#5e5e5e" stroke-width="0.0823924" stroke-opacity="1.0" />
+    <line x1="68.2274472" y1="31.3952938" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.0824827" stroke-opacity="1.0" />
+    <line x1="7.2242387" y1="20.0476033" x2="-8.0564854" y2="50.575336" stroke="#5e5e5e" stroke-width="0.0836737" stroke-opacity="1.0" />
+    <line x1="29.1369328" y1="19.7457245" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.0837869" stroke-opacity="1.0" />
+    <line x1="7.2242387" y1="20.0476033" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.0840458" stroke-opacity="1.0" />
+    <line x1="-63.4893188" y1="-19.1411953" x2="-65.6748443" y2="-36.1945777" stroke="#5e5e5e" stroke-width="0.084983" stroke-opacity="1.0" />
+    <line x1="68.2274472" y1="31.3952938" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.0861121" stroke-opacity="1.0" />
+    <line x1="7.2242387" y1="20.0476033" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0863738" stroke-opacity="1.0" />
+    <line x1="-32.5910369" y1="-36.245646" x2="-3.5117636" y2="-6.8054108" stroke="#5e5e5e" stroke-width="0.0883476" stroke-opacity="1.0" />
+    <line x1="2.883871" y1="41.3290828" x2="39.4292148" y2="30.7569895" stroke="#5e5e5e" stroke-width="0.0889641" stroke-opacity="1.0" />
+    <line x1="51.9234902" y1="35.4904107" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.0889831" stroke-opacity="1.0" />
+    <line x1="-66.9078647" y1="8.569467" x2="-73.5704275" y2="-42.5723335" stroke="#5e5e5e" stroke-width="0.0939292" stroke-opacity="1.0" />
+    <line x1="-63.4893188" y1="-19.1411953" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0939502" stroke-opacity="1.0" />
+    <line x1="-8.0564854" y1="50.575336" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.0951324" stroke-opacity="1.0" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="19.8847" y2="10.79625" stroke="#5e5e5e" stroke-width="0.0951832" stroke-opacity="1.0" />
+    <line x1="2.883871" y1="41.3290828" x2="29.1369328" y2="19.7457245" stroke="#5e5e5e" stroke-width="0.0954781" stroke-opacity="1.0" />
+    <line x1="36.2588109" y1="-10.0120006" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.0974591" stroke-opacity="1.0" />
+    <line x1="-63.4893188" y1="-19.1411953" x2="-49.1332839" y2="-49.0392293" stroke="#5e5e5e" stroke-width="0.0978025" stroke-opacity="1.0" />
+    <line x1="54.11152" y1="16.7146066" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.0981082" stroke-opacity="1.0" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.1005778" stroke-opacity="1.0" />
+    <line x1="7.2242387" y1="20.0476033" x2="29.1369328" y2="19.7457245" stroke="#5e5e5e" stroke-width="0.1020542" stroke-opacity="1.0" />
+    <line x1="18.8612226" y1="-7.4910219" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.1020972" stroke-opacity="1.0" />
+    <line x1="29.1369328" y1="19.7457245" x2="68.2274472" y2="31.3952938" stroke="#5e5e5e" stroke-width="0.1029412" stroke-opacity="1.0" />
+    <line x1="-16.0987234" y1="-0.6201176" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.1033605" stroke-opacity="1.0" />
+    <line x1="-50.3114343" y1="-12.5369538" x2="-73.5704275" y2="-42.5723335" stroke="#5e5e5e" stroke-width="0.1042801" stroke-opacity="1.0" />
+    <line x1="7.2242387" y1="20.0476033" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.1046213" stroke-opacity="1.0" />
+    <line x1="29.1369328" y1="19.7457245" x2="39.4292148" y2="30.7569895" stroke="#5e5e5e" stroke-width="0.1052708" stroke-opacity="1.0" />
+    <line x1="7.2242387" y1="20.0476033" x2="5.923541" y2="51.8569047" stroke="#5e5e5e" stroke-width="0.105362" stroke-opacity="1.0" />
+    <line x1="7.2242387" y1="20.0476033" x2="-19.0709259" y2="40.0676357" stroke="#5e5e5e" stroke-width="0.1076044" stroke-opacity="1.0" />
+    <line x1="-19.0709259" y1="40.0676357" x2="5.923541" y2="51.8569047" stroke="#5e5e5e" stroke-width="0.1099886" stroke-opacity="1.0" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-13.9912986" y2="-39.872947" stroke="#5e5e5e" stroke-width="0.1100561" stroke-opacity="1.0" />
+    <line x1="-19.0709259" y1="40.0676357" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.1108737" stroke-opacity="1.0" />
+    <line x1="7.2242387" y1="20.0476033" x2="2.883871" y2="41.3290828" stroke="#5e5e5e" stroke-width="0.1128673" stroke-opacity="1.0" />
+    <line x1="3.8212428" y1="-15.3992348" x2="5.4281324" y2="4.8929484" stroke="#5e5e5e" stroke-width="0.1129132" stroke-opacity="1.0" />
+    <line x1="-19.0709259" y1="40.0676357" x2="-8.0564854" y2="50.575336" stroke="#5e5e5e" stroke-width="0.1132075" stroke-opacity="1.0" />
+    <line x1="-19.0709259" y1="40.0676357" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.1161003" stroke-opacity="1.0" />
+    <line x1="51.9234902" y1="35.4904107" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.1166224" stroke-opacity="1.0" />
+    <line x1="29.1369328" y1="19.7457245" x2="54.11152" y2="16.7146066" stroke="#5e5e5e" stroke-width="0.1169664" stroke-opacity="1.0" />
+    <line x1="-19.0709259" y1="40.0676357" x2="2.883871" y2="41.3290828" stroke="#5e5e5e" stroke-width="0.1197436" stroke-opacity="1.0" />
+    <line x1="-50.3114343" y1="-12.5369538" x2="-63.4893188" y2="-19.1411953" stroke="#5e5e5e" stroke-width="0.1226449" stroke-opacity="1.0" />
+    <line x1="7.2242387" y1="20.0476033" x2="19.8847" y2="10.79625" stroke="#5e5e5e" stroke-width="0.1262428" stroke-opacity="1.0" />
+    <line x1="29.1369328" y1="19.7457245" x2="30.5745654" y2="32.9454315" stroke="#5e5e5e" stroke-width="0.1269813" stroke-opacity="1.0" />
+    <line x1="-3.9009972" y1="28.9362905" x2="-16.3024716" y2="18.3292978" stroke="#5e5e5e" stroke-width="0.1338066" stroke-opacity="1.0" />
+    <line x1="3.8212428" y1="-15.3992348" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.1343422" stroke-opacity="1.0" />
+    <line x1="5.923541" y1="51.8569047" x2="-8.0564854" y2="50.575336" stroke="#5e5e5e" stroke-width="0.139424" stroke-opacity="1.0" />
+    <line x1="-16.1435877" y1="-60.6617649" x2="-13.9912986" y2="-39.872947" stroke="#5e5e5e" stroke-width="0.148868" stroke-opacity="1.0" />
+    <line x1="-50.3114343" y1="-12.5369538" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.1543335" stroke-opacity="1.0" />
+    <line x1="-50.3114343" y1="-12.5369538" x2="-66.9078647" y2="8.569467" stroke="#5e5e5e" stroke-width="0.1568023" stroke-opacity="1.0" />
+    <line x1="-8.0564854" y1="50.575336" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.1618293" stroke-opacity="1.0" />
+    <line x1="2.883871" y1="41.3290828" x2="-8.0564854" y2="50.575336" stroke="#5e5e5e" stroke-width="0.1648058" stroke-opacity="1.0" />
+    <line x1="-8.0564854" y1="50.575336" x2="-3.9009972" y2="28.9362905" stroke="#5e5e5e" stroke-width="0.1649927" stroke-opacity="1.0" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="3.8212428" y2="-15.3992348" stroke="#5e5e5e" stroke-width="0.1732209" stroke-opacity="1.0" />
+    <line x1="29.1369328" y1="19.7457245" x2="51.9234902" y2="35.4904107" stroke="#5e5e5e" stroke-width="0.1802699" stroke-opacity="1.0" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="18.8612226" y2="-7.4910219" stroke="#5e5e5e" stroke-width="0.183453" stroke-opacity="1.0" />
+    <line x1="5.923541" y1="51.8569047" x2="-3.9009972" y2="28.9362905" stroke="#5e5e5e" stroke-width="0.1836712" stroke-opacity="1.0" />
+    <line x1="-19.0709259" y1="40.0676357" x2="-3.9009972" y2="28.9362905" stroke="#5e5e5e" stroke-width="0.1845294" stroke-opacity="1.0" />
+    <line x1="-3.9009972" y1="28.9362905" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.1872033" stroke-opacity="1.0" />
+    <line x1="3.3186442" y1="-56.249866" x2="-13.9912986" y2="-39.872947" stroke="#5e5e5e" stroke-width="0.190361" stroke-opacity="1.0" />
+    <line x1="2.883871" y1="41.3290828" x2="-3.9009972" y2="28.9362905" stroke="#5e5e5e" stroke-width="0.2116211" stroke-opacity="1.0" />
+    <line x1="-16.1435877" y1="-60.6617649" x2="3.3186442" y2="-56.249866" stroke="#5e5e5e" stroke-width="0.2372813" stroke-opacity="1.0" />
+    <line x1="-3.5117636" y1="-6.8054108" x2="-16.0987234" y2="-0.6201176" stroke="#5e5e5e" stroke-width="0.2666558" stroke-opacity="1.0" />
+    <line x1="3.8212428" y1="-15.3992348" x2="-13.9912986" y2="-39.872947" stroke="#5e5e5e" stroke-width="0.2676336" stroke-opacity="1.0" />
+    <line x1="7.2242387" y1="20.0476033" x2="-3.9009972" y2="28.9362905" stroke="#5e5e5e" stroke-width="0.2711287" stroke-opacity="1.0" />
+    <line x1="5.923541" y1="51.8569047" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.3387097" stroke-opacity="1.0" />
+    <line x1="-65.6748443" y1="-36.1945777" x2="-49.1332839" y2="-49.0392293" stroke="#5e5e5e" stroke-width="0.3408765" stroke-opacity="1.0" />
+    <line x1="5.923541" y1="51.8569047" x2="2.883871" y2="41.3290828" stroke="#5e5e5e" stroke-width="0.42" stroke-opacity="1.0" />
+    <line x1="2.883871" y1="41.3290828" x2="12.0407911" y2="37.6118788" stroke="#5e5e5e" stroke-width="0.4375" stroke-opacity="1.0" />
+  </g>
+  <g id="outlines" fill="none" pointer-events="none">
+    <circle cx="-13.9912986" cy="-39.872947" r="16.2327255" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="3.8212428" cy="-15.3992348" r="15.0644557" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-49.1332839" cy="-49.0392293" r="11.4038671" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-3.5117636" cy="-6.8054108" r="9.9930974" stroke="#7a306c" stroke-width="1.0" stroke-opacity="0.7" />
+    <circle cx="-65.6748443" cy="-36.1945777" r="9.87735" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-16.0987234" cy="-0.6201176" r="9.2957093" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-16.1435877" cy="-60.6617649" r="9.1590566" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-50.3114343" cy="-12.5369538" r="8.888777" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-63.4893188" cy="-19.1411953" r="8.8727562" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-32.5910369" cy="-36.245646" r="8.8110367" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="5.4281324" cy="4.8929484" r="8.7868481" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="3.3186442" cy="-56.249866" r="7.5082352" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-73.5704275" cy="-42.5723335" r="7.184287" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-66.9078647" cy="8.569467" r="6.5733602" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="7.2242387" cy="20.0476033" r="6.4444306" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="19.1143024" cy="-24.3735213" r="6.3829367" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="61.1845245" cy="-26.0296715" r="6.0700966" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-16.3024716" cy="18.3292978" r="5.9975791" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="30.5745654" cy="32.9454315" r="5.9516667" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="36.2588109" cy="-10.0120006" r="5.9303711" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-37.5995738" cy="34.862264" r="5.5396836" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-19.0709259" cy="40.0676357" r="5.2909433" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="5.923541" cy="51.8569047" r="4.9921608" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="19.8847" cy="10.79625" r="4.7510641" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="54.11152" cy="16.7146066" r="4.292418" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="40.9443364" cy="60.6945797" r="4.133054" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.8" />
+    <circle cx="68.2274472" cy="31.3952938" r="4.0853987" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-8.0564854" cy="50.575336" r="4.0010392" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-37.7257165" cy="20.6109064" r="3.909374" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="-3.9009972" cy="28.9362905" r="3.7427539" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="33.5717324" cy="54.0907589" r="3.6961335" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="18.8612226" cy="-7.4910219" r="3.6719031" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="51.9234902" cy="35.4904107" r="3.6213827" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="19.2722992" cy="52.2074694" r="3.3461449" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="39.6850078" cy="-26.6196646" r="3.3084216" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="2.883871" cy="41.3290828" r="3.1807822" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="12.0407911" cy="37.6118788" r="3.078448" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="29.1369328" cy="19.7457245" r="3.0193819" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="73.6163928" cy="-4.5821921" r="2.8750685" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="42.5182735" cy="3.6191399" r="2.6492286" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+    <circle cx="39.4292148" cy="30.7569895" r="2.25" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.35" />
+  </g>
+  <g id="labels" font-family="Arial, Helvetica, sans-serif" font-size="2.5" text-anchor="middle" stroke="#ffffff" stroke-width="0.4" paint-order="stroke" stroke-linejoin="round" pointer-events="none">
+    <text x="-13.9912986" y="-42.872947" fill="black" font-weight="normal">Eck, 2009</text>
+    <text x="3.8212428" y="-18.3992348" fill="black" font-weight="normal">Aria, 2017</text>
+    <text x="-49.1332839" y="-52.0392293" fill="black" font-weight="normal">Small, 1973</text>
+    <text x="-3.5117636" y="-9.8054108" fill="#7a306c" font-weight="normal">Cobo, 2011</text>
+    <text x="-65.6748443" y="-39.1945777" fill="black" font-weight="normal">Kessler, 1963</text>
+    <text x="-16.0987234" y="-3.6201176" fill="black" font-weight="normal">Cobo, 2011</text>
+    <text x="-16.1435877" y="-63.6617649" fill="black" font-weight="normal">Waltman, 2010</text>
+    <text x="-50.3114343" y="-15.5369538" fill="black" font-weight="normal">Callon, 1991</text>
+    <text x="-63.4893188" y="-22.1411953" fill="black" font-weight="normal">Callon, 1983</text>
+    <text x="-32.5910369" y="-39.245646" fill="black" font-weight="normal">Börner, 2005</text>
+    <text x="5.4281324" y="1.8929484" fill="black" font-weight="normal">Moral-Munoz, 2020</text>
+    <text x="3.3186442" y="-59.249866" fill="black" font-weight="normal">Eck, 2010</text>
+    <text x="-73.5704275" y="-45.5723335" fill="black" font-weight="normal">He, 1999</text>
+    <text x="-66.9078647" y="5.569467" fill="black" font-weight="normal">Coulter, 1998</text>
+    <text x="7.2242387" y="17.0476033" fill="black" font-weight="normal">Gutiérrez-Salcedo, 2017</text>
+    <text x="19.1143024" y="-27.3735213" fill="black" font-weight="normal">Aria, 2020</text>
+    <text x="61.1845245" y="-29.0296715" fill="black" font-weight="normal">Jiang, 2019</text>
+    <text x="-16.3024716" y="15.3292978" fill="black" font-weight="normal">Martínez, 2015</text>
+    <text x="30.5745654" y="29.9454315" fill="black" font-weight="normal">Gaviria-Marín, 2018</text>
+    <text x="36.2588109" y="-13.0120006" fill="black" font-weight="normal">Verma, 2021</text>
+    <text x="-37.5995738" y="31.862264" fill="black" font-weight="normal">Muñoz-Leiva, 2012</text>
+    <text x="-19.0709259" y="37.0676357" fill="black" font-weight="normal">Cobo, 2015</text>
+    <text x="5.923541" y="48.8569047" fill="black" font-weight="normal">Cobo, 2018</text>
+    <text x="19.8847" y="7.79625" fill="black" font-weight="normal">Moral-Munoz, 2019</text>
+    <text x="54.11152" y="13.7146066" fill="black" font-weight="normal">Gaviria-Marín, 2019</text>
+    <text x="40.9443364" y="57.6945797" fill="black" font-weight="bold">Sajovic, 2022</text>
+    <text x="68.2274472" y="28.3952938" fill="black" font-weight="normal">Baier-Fuentes, 2020</text>
+    <text x="-8.0564854" y="47.575336" fill="black" font-weight="normal">Moral-Muñoz, 2014</text>
+    <text x="-37.7257165" y="17.6109064" fill="black" font-weight="normal">López-Herrera, 2010</text>
+    <text x="-3.9009972" y="25.9362905" fill="black" font-weight="normal">Herrera-Viedma, 2016</text>
+    <text x="33.5717324" y="51.0907589" fill="black" font-weight="normal">Hu, 2018</text>
+    <text x="18.8612226" y="-10.4910219" fill="black" font-weight="normal">Bales, 2019</text>
+    <text x="51.9234902" y="32.4904107" fill="black" font-weight="normal">Baier-Fuentes, 2018</text>
+    <text x="19.2722992" y="49.2074694" fill="black" font-weight="normal">Giraldo-Giraldo, 2025</text>
+    <text x="39.6850078" y="-29.6196646" fill="black" font-weight="normal">Smyrnova-Trybulska, 2017</text>
+    <text x="2.883871" y="38.3290828" fill="black" font-weight="normal">Cobo, 2018</text>
+    <text x="12.0407911" y="34.6118788" fill="black" font-weight="normal">Cobo, 2017</text>
+    <text x="29.1369328" y="16.7457245" fill="black" font-weight="normal">Baier-Fuentes, 2021</text>
+    <text x="73.6163928" y="-7.5821921" fill="black" font-weight="normal">Lama, 2014</text>
+    <text x="42.5182735" y="0.6191399" fill="black" font-weight="normal">Lou, 2020</text>
+    <text x="39.4292148" y="27.7569895" fill="black" font-weight="normal">Duarte-Martínez, 2018</text>
+  </g>
+</svg>

@@ -11,6 +11,10 @@ description: 常用工具、项目与课题组链接整理
 
 按实验、理论和方法浏览凝聚态简报。每篇附关键证据和文献链接，可下载 Markdown 或保存在本机收藏。
 
+### [Paper Atlas · 论文图谱]({{ '/tools/paper-atlas/' | relative_url }})
+
+从 DOI 或标题探索相似论文、基础文献与后续研究；点一条连线，就能查看支持这项关联的文献。
+
 ### [AutoVASP Configurator]({{ '/tools/autovasp/' | relative_url }})
 
 图形化配置 AutoVASP 的全部设置变量与高对称路径，支持常用计算模板、参数帮助、实时脚本预览、复制与下载。
