@@ -18,7 +18,7 @@ layout: default
 
 <section class="catalog-shell">
   <aside class="catalog-nav">
-    <a class="catalog-brand" href="{{ '/' | relative_url }}">H. Guo</a>
+    <a class="catalog-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
     <nav aria-label="Content navigation">
       <a href="{{ '/' | relative_url }}"><span>⌂</span> Home</a>
       <a href="{{ '/tutorials/' | relative_url }}"{% if key == 'tutorials' %} class="is-active"{% endif %}><span>◇</span> Projects</a>

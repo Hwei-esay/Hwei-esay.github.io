@@ -16,7 +16,7 @@
 {% include ascii-grass.html animate=true %}
 </div>
 <header class="header">
-<a class="brand" href="{{ '/' | relative_url }}">{{ site.author.name | escape }} <span>/</span>
+<a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }} <span>/</span>
 </a>
 <nav aria-label="Main navigation">
 <a href="{{ '/tutorials/' | relative_url }}">Work</a>
@@ -25,7 +25,8 @@
 </nav>
 </header>
 <main id="main-content" class="hero">
-<p class="eyebrow">RESEARCHER / MAKER</p>{% assign names = site.author.name | split: ' ' %}<h1>{{ names | first | escape }}<br>{{ names | shift | join: ' ' | escape }}.</h1>
+<p class="eyebrow">RESEARCHER / MAKER</p>
+<h1>{{ site.title | escape }}</h1>
 <p class="intro">A space for ideas, code, and things in progress.</p>
 <div class="hero-links">
 <a href="{{ '/tutorials/' | relative_url }}">Selected work <span aria-hidden="true">↗</span>
@@ -61,6 +62,6 @@
 <nav class="collections" aria-label="Content collections">{% for section in site.data.sections %}{% unless section.key == 'home' %}<a href="{{ section.url | relative_url }}">{{ section.title }} <span aria-hidden="true">↗</span>
 </a>{% endunless %}{% endfor %}</nav>
 </section>
-<footer class="footer">© {{ site.time | date: '%Y' }} {{ site.author.name | escape }}</footer>
+<footer class="footer">© {{ site.time | date: '%Y' }} {{ site.title | escape }}</footer>
 </body>
 </html>

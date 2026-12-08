@@ -1,5 +1,5 @@
 <header class="site-header unified-header">
-  <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.author.name | escape }} <span>/</span></a>
+  <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }} <span>/</span></a>
   <nav class="site-nav" aria-label="Main navigation">
     <a href="{{ '/tutorials/' | relative_url }}"{% if page.url contains '/tutorials/' %} aria-current="page"{% endif %}>Work</a>
     <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Notes</a>

@@ -1,6 +1,6 @@
 <footer class="site-footer">
   <div>
-    <strong>H. Guo</strong>
+    <strong>{{ site.title | escape }}</strong>
     <p>记录思考，也记录前行。</p>
   </div>
   <nav aria-label="Footer navigation">
@@ -11,5 +11,5 @@
     <a href="{{ '/links/' | relative_url }}">Links</a>
     <a href="{{ '/about/' | relative_url }}">关于我</a>
   </nav>
-  <p class="footer-copy">© {{ site.time | date: "%Y" }} Haowei Guo</p>
+  <p class="footer-copy">© {{ site.time | date: "%Y" }} {{ site.title | escape }}</p>
 </footer>

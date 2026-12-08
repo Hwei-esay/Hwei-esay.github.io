@@ -24,7 +24,7 @@ timezone: "Asia/Shanghai"
 
 # 站点署名信息，便于模板引用
 author:
-  name: "Haowei Guo"
+  name: "Hwei's Signals"
   title: "Hwei's Signals"
   bio: "喜欢把零散经验整理成可复用的知识，把问题讲清楚，也把成长记录下来。"
   github: "Hwei-esay"

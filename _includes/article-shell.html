@@ -1,7 +1,7 @@
 <article class="article-shell">
   <aside class="article-rail">
     <div class="article-rail-head">
-      <a class="catalog-brand" href="{{ '/' | relative_url }}">H. Guo</a>
+      <a class="catalog-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
     </div>
     <a class="back-link" href="{{ include.back_url | default: '/blog/' | relative_url }}">← &nbsp;Back to {{ include.back_label | default: 'Notes' }}</a>
     <nav class="article-rail-toc" aria-label="Table of contents">
