@@ -21,7 +21,7 @@ layout: default
     <a class="catalog-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
     <nav aria-label="Content navigation">
       <a href="{{ '/' | relative_url }}"><span>⌂</span> Home</a>
-      <a href="{{ '/tutorials/' | relative_url }}"{% if key == 'tutorials' %} class="is-active"{% endif %}><span>◇</span> Projects</a>
+      <a href="{{ '/projects/' | relative_url }}"><span>◇</span> Projects</a>
       <a href="{{ '/blog/' | relative_url }}"{% if key == 'posts' %} class="is-active"{% endif %}><span>▣</span> Notes</a>
       <a href="{{ '/academia/' | relative_url }}"{% if key == 'academia' %} class="is-active"{% endif %}><span>○</span> Academia</a>
       <a href="{{ '/about/' | relative_url }}"><span>△</span> About</a>
@@ -52,7 +52,7 @@ layout: default
         {% for category in site.categories %}<button class="filter-button" type="button" data-filter="{{ category[0] | escape }}" aria-pressed="false">{{ category[0] }}</button>{% endfor %}
       {% else %}
         <a href="{{ '/blog/' | relative_url }}">Notes</a>
-        <a href="{{ '/tutorials/' | relative_url }}">Projects</a>
+        <a href="{{ '/projects/' | relative_url }}">Projects</a>
         <a href="{{ '/academia/' | relative_url }}">Academia</a>
         <a href="{{ '/skills/' | relative_url }}">Skills</a>
       {% endif %}

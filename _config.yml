@@ -42,7 +42,7 @@ collections:
     output: true
     permalink: /moments/:name/
   tutorials:
-    output: true
+    output: false
     permalink: /tutorials/:name/
   skills:
     output: true

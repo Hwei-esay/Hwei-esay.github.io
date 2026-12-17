@@ -1,0 +1,44 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+description: 凝聚态预印本日刊，按研究方向浏览 arXiv 新论文，检索关注词，对照中文解读与原文。
+image: /assets/images/projects/arxiv-daily.webp
+---
+{% assign arxiv = site.data.sections | where: "key", "arxiv" | first %}
+<section class="projects" aria-labelledby="projects-title">
+  <h1 id="projects-title">Projects</h1>
+  <article class="project-flow" aria-labelledby="arxiv-title">
+    <div class="project-column project-info">
+      <header class="project-intro">
+        <p class="project-label">arXiv / cond-mat</p>
+        <h2 id="arxiv-title"><a href="{{ arxiv.url | relative_url }}">凝聚态预印本日刊</a></h2>
+        <p>每天按研究方向整理 arXiv 凝聚态预印本。用关注词筛选新论文，先读一句话速览，再对照英文摘要和原文。感兴趣的论文可以跨日期收藏在本机书架。</p>
+        <div class="project-links">
+          <a href="{{ arxiv.url | relative_url }}">打开日刊 <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/{{ arxiv.repository }}">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+      <figure>
+        <a href="{{ '/assets/images/projects/arxiv-detail.webp' | relative_url }}" aria-label="放大论文解读截图">
+          <img src="{{ '/assets/images/projects/arxiv-detail.webp' | relative_url }}" width="750" height="1218" alt="超导论文详情中的中文速览、研究动机、方法和结果">
+        </a>
+        <figcaption>论文解读 <span>切换到原文摘要，核对研究细节。</span></figcaption>
+      </figure>
+    </div>
+    <div class="project-column project-gallery">
+      <figure>
+        <a href="{{ page.image | relative_url }}" aria-label="放大日刊首页截图">
+          <img src="{{ page.image | relative_url }}" width="2010" height="1343" alt="日刊首页按日期和物理分支列出论文，右侧展示本期概览" fetchpriority="high">
+        </a>
+        <figcaption>本期概览 <span>按日期浏览，查看各分栏的论文数量。</span></figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/images/projects/arxiv-search.webp' | relative_url }}" aria-label="放大关键词检索截图">
+          <img src="{{ '/assets/images/projects/arxiv-search.webp' | relative_url }}" width="1173" height="848" loading="lazy" alt="深色模式下搜索 Kagome，本期匹配五篇论文">
+        </a>
+        <figcaption>关键词检索 <span>搜索 Kagome，在不同分栏里找到相关论文。</span></figcaption>
+      </figure>
+    </div>
+  </article>
+</section>

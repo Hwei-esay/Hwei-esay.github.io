@@ -89,3 +89,32 @@ body.site-page { margin:0; color:var(--text); background:var(--bg); font-family:
   .tool-page .page-shell { width:calc(100% - 32px); }
 }
 @media(max-width:800px) { .tool-worktime .sidebar { position:static; } }
+
+/* Projects: independent columns keep the original screenshot proportions. */
+.projects { max-width:1380px; margin:auto; padding:clamp(36px,5vw,72px) 5% 90px; }
+.projects h1 { margin:0 0 clamp(28px,4vw,60px); font-size:clamp(50px,7vw,96px); line-height:1; font-weight:450; letter-spacing:-.06em; }
+.project-flow { display:grid; grid-template-columns:minmax(0,1.72fr) minmax(320px,1fr); gap:clamp(28px,4vw,68px); }
+.project-column { display:flex; flex-direction:column; gap:clamp(32px,4vw,60px); }
+.project-gallery { grid-column:1; grid-row:1; }
+.project-intro { border-top:1px solid var(--line-strong); padding-top:22px; }
+.project-intro p { margin:0; line-height:1.9; color:var(--muted); }
+.project-intro .project-label { font:14px/1.5 ui-monospace,monospace; color:var(--accent); letter-spacing:.06em; }
+.project-intro h2 { margin:12px 0 16px; font-size:clamp(26px,2.45vw,36px); font-weight:540; line-height:1.3; }
+.project-links { display:flex; gap:28px; margin-top:24px; }
+.project-links a { border-bottom:1px solid var(--line-strong); padding-bottom:3px; color:var(--link); }
+.project-links span { margin-left:6px; }
+.project-links a:hover,.project-intro h2 a:hover { color:white; border-color:currentColor; }
+.projects figure { margin:0; }
+.projects figure a { display:block; cursor:zoom-in; }
+.projects img { display:block; width:100%; height:auto; border-radius:var(--radius); outline:1px solid var(--line); }
+.projects figure a:hover img { outline-color:var(--accent); }
+.projects figcaption { margin-top:14px; font-size:15px; }
+.projects figcaption span { color:var(--muted); margin-left:10px; font-size:14px; }
+@media(max-width:800px) {
+  .project-flow { display:flex; flex-direction:column; gap:32px; }
+  .project-column { display:contents; }
+  .project-info figure { order:1; }
+  .project-gallery figure:last-child { order:2; }
+  .projects figcaption span { display:block; margin:2px 0 0; }
+  .project-info img { max-width:440px; }
+}

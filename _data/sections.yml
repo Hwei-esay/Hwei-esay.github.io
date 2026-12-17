@@ -17,12 +17,17 @@
   collection: "moments"
   nav: true
   home_count: 6
+- key: projects
+  title: "Projects"
+  url: "/projects/"
+  description: "研究与开发项目"
+  nav: true
 - key: tutorials
   title: "教程"
   url: "/tutorials/"
   description: "避免重复造轮子的教程沉淀"
   collection: "tutorials"
-  nav: true
+  nav: false
   home_count: 4
 - key: skills
   title: "Skills"
