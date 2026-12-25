@@ -1,0 +1,14 @@
+<div class="cv-entry">
+  <div class="cv-entry-heading">
+    <h3>
+      {% if entry.url and entry.url != empty %}
+        <a href="{{ entry.url | relative_url | escape }}">{{ entry.title | escape }} <span aria-hidden="true">↗</span></a>
+      {% else %}
+        {{ entry.title | escape }}
+      {% endif %}
+    </h3>
+    {% if entry.period and entry.period != empty %}<span>{{ entry.period | escape }}</span>{% endif %}
+  </div>
+  {% if entry.role and entry.role != empty %}<p class="cv-role">{{ entry.role | escape }}</p>{% endif %}
+  {% if entry.detail and entry.detail != empty %}<p>{{ entry.detail | escape }}</p>{% endif %}
+</div>

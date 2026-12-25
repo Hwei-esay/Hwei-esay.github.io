@@ -1,0 +1,15 @@
+<div class="contact-links">
+  <a href="{{ site.social.github | escape }}" aria-label="GitHub: {{ site.author.github | escape }}" title="GitHub">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </svg>
+    {% if include.labels %}@{{ site.author.github | escape }}{% endif %}
+  </a>
+  <a href="{{ site.social.email | escape }}" aria-label="Email: {{ site.email | escape }}" title="{{ site.email | escape }}">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+      <path d="m3 6 9 7 9-7"/>
+    </svg>
+    {% if include.labels %}{{ site.email | escape }}{% endif %}
+  </a>
+</div>

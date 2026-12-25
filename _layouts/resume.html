@@ -1,0 +1,45 @@
+---
+layout: default
+---
+<article class="resume" aria-labelledby="profile-name">
+  <header class="profile">
+    <div class="profile-heading">
+      <img src="{{ page.avatar | relative_url }}" width="460" height="460" alt="{{ page.name_display | escape }} 的 GitHub 头像">
+      <div>
+        <p class="cv-label" lang="en">Curriculum vitae</p>
+        <h1 id="profile-name">{{ page.name_display | escape }}</h1>
+        {% assign fields = "position,affiliation,location" | split: "," %}
+        {% for field in fields %}
+          {% if page[field] and page[field] != empty %}<p>{{ page[field] | escape }}</p>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    <p class="profile-intro">{{ page.intro | escape }}</p>
+    {% include contact-links.html labels=true %}
+    {% if page.interests.size > 0 %}
+      <h2>研究方向</h2>
+      <ul>{% for item in page.interests %}<li>{{ item | escape }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if page.skills.size > 0 %}
+      <h2>专业技能</h2>
+      <ul>{% for item in page.skills %}<li>{{ item | escape }}</li>{% endfor %}</ul>
+    {% endif %}
+  </header>
+
+  <div class="cv-body">
+    <section>
+      <h2>项目经历 <span class="cv-label" lang="en">Selected projects</span></h2>
+      {% for entry in page.projects %}
+        {% include cv-entry.html %}
+      {% endfor %}
+    </section>
+    {% for section in page.sections %}
+      <section>
+        <h2>{{ section.title | escape }} <span class="cv-label" lang="en">{{ section.label | escape }}</span></h2>
+        {% for entry in section.entries %}
+          {% include cv-entry.html %}
+        {% endfor %}
+      </section>
+    {% endfor %}
+  </div>
+</article>

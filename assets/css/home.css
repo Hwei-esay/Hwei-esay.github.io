@@ -37,7 +37,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offse
 .collections{display:flex;flex-wrap:wrap;gap:16px 36px}
 .collections a{border-bottom:1px solid #52605b;padding:8px 0}
 .collections span{color:var(--muted);margin-left:12px}
-.footer{padding:24px 4.5%;color:var(--muted);font-size:14px}
+.footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:24px 4.5%;color:var(--muted);font-size:14px}
+.footer .contact-links{display:flex}
+.footer .contact-links a{display:grid;place-items:center;width:42px;height:42px;color:var(--text)}
+.footer .contact-links a:hover{color:#b7cba1}
 
 @media(min-width:1700px){.hero{padding-top:12vh}
 }

@@ -10,5 +10,8 @@
       {% endif %}
     {% endfor %}
   </nav>
-  <p class="footer-copy">© {{ site.time | date: "%Y" }} {{ site.title | escape }}</p>
+  <div class="footer-copy">
+    {% include contact-links.html %}
+    <p>© {{ site.time | date: "%Y" }} {{ site.title | escape }}</p>
+  </div>
 </footer>
