@@ -337,11 +337,8 @@ img, svg { max-width: 100%; }
 
 /* Listing / directory */
 .layout-listing .site-header, .layout-listing .site-footer,
-.layout-post .site-header, .layout-post .site-footer,
-.layout-note .site-header, .layout-note .site-footer,
-.layout-moment .site-header, .layout-moment .site-footer { display: none; }
-.layout-listing .site-shell, .layout-post .site-shell,
-.layout-note .site-shell, .layout-moment .site-shell { min-height: calc(100vh - 32px); }
+.layout-note .site-header, .layout-note .site-footer { display: none; }
+.layout-listing .site-shell, .layout-note .site-shell { min-height: calc(100vh - 32px); }
 .catalog-shell {
   display: grid;
   grid-template-columns: 210px minmax(0, 1fr);
@@ -832,8 +829,7 @@ body:has(.links-page) .interior-grass { opacity: .06; }
 
 @media (max-width: 720px) {
   body { font-size: 15px; background: var(--surface); }
-  .site-shell, .layout-listing .site-shell, .layout-post .site-shell,
-  .layout-note .site-shell, .layout-moment .site-shell {
+  .site-shell, .layout-listing .site-shell, .layout-note .site-shell {
     width: 100%;
     min-height: 100vh;
     margin: 0;

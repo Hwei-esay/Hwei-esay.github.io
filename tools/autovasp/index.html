@@ -63,22 +63,9 @@
         </div>
       </main>
 
-      <footer class="site-footer">
-        <div>
-          <strong>墨语轻笺</strong>
-          <p>记录思考，分享生活</p>
-        </div>
-        <nav aria-label="Footer navigation">
-          <a href="../../">首页</a>
-          <a href="../../links/">Links</a>
-          <a href="../../moments/">归档</a>
-          <a href="../../projects/">Projects</a>
-          <a href="../../about/">关于我</a>
-        </nav>
-        <p class="footer-copy">© <span id="current-year"></span> 墨语轻笺 · All rights reserved.</p>
-      </footer>
+      {% include footer.html %}
     </div>
 
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js?v={{ site.time | date: '%s' }}"></script>
   </body>
 </html>

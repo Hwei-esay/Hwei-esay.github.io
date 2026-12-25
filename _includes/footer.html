@@ -1,14 +1,14 @@
-<footer class="site-footer">
+<footer class="site-footer" lang="en">
   <div>
     <strong>{{ site.title | escape }}</strong>
-    <p>记录思考，也记录前行。</p>
+    <p>Research, code, and work in progress.</p>
   </div>
   <nav aria-label="Footer navigation">
-    <a href="{{ '/' | relative_url }}">首页</a>
-    <a href="{{ '/moments/' | relative_url }}">归档</a>
-    <a href="{{ '/projects/' | relative_url }}">Projects</a>
-    <a href="{{ '/links/' | relative_url }}">Links</a>
-    <a href="{{ '/about/' | relative_url }}">关于我</a>
+    {% for section in site.data.sections %}
+      {% if section.nav and section.external_project != true %}
+        <a href="{{ section.url | relative_url }}">{{ section.title | escape }}</a>
+      {% endif %}
+    {% endfor %}
   </nav>
   <p class="footer-copy">© {{ site.time | date: "%Y" }} {{ site.title | escape }}</p>
 </footer>

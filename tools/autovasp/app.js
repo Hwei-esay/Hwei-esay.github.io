@@ -403,7 +403,6 @@ async function init() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeHelpPopovers();
   });
-  document.querySelector("#current-year").textContent = new Date().getFullYear();
   document.querySelector("#parameter-count").textContent = "29 vars + path";
   selector.render(templateContainer);
   renderGroups();

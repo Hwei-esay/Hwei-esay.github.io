@@ -8,7 +8,7 @@
 
 title: "Hwei's Signals"
 email: "2499032660@qq.com"
-description: "分享凝聚态物理研究项目、实用工具与日常感悟。"
+description: "分享凝聚态物理研究项目与实用工具。"
 
 # 站点正式域名。
 # 用户名仓库一般写成 https://你的用户名.github.io
@@ -36,21 +36,12 @@ social:
 
 # 自定义集合，用来区分不同内容形态
 collections:
-  moments:
-    output: true
-    permalink: /moments/:name/
   tutorials:
     output: false
     permalink: /tutorials/:name/
 
 # 默认 front matter，减少重复配置
 defaults:
-  - scope:
-      path: ""
-      type: "moments"
-    values:
-      layout: "moment"
-      section: "moments"
   - scope:
       path: ""
       type: "tutorials"

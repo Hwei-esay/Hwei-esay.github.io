@@ -5,7 +5,6 @@ Also in [https://hwei-esay-github-io.pages.dev](https://hwei-esay-github-io.page
 一个适合个人长期积累的 Jekyll 站点模板，包含：
 
 - 科研项目与工具导航
-- 感悟短句
 - 凝聚态研究简报
 
 ## 本地运行
@@ -47,7 +46,6 @@ ruby scripts/validate_site_structure.rb
 
 ## 内容目录
 
-- `_moments/`：短句感悟
 - `_tutorials/`：保留的教程源文件，不对外发布
 - `_data/sections.yml`：站点 section registry，集中维护导航、集合入口和首页展示数量
 - `tools/`：随网站发布的独立研究工具
