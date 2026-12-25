@@ -10,7 +10,7 @@ The published website. It turns Markdown content and local research tools into a
 
 ### Content Collection
 
-A family of Markdown entries with a shared purpose, URL shape, and layout. Current Content Collections are blog posts, moments, tutorials, skills, and academia notes.
+A family of Markdown entries with a shared purpose, URL shape, and layout. Moments are public. Tutorials are retained without publishing the entries.
 
 ### Section Registry
 
@@ -18,7 +18,7 @@ The data file that names site sections, navigation entries, landing URLs, descri
 
 ### Collection Landing Page
 
-A top-level page such as `/blog/` or `/tutorials/` that lists entries from a Content Collection.
+A top-level page such as `/moments/` that lists entries from a Content Collection.
 
 ### External Project Section
 

@@ -45,7 +45,7 @@ body.site-page { margin:0; color:var(--text); background:var(--bg); font-family:
 .site-page .prose img { max-width:100%; height:auto; }
 .site-page .prose table { display:block; max-width:100%; overflow:auto; }
 .site-page :focus-visible { outline:2px solid #c0d4b5; outline-offset:4px; }
-.site-page .filter-chips a,.site-page .filter-button,.site-page .catalog-search { border-radius:3px; }
+.site-page .catalog-search { border-radius:3px; }
 .site-page .archive-row:hover { background:#18231fb3; }
 .site-page .site-footer a:hover { color:var(--text); }
 /* Retain tool controls, chart colors and data behavior; restyle their surfaces. */

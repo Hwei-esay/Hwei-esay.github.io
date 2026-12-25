@@ -165,42 +165,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  const filterButtons = [...document.querySelectorAll(".filter-button")];
-  const archiveRows = [...document.querySelectorAll(".archive-row")];
-  const searchInput = document.querySelector("#site-search");
-  const emptyState = document.querySelector(".empty-state");
-  let activeFilter = "all";
-
-  const applyFilters = () => {
-    const query = searchInput?.value.trim().toLocaleLowerCase() || "";
+  const searchInput = document.querySelector(".catalog-search input");
+  if (!searchInput) return;
+  const archiveRows = document.querySelectorAll(".archive-row");
+  const emptyState = document.querySelector(".archive-list .empty-state");
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLocaleLowerCase();
     let visibleCount = 0;
-
     archiveRows.forEach((row) => {
-      const categories = (row.dataset.categories || "").split(",");
       const searchable = (row.dataset.search || row.textContent).toLocaleLowerCase();
-      const matchesFilter = activeFilter === "all" || categories.includes(activeFilter);
-      const matchesSearch = !query || searchable.includes(query);
-      row.hidden = !matchesFilter || !matchesSearch;
-      if (!row.hidden) visibleCount += 1;
+      row.hidden = !searchable.includes(query);
+      if (!row.hidden) visibleCount++;
     });
-
-    if (emptyState) emptyState.hidden = visibleCount !== 0;
-  };
-
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      activeFilter = button.dataset.filter;
-      filterButtons.forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
-      applyFilters();
-    });
+    emptyState.hidden = visibleCount !== 0;
   });
-
-  searchInput?.addEventListener("input", applyFilters);
-  if (window.location.hash === "#site-search" && searchInput) {
+  if (window.location.hash === "#site-search") {
     window.requestAnimationFrame(() => searchInput.focus());
   }
 });

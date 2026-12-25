@@ -4,17 +4,7 @@ layout: default
 
 {% assign key = page.collection_key %}
 {% assign section = site.data.sections | where: "key", key | first %}
-{% if key == 'posts' %}
-  {% assign items = site.posts %}
-{% elsif key == 'moments' %}
-  {% assign items = site.moments | reverse %}
-{% elsif key == 'tutorials' %}
-  {% assign items = site.tutorials | reverse %}
-{% elsif key == 'skills' %}
-  {% assign items = site.skills | reverse %}
-{% elsif key == 'academia' %}
-  {% assign items = site.academia | reverse %}
-{% endif %}
+{% assign items = site[key] | reverse %}
 
 <section class="catalog-shell">
   <aside class="catalog-nav">
@@ -22,8 +12,7 @@ layout: default
     <nav aria-label="Content navigation">
       <a href="{{ '/' | relative_url }}"><span>⌂</span> Home</a>
       <a href="{{ '/projects/' | relative_url }}"><span>◇</span> Projects</a>
-      <a href="{{ '/blog/' | relative_url }}"{% if key == 'posts' %} class="is-active"{% endif %}><span>▣</span> Notes</a>
-      <a href="{{ '/academia/' | relative_url }}"{% if key == 'academia' %} class="is-active"{% endif %}><span>○</span> Academia</a>
+      <a href="{{ '/links/' | relative_url }}"><span>↗</span> Links</a>
       <a href="{{ '/about/' | relative_url }}"><span>△</span> About</a>
     </nav>
     <blockquote>The universe is not only stranger than we imagine, it is stranger than we can imagine.</blockquote>
@@ -40,34 +29,24 @@ layout: default
         <h1>{{ page.title }}</h1>
         <p>{{ page.description | default: section.description }}</p>
       </div>
+      {% if items.size > 0 %}
       <label class="catalog-search" for="site-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
-        <input id="site-search" type="search" placeholder="Search notes..." autocomplete="off">
+        <input id="site-search" type="search" placeholder="搜索{{ page.title }}…" autocomplete="off">
       </label>
-    </header>
-
-    <div class="filter-chips" aria-label="Content filters">
-      <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-      {% if key == "posts" and site.categories != empty %}
-        {% for category in site.categories %}<button class="filter-button" type="button" data-filter="{{ category[0] | escape }}" aria-pressed="false">{{ category[0] }}</button>{% endfor %}
-      {% else %}
-        <a href="{{ '/blog/' | relative_url }}">Notes</a>
-        <a href="{{ '/projects/' | relative_url }}">Projects</a>
-        <a href="{{ '/academia/' | relative_url }}">Academia</a>
-        <a href="{{ '/skills/' | relative_url }}">Skills</a>
       {% endif %}
-    </div>
+    </header>
 
     <div class="archive-list">
       {% for item in items %}
-        <a class="archive-row" href="{{ item.url | relative_url }}" data-categories="{{ item.categories | join: ',' | escape }}" data-search="{{ item.title | append: ' ' | append: item.description | append: ' ' | append: item.tags | strip_html | escape }}">
+        <a class="archive-row" href="{{ item.url | relative_url }}" data-search="{{ item.title | append: ' ' | append: item.description | append: ' ' | append: item.tags | strip_html | escape }}">
           <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%Y-%m-%d" }}</time>
           <span class="archive-title"><strong>{{ item.title }}</strong><small>{{ item.summary | default: item.description | default: item.excerpt | strip_html | strip_newlines | truncate: 94 }}</small></span>
           <span class="archive-taxonomy">{% if item.categories and item.categories != empty %}{{ item.categories | first }}{% elsif item.tags and item.tags != empty %}{{ item.tags | first }}{% else %}{{ key }}{% endif %}</span>
           <span class="archive-arrow" aria-hidden="true">→</span>
         </a>
       {% endfor %}
-      <p class="empty-state"{% if items.size > 0 %} hidden{% endif %}>{% if items.size > 0 %}没有找到匹配内容。{% else %}暂无文章。{% endif %}</p>
+      <p class="empty-state"{% if items.size > 0 %} hidden{% endif %}>{% if items.size > 0 %}没有找到匹配内容。{% else %}暂无{{ page.title }}。{% endif %}</p>
     </div>
   </div>
 </section>

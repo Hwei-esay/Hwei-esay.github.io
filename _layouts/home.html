@@ -20,7 +20,7 @@
 </a>
 <nav aria-label="Main navigation">
 <a href="{{ '/projects/' | relative_url }}">Projects</a>
-<a href="{{ '/blog/' | relative_url }}">Notes</a>
+<a href="{{ '/links/' | relative_url }}">Links</a>
 <a href="{{ '/about/' | relative_url }}">About</a>
 </nav>
 </header>
@@ -30,8 +30,6 @@
 <p class="intro">A space for ideas, code, and things in progress.</p>
 <div class="hero-links">
 <a href="{{ '/projects/' | relative_url }}">View projects <span aria-hidden="true">↗</span>
-</a>
-<a href="{{ '/blog/' | relative_url }}">Read my notes <span aria-hidden="true">↗</span>
 </a>
 </div>
 </main>
@@ -44,20 +42,9 @@
 </div>
 </div>
 </div>
-<section id="explore" class="explore" aria-labelledby="recent-title">
+<section id="explore" class="explore" aria-labelledby="explore-title">
 <div class="section-heading">
-<h2 id="recent-title">Recent notes</h2>
-<a href="{{ '/blog/' | relative_url }}">All notes ↗</a>
-</div>
-<div class="notes">{% for post in site.posts limit:3 %}<article>
-<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
-<h3>
-<a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-</h3>
-<p>{{ post.description | default: post.excerpt | strip_html | truncate: 100 }}</p>
-</article>{% else %}<p>暂无文章。</p>{% endfor %}</div>
-<div class="section-heading">
-<h2>Explore the collection</h2>
+<h2 id="explore-title">Explore the collection</h2>
 </div>
 <nav class="collections" aria-label="Content collections">{% for section in site.data.sections %}{% unless section.key == 'home' or section.nav == false %}<a href="{{ section.url | relative_url }}">{{ section.title }} <span aria-hidden="true">↗</span>
 </a>{% endunless %}{% endfor %}</nav>

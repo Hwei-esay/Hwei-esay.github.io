@@ -3,12 +3,11 @@
     <div class="article-rail-head">
       <a class="catalog-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
     </div>
-    <a class="back-link" href="{{ include.back_url | default: '/blog/' | relative_url }}">← &nbsp;Back to {{ include.back_label | default: 'Notes' }}</a>
+    <a class="back-link" href="{{ include.back_url | default: '/' | relative_url }}">← &nbsp;Back to {{ include.back_label | default: 'Home' }}</a>
     <nav class="article-rail-toc" aria-label="Table of contents">
       <p class="panel-label">CONTENTS</p>
       <div id="article-toc"><span class="muted">indexing...</span></div>
     </nav>
-    <a class="next-card" href="{{ '/blog/' | relative_url }}"><span>Next signal</span><strong>继续浏览全部笔记</strong><i aria-hidden="true">→</i></a>
   </aside>
 
   <div class="article-main">

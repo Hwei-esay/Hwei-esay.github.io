@@ -8,9 +8,7 @@
 
 title: "Hwei's Signals"
 email: "2499032660@qq.com"
-description: >-
-  一个用于写短博客、记录灵感、沉淀教程与学术报告笔记的个人 Jekyll 站点。
-  设计保持简洁，但带一点炫彩和层次感，适合长期使用与 GitHub Pages 部署，并与 AI 协作完成。
+description: "分享凝聚态物理研究项目、实用工具与日常感悟。"
 
 # 站点正式域名。
 # 用户名仓库一般写成 https://你的用户名.github.io
@@ -44,21 +42,9 @@ collections:
   tutorials:
     output: false
     permalink: /tutorials/:name/
-  skills:
-    output: true
-    permalink: /skills/:name/
-  academia:
-    output: true
-    permalink: /academia/:name/
 
 # 默认 front matter，减少重复配置
 defaults:
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      layout: "post"
-      section: "blog"
   - scope:
       path: ""
       type: "moments"
@@ -71,18 +57,6 @@ defaults:
     values:
       layout: "note"
       section: "tutorials"
-  - scope:
-      path: ""
-      type: "skills"
-    values:
-      layout: "note"
-      section: "skills"
-  - scope:
-      path: ""
-      type: "academia"
-    values:
-      layout: "note"
-      section: "academia"
 
 # Markdown 和高亮
 markdown: kramdown
@@ -90,19 +64,14 @@ kramdown:
   input: GFM
 highlighter: rouge
 
-# 常见构建设置
-permalink: /blog/:year/:month/:day/:title/
-paginate: 6
-paginate_path: "/blog/page:num/"
-
 plugins:
   - jekyll-feed
-  - jekyll-paginate
   - jekyll-seo-tag
   - jekyll-sitemap
 
 # 构建时忽略的文件
 exclude:
+  - _posts
   - README.md
   - Gemfile
   - Gemfile.lock

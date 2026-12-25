@@ -3,13 +3,6 @@
   url: "/"
   description: "站点首页"
   nav: true
-- key: posts
-  title: "博客"
-  url: "/blog/"
-  description: "100-200 字左右的博客文章"
-  collection: "posts"
-  nav: true
-  home_count: 3
 - key: moments
   title: "感悟"
   url: "/moments/"
@@ -28,20 +21,6 @@
   description: "避免重复造轮子的教程沉淀"
   collection: "tutorials"
   nav: false
-  home_count: 4
-- key: skills
-  title: "Skills"
-  url: "/skills/"
-  description: "常用 skills 收藏与可直接复制的 skill 内容"
-  collection: "skills"
-  nav: true
-  home_count: 4
-- key: academia
-  title: "学术"
-  url: "/academia/"
-  description: "学术报告与讲座笔记"
-  collection: "academia"
-  nav: true
   home_count: 4
 - key: arxiv
   title: "arXiv"
