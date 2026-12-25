@@ -32,6 +32,12 @@ layout: default
       {% for entry in page.projects %}
         {% include cv-entry.html %}
       {% endfor %}
+      {% for app in site.data.desktop_apps %}
+        <div class="cv-entry">
+          <h3><a href="{{ site.social.github }}/{{ app.repo }}">{{ app.title }} · {{ app.repo }} <span aria-hidden="true">↗</span></a></h3>
+          <p>{{ app.summary | escape }}</p>
+        </div>
+      {% endfor %}
     </section>
     {% for section in page.sections %}
       <section>

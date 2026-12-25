@@ -2,10 +2,10 @@
 layout: resume
 title: About
 permalink: /about/
-description: Haowei Guo 的个人简历、研究方向与科研工具项目。
+description: Hwei 的个人简历、研究方向与科研工具项目。
 
 # 直接修改以下简历内容。留空的个人信息不显示，联系方式沿用 _config.yml。
-name_display: Haowei Guo
+name_display: Hwei
 avatar: /assets/images/github-avatar.jpg
 position: ""
 affiliation: ""
@@ -20,22 +20,13 @@ skills:
   - Python · JavaScript
   - Git · GitHub Actions
 
-# 每个项目可选填 role（个人职责）和 period（起止时间）。
+# 网页项目可选填 role（个人职责）和 period（起止时间）。桌面项目与 Projects 共用 _data/desktop_apps.yml。
 projects:
   - title: 凝聚态预印本日刊
     url: /daily-arXiv-ai-enhanced/
     role: ""
     period: ""
     detail: 改造 arXiv 阅读界面，支持按研究方向、关键词和日期范围筛选论文，对照中文解读与原文，跨日期收藏到本地书架。
-  - title: 凝聚态研究台
-    url: /tools/research-desk/
-    detail: 将实验进展、理论计算和方法笔记整理成可检索的简报。每篇简报保留关键证据和原文链接，支持下载 Markdown。
-  - title: Phonon Band Viewer
-    url: /tools/phonon/
-    detail: 在声子色散图上选取波矢和分支，同步查看原子振动、位移矢量与极化投影。支持直接读取 Phonopy 的 band.yaml。
-  - title: AutoVASP 配置器
-    url: /tools/autovasp/
-    detail: 将计算模板、参数和高对称路径整合到同一界面。调整参数后可即时预览并下载作业脚本。
   - title: Paper Atlas
     url: /tools/paper-atlas/
     detail: 从论文标题或 DOI 出发，用交互图谱展示关联文献，追溯基础工作与后续研究。

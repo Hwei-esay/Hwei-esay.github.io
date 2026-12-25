@@ -2,13 +2,22 @@
 layout: default
 title: Projects
 permalink: /projects/
-description: 凝聚态预印本日刊，按研究方向浏览 arXiv 新论文，检索关注词，对照中文解读与原文。
+description: Hwei 的科研与阅读工具：凝聚态预印本日刊、Paper Atlas、枝笺、页边和阅报。
 image: /assets/images/projects/arxiv-daily.webp
 ---
 {% assign arxiv = site.data.sections | where: "key", "arxiv" | first %}
 <section class="projects" aria-labelledby="projects-title">
-  <h1 id="projects-title">Projects</h1>
-  <article class="project-flow" aria-labelledby="arxiv-title">
+  <header class="projects-heading">
+    <h1 id="projects-title">Projects</h1>
+    <nav aria-label="跳转到项目">
+      <a href="#arxiv">凝聚态预印本日刊 <span aria-hidden="true">↓</span></a>
+      <a href="#paper-atlas">Paper Atlas <span aria-hidden="true">↓</span></a>
+      {% for app in site.data.desktop_apps %}
+        <a href="#{{ app.id }}">{{ app.title }} <span aria-hidden="true">↓</span></a>
+      {% endfor %}
+    </nav>
+  </header>
+  <article class="project-flow" id="arxiv" aria-labelledby="arxiv-title">
     <div class="project-column project-info">
       <header class="project-intro">
         <p class="project-label">arXiv / cond-mat</p>
@@ -41,4 +50,55 @@ image: /assets/images/projects/arxiv-daily.webp
       </figure>
     </div>
   </article>
+  <article class="project-flow" id="paper-atlas" aria-labelledby="atlas-title">
+    <div class="project-column project-info">
+      <header class="project-intro">
+        <p class="project-label">OpenAlex / 文献图谱</p>
+        <h2 id="atlas-title"><a href="{{ '/tools/paper-atlas/' | relative_url }}">Paper Atlas</a></h2>
+        <p>输入论文标题或 DOI，从一篇论文出发，追溯基础文献和后续研究。选中图谱中的连线，可以查看两篇论文共同引用了哪些文献，以及哪些后续工作同时引用了它们。</p>
+        <div class="project-links">
+          <a href="{{ '/tools/paper-atlas/' | relative_url }}">打开图谱 <span aria-hidden="true">↗</span></a>
+          <a href="{{ site.social.github }}/Hwei-esay.github.io/tree/master/tools/paper-atlas">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+      <figure>
+        <a href="{{ '/assets/images/projects/atlas-edge.webp' | relative_url }}" aria-label="放大连线证据截图">
+          <img src="{{ '/assets/images/projects/atlas-edge.webp' | relative_url }}" width="492" height="962" loading="lazy" alt="两篇手性声子论文的共同参考文献和同时引用它们的后续论文">
+        </a>
+        <figcaption>连线证据 <span>查看两篇论文为何相关。</span></figcaption>
+      </figure>
+    </div>
+    <div class="project-column project-gallery">
+      <figure>
+        <a href="{{ '/assets/images/projects/atlas-graph.webp' | relative_url }}" aria-label="放大 Paper Atlas 图谱截图">
+          <img src="{{ '/assets/images/projects/atlas-graph.webp' | relative_url }}" width="2160" height="1425" loading="lazy" alt="以 Observation of chiral phonons 为中心的论文关系图谱">
+        </a>
+        <figcaption>相似图谱 <span>从一篇手性声子论文出发，探索 40 篇相关研究。</span></figcaption>
+      </figure>
+      <figure>
+        <a href="{{ '/assets/images/projects/atlas-list.webp' | relative_url }}" aria-label="放大基础文献列表截图">
+          <img src="{{ '/assets/images/projects/atlas-list.webp' | relative_url }}" width="1122" height="920" loading="lazy" alt="基础文献列表，按引用它们的图内论文数量排序">
+        </a>
+        <figcaption>基础文献 <span>找出图中多篇论文共同引用的工作。</span></figcaption>
+      </figure>
+    </div>
+  </article>
+  {% for app in site.data.desktop_apps %}
+    {% assign preview = '/assets/images/projects/' | append: app.id | append: '.webp' | relative_url %}
+    <article class="project-flow" id="{{ app.id }}" aria-labelledby="{{ app.id }}-title">
+      <header class="project-intro">
+        <p class="project-label">{{ app.platform }}</p>
+        <h2 id="{{ app.id }}-title"><a href="{{ site.social.github }}/{{ app.repo }}">{{ app.title }} · {{ app.repo }}</a></h2>
+        <p>{{ app.detail | escape }}</p>
+        <div class="project-links">
+          <a href="{{ site.social.github }}/{{ app.repo }}">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+      <figure class="project-gallery">
+        <a href="{{ preview }}" aria-label="放大{{ app.title }}截图">
+          <img src="{{ preview }}" width="{{ app.width }}" height="{{ app.height }}" loading="lazy" alt="{{ app.alt | escape }}">
+        </a>
+      </figure>
+    </article>
+  {% endfor %}
 </section>

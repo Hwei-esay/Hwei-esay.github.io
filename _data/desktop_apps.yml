@@ -1,0 +1,27 @@
+- id: branch-note
+  title: 枝笺
+  repo: BranchNote
+  platform: macOS
+  width: 1200
+  height: 820
+  alt: 枝笺的待办面板按项目展示论文修订任务和多级子任务
+  detail: 同一份笔记可以在大纲和思维导图之间切换。标为待办的条目会同步到项目清单，从清单也能回到原文。资料保存在本机，无需登录。
+  summary: 开发离线大纲与思维导图工具，让文档条目和多级待办双向同步，支持整库备份与恢复。
+- id: margin-reader
+  title: 页边
+  repo: MarginReader
+  platform: macOS / Windows
+  width: 1800
+  height: 1175
+  alt: 页边的三栏阅读界面，左侧是文库，中间是声子色散示例文稿，右侧是批注
+  detail: 粘贴 arXiv 链接或导入本地 PDF，用文库和标签整理资料。阅读时可高亮文字、框选图表、在侧栏向 AI 提问，再导出带批注的 PDF 或 Markdown 笔记。
+  summary: 开发跨平台文献阅读器，整合 arXiv 导入、文库分类、PDF 字形级高亮和侧栏问答。
+- id: broadsheet
+  title: 阅报
+  repo: Broadsheet
+  platform: macOS / Apple Silicon
+  width: 1330
+  height: 998
+  alt: 阅报中打开的原创样报江岸晨报，左侧是四个版面的缩略图
+  detail: 按日期在线取报，或打开自己的 PDF。用缩略图和方向键切换版面，双击放大报纸的一栏。多栏文章可框选文字，连同书签与批注一起导出。
+  summary: 为 Apple Silicon Mac 开发 PDF 读报工具，按版面几何位置处理多栏选字，让高亮、复制和批注使用同一选区。

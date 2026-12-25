@@ -92,8 +92,13 @@ body.site-page { margin:0; color:var(--text); background:var(--bg); font-family:
 
 /* Projects: independent columns keep the original screenshot proportions. */
 .projects { max-width:1380px; margin:auto; padding:clamp(36px,5vw,72px) 5% 90px; }
-.projects h1 { margin:0 0 clamp(28px,4vw,60px); font-size:clamp(50px,7vw,96px); line-height:1; font-weight:450; letter-spacing:-.06em; }
-.project-flow { display:grid; grid-template-columns:minmax(0,1.72fr) minmax(320px,1fr); gap:clamp(28px,4vw,68px); }
+.projects-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:24px; margin-bottom:clamp(28px,4vw,60px); }
+.projects h1 { margin:0; font-size:clamp(50px,7vw,96px); line-height:1; font-weight:450; letter-spacing:-.06em; }
+.projects-heading nav { display:flex; flex-wrap:wrap; gap:10px clamp(16px,3vw,36px); }
+.projects-heading a { color:var(--link); border-bottom:1px solid var(--line-strong); padding-bottom:3px; }
+.projects-heading a:hover { color:white; border-color:currentColor; }
+.project-flow { display:grid; grid-template-columns:minmax(0,1.72fr) minmax(320px,1fr); gap:clamp(28px,4vw,68px); scroll-margin-top:32px; }
+.project-flow + .project-flow { margin-top:clamp(64px,8vw,110px); }
 .project-column { display:flex; flex-direction:column; gap:clamp(32px,4vw,60px); }
 .project-gallery { grid-column:1; grid-row:1; }
 .project-intro { border-top:1px solid var(--line-strong); padding-top:22px; }
