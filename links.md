@@ -2,117 +2,121 @@
 layout: page
 title: Links
 permalink: /links/
-description: 常用工具、项目与课题组链接整理
+description: 科研、写作与日常工具导航
 ---
 
 ## 科研工具
 
 ### [凝聚态研究台]({{ '/tools/research-desk/' | relative_url }})
 
-按实验、理论和方法浏览凝聚态简报。每篇附关键证据和文献链接，可下载 Markdown 或保存在本机收藏。
+按实验、理论和方法浏览简报，回查关键证据与原文。
 
-### [行间 · 工作日志]({{ '/tools/work-journal/' | relative_url }})
+### [论文图谱]({{ '/tools/paper-atlas/' | relative_url }})
 
-在宋体横线纸上写每日工作日志，按周或月回看、下载；正文只保存在当前浏览器。
+在 Paper Atlas 输入标题或 DOI，追溯基础文献与后续研究。
 
-### [Paper Atlas · 论文图谱]({{ '/tools/paper-atlas/' | relative_url }})
+### [AutoVASP 配置器]({{ '/tools/autovasp/' | relative_url }})
 
-从 DOI 或标题探索相似论文、基础文献与后续研究；点一条连线，就能查看支持这项关联的文献。
+选择计算模板和高对称路径，预览并下载脚本。
 
-### [AutoVASP Configurator]({{ '/tools/autovasp/' | relative_url }})
+### [声子色散图]({{ '/tools/phonon/' | relative_url }})
 
-图形化配置 AutoVASP 的全部设置变量与高对称路径，支持常用计算模板、参数帮助、实时脚本预览、复制与下载。
+导入 Phonopy 的 band.yaml，选取声子模式播放原子振动。
 
-### [Phonon Band Viewer]({{ '/tools/phonon/' | relative_url }})
+### [紧束缚模型](https://github.com/AlexanderZ11234/TBMethod)
 
-本站内置的 `phonopy band.yaml` 可视化工具，可上传本地文件、查看色散关系，并直接播放原子振动模式。
+查阅 TBMethod 的建模方法与代码实现。
 
-### [Phonon Visualization](https://henriquemiranda.github.io/phononwebsite/phonon.html)
+### [声子振动演示](https://henriquemiranda.github.io/phononwebsite/phonon.html)
 
-在线查看声子振动模式与相关可视化结果，适合快速核对模态示意。
+用 Phonon Visualization 直观比较不同模式下的原子位移。
 
-### [Connected Papers](https://www.connectedpapers.com)
+## 阅读与写作
 
-用于围绕一篇论文快速展开相关文献网络，适合找前后续工作与相近研究脉络。
+### [关联文献检索](https://www.connectedpapers.com)
 
-### [Kiteflyingee/academic_prompts](https://github.com/Kiteflyingee/academic_prompts#高效阅读论文)
+用 Connected Papers 从一篇论文出发，探索相关文献。
 
-学术阅读与论文理解相关的 prompt 模板集合，可作为快速拆解论文、提炼问题和整理笔记的参考。
+### [论文阅读提示词](https://github.com/Kiteflyingee/academic_prompts#高效阅读论文)
 
-### [mattpocock/skills](https://github.com/mattpocock/skills)
+用学术提示词拆解研究问题、提炼方法并整理笔记。
 
-面向真实工程工作的 AI agent skills 集合，适合参考其中的调试、TDD、需求梳理和工作流模板。
+### [LaTeX 公式速查](https://www.cnblogs.com/1024th/p/11623258.html)
 
-### [TBMethod](https://github.com/AlexanderZ11234/TBMethod)
+查找数学符号、运算符和常用公式的 LaTeX 写法。
 
-紧束缚模型相关的方法与代码仓库，适合查阅实现思路和项目结构。
+### [MathJax 公式速查](https://freeopen.github.io/mathjax/#er-ju-zhen-shi-yong-can-kao)
 
-### [iLovePDF](https://www.ilovepdf.com/)
+查阅 Markdown 中的公式、矩阵与对齐排版示例。
 
-常用的 PDF 在线处理工具，适合合并、拆分、压缩和格式转换。
+### [参考文献生成器](https://www.scribbr.com/citation/generator/)
 
-### [PDF to Markdown](https://pdf2md.morethan.io)
+用 Scribbr 生成常见格式的参考文献条目。
 
-在线将 PDF 快速转换为 Markdown，适合整理论文、说明文档和后续知识库笔记。
+### [Emoji 速查](https://www.dute.org/emoji-cheat-sheet)
 
-### [Markdown to PDF](https://www.markdowntopdf.com)
+按名称查找表情符号及对应代码。
 
-在线将 Markdown 文件转换为 PDF，适合快速导出排版后的文档。
+## 文档处理
 
-### [Text Difference](https://www.jq22.com/textDifference)
+### [行间工作日志]({{ '/tools/work-journal/' | relative_url }})
 
-在线文本差异对比工具，适合快速比较两段文本、代码或修改前后的内容。
+按日记录，按周或月回看和下载。正文只保存在本机浏览器。
 
-### [去空行工具](http://www.esjson.com/delSpace.html)
+### [PDF 工具箱](https://www.ilovepdf.com/)
 
-在线删除文本空行的轻量工具，适合快速清理复制内容或 Markdown 草稿。
+用 iLovePDF 合并、拆分、压缩或转换 PDF。
 
-### [macOS 应用“已损坏，无法打开”解决方法](https://sysin.org/blog/macos-if-crashes-when-opening/)
+### [PDF 转 Markdown](https://pdf2md.morethan.io)
 
-汇总 macOS 应用因开发者验证或安全隔离属性而无法打开时的常见排查与处理方法。
+把 PDF 转成可编辑的 Markdown，方便整理论文笔记。
 
-### [SwitchResX 4.8.0](https://www.waitsun.com/serial/switchresx-4-8-0)
+### [Markdown 转 PDF](https://www.markdowntopdf.com)
 
-macOS 屏幕分辨率与显示模式管理工具，适合外接显示器调试。
+将 Markdown 文档排版并导出为 PDF。
 
-## 相关链接
+### [文本差异对比](https://www.jq22.com/textDifference)
 
-### [CQUtug/CQULogo](https://github.com/CQUtug/CQULogo)
+并排比较两段文字或代码，定位增删改动。
 
-重庆大学校徽与相关视觉素材仓库，适合在制作报告、海报或网站内容时查找规范资源。
+### [文本空行清理](http://www.esjson.com/delSpace.html)
 
-### [CQU-CTCMp](http://cquctcmp.com/)
+删除复制文本或 Markdown 草稿中的多余空行。
 
-重庆大学计算理论化学课题组主页，可用于查看课题组方向与成员信息。
+## 开发与系统
 
-## 写作与排版参考
+### [AI 编程技能库](https://github.com/mattpocock/skills)
 
-### [LaTeX 公式参考](https://www.cnblogs.com/1024th/p/11623258.html)
+查看 Matt Pocock 的调试、测试驱动开发与需求梳理示例。
 
-常用 LaTeX 数学公式与符号写法参考。
+### [macOS 应用故障排查](https://sysin.org/blog/macos-if-crashes-when-opening/)
 
-### [MathJax 公式参考](https://freeopen.github.io/mathjax/#er-ju-zhen-shi-yong-can-kao)
+排查应用提示“已损坏，无法打开”的常见原因。
 
-Markdown 与 MathJax 数学公式排版参考。
+### [显示器分辨率管理](https://www.waitsun.com/serial/switchresx-4-8-0)
 
-### [Emoji Cheat Sheet](https://www.dute.org/emoji-cheat-sheet)
+用 SwitchResX 4.8.0 调整 macOS 外接显示器的显示模式。
 
-常用 Emoji 名称与代码速查。
+## 院校资源
 
-### [Scribbr Citation Generator](https://www.scribbr.com/citation/generator/)
+### [计算理论化学课题组](http://cquctcmp.com/)
 
-在线生成和整理常见格式的参考文献。
+查看重庆大学 CQU-CTCMp 的研究方向和成员信息。
 
-## 地图与资料
+### [重庆大学校徽](https://github.com/CQUtug/CQULogo)
+
+从 CQULogo 获取报告、海报和网站所需的校徽素材。
+
+### [西北大学资料库](https://resour.nwu.icu)
+
+按课程查找教材与学习资料。
+
+## 地图
 
 ### [光污染地图](https://www.darkmap.cn/)
 
-查看区域光污染情况，适合观星和天文摄影前做地点判断。
+查看夜空亮度，挑选观星或天文摄影地点。
 
 ### [世界地图](https://bajiu.cn/ditu/)
 
-在线世界地图与区域信息查询。
-
-### [西北大学小型资料库](https://resour.nwu.icu)
-
-课程教材与学习资料索引。
+查询各国位置与地区信息。
