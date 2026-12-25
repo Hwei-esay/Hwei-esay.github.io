@@ -22,12 +22,12 @@ skills:
 
 # 网页项目可选填 role（个人职责）和 period（起止时间）。桌面项目与 Projects 共用 _data/desktop_apps.yml。
 projects:
-  - title: 凝聚态预印本日刊
+  - title: 凝聚态预印本日刊 · Condensed Matter Daily
     url: /daily-arXiv-ai-enhanced/
     role: ""
     period: ""
     detail: 改造 arXiv 阅读界面，支持按研究方向、关键词和日期范围筛选论文，对照中文解读与原文，跨日期收藏到本地书架。
-  - title: Paper Atlas
+  - title: 论文图谱 · Paper Atlas
     url: /tools/paper-atlas/
     detail: 从论文标题或 DOI 出发，用交互图谱展示关联文献，追溯基础工作与后续研究。
 

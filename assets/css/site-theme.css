@@ -97,6 +97,11 @@ body.site-page { margin:0; color:var(--text); background:var(--bg); font-family:
 .projects-heading nav { display:flex; flex-wrap:wrap; gap:10px clamp(16px,3vw,36px); }
 .projects-heading a { color:var(--link); border-bottom:1px solid var(--line-strong); padding-bottom:3px; }
 .projects-heading a:hover { color:white; border-color:currentColor; }
+.project-intro h2, .cv-body .cv-entry h3 { text-wrap:balance; }
+@media(max-width:480px) {
+  .projects-heading nav { display:grid; grid-template-columns:repeat(3,auto); justify-items:start; }
+  .projects-heading a:first-child { grid-column:span 2; }
+}
 .project-flow { display:grid; grid-template-columns:minmax(0,1.72fr) minmax(320px,1fr); gap:clamp(28px,4vw,68px); scroll-margin-top:32px; }
 .project-flow + .project-flow { margin-top:clamp(64px,8vw,110px); }
 .project-column { display:flex; flex-direction:column; gap:clamp(32px,4vw,60px); }

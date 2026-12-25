@@ -11,7 +11,7 @@ image: /assets/images/projects/arxiv-daily.webp
     <h1 id="projects-title">Projects</h1>
     <nav aria-label="跳转到项目">
       <a href="#arxiv">凝聚态预印本日刊 <span aria-hidden="true">↓</span></a>
-      <a href="#paper-atlas">Paper Atlas <span aria-hidden="true">↓</span></a>
+      <a href="#paper-atlas">论文图谱 <span aria-hidden="true">↓</span></a>
       {% for app in site.data.desktop_apps %}
         <a href="#{{ app.id }}">{{ app.title }} <span aria-hidden="true">↓</span></a>
       {% endfor %}
@@ -21,7 +21,7 @@ image: /assets/images/projects/arxiv-daily.webp
     <div class="project-column project-info">
       <header class="project-intro">
         <p class="project-label">arXiv / cond-mat</p>
-        <h2 id="arxiv-title"><a href="{{ arxiv.url | relative_url }}">凝聚态预印本日刊</a></h2>
+        <h2 id="arxiv-title"><a href="{{ arxiv.url | relative_url }}">凝聚态预印本日刊 · Condensed Matter Daily</a></h2>
         <p>每天按研究方向整理 arXiv 凝聚态预印本。用关注词筛选新论文，先读一句话速览，再对照英文摘要和原文。感兴趣的论文可以跨日期收藏在本机书架。</p>
         <div class="project-links">
           <a href="{{ arxiv.url | relative_url }}">打开日刊 <span aria-hidden="true">↗</span></a>
@@ -54,7 +54,7 @@ image: /assets/images/projects/arxiv-daily.webp
     <div class="project-column project-info">
       <header class="project-intro">
         <p class="project-label">OpenAlex / 文献图谱</p>
-        <h2 id="atlas-title"><a href="{{ '/tools/paper-atlas/' | relative_url }}">Paper Atlas</a></h2>
+        <h2 id="atlas-title"><a href="{{ '/tools/paper-atlas/' | relative_url }}">论文图谱 · Paper Atlas</a></h2>
         <p>输入论文标题或 DOI，从一篇论文出发，追溯基础文献和后续研究。选中图谱中的连线，可以查看两篇论文共同引用了哪些文献，以及哪些后续工作同时引用了它们。</p>
         <div class="project-links">
           <a href="{{ '/tools/paper-atlas/' | relative_url }}">打开图谱 <span aria-hidden="true">↗</span></a>
