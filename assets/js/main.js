@@ -136,14 +136,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const article = document.querySelector(".article-content");
 
   if (toc && article) {
-    const headings = [...article.querySelectorAll("h2, h3")];
+    const headings = [...document.querySelectorAll("#note-title, .article-content :is(h1,h2,h3)")];
     if (headings.length === 0) {
       toc.innerHTML = '<span class="muted">no sections</span>';
     } else {
       const list = document.createElement("ol");
       headings.forEach((heading, index) => {
-        if (!heading.id) heading.id = `section-${index + 1}`;
+        if (!heading.id || document.getElementById(heading.id) !== heading) {
+          let id = `section-${index + 1}`;
+          while (document.getElementById(id)) id += "-";
+          heading.id = id;
+        }
         const item = document.createElement("li");
+        item.dataset.level = heading.tagName.slice(1);
         if (heading.tagName === "H3") item.className = "toc-subitem";
         const link = document.createElement("a");
         link.href = `#${heading.id}`;
@@ -154,14 +159,51 @@ document.addEventListener("DOMContentLoaded", () => {
       toc.replaceChildren(list);
 
       const tocLinks = [...toc.querySelectorAll("a")];
-      const observer = new IntersectionObserver((entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (!visible) return;
-        tocLinks.forEach((link) => link.classList.toggle("is-current", link.hash === `#${visible.target.id}`));
-      }, { rootMargin: "-10% 0px -75%", threshold: 0 });
-      headings.forEach((heading) => observer.observe(heading));
+      const outline = toc.closest("details");
+      if (outline) {
+        const narrow = matchMedia("(max-width: 850px)");
+        const setLayout = () => { outline.open = !narrow.matches; };
+        setLayout();
+        outline.hidden = false;
+        narrow.addEventListener("change", setLayout);
+        toc.addEventListener("click", event => {
+          if (narrow.matches && event.target.closest("a")) outline.open = false;
+        });
+        outline.addEventListener("keydown", event => {
+          if (event.key === "Escape" && outline.open) {
+            outline.open = false;
+            outline.querySelector("summary").focus();
+          }
+        });
+      }
+
+      // Use the last heading above the reading line, including between long sections.
+      let current = -1;
+      function trackSection() {
+        const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        let index = headings.length - 1;
+        while (!atEnd && index > 0 && headings[index].getBoundingClientRect().top > Math.max(100, innerHeight * .2)) index--;
+        if (current === index) return;
+        if (current >= 0) {
+          tocLinks[current].removeAttribute("aria-current");
+          tocLinks[current].classList.remove("is-current");
+        }
+        current = index;
+        const link = tocLinks[index];
+        link.setAttribute("aria-current", "location");
+        link.classList.add("is-current");
+        if (outline?.open && toc.scrollHeight > toc.clientHeight) {
+          const bounds = toc.getBoundingClientRect();
+          const rect = link.getBoundingClientRect();
+          if (rect.top < bounds.top || rect.bottom > bounds.bottom) {
+            toc.scrollTop += rect.top - bounds.top - toc.clientHeight / 2;
+          }
+        }
+      }
+      trackSection();
+      window.addEventListener("scroll", trackSection, { passive: true });
+      window.addEventListener("resize", trackSection);
+      window.addEventListener("load", trackSection);
     }
   }
 

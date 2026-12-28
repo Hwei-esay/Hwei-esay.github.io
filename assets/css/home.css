@@ -78,6 +78,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offse
 .footer{padding:24px}
 }
 
+@media(max-width:480px){
+  .header{flex-direction:column;gap:16px}
+  .brand{max-width:none}
+  .header nav{width:100%;justify-content:space-between;gap:10px}
+  .hero{padding-top:44px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 
 }

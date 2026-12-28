@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<div class="note-reader">
+  <aside class="note-side">
+    <a class="note-back" href="{{ '/notes/' | relative_url }}" lang="en">← Notes</a>
+    <details class="note-outline" open hidden>
+      <summary>目录 <span lang="en">Contents</span></summary>
+      <nav id="article-toc" aria-label="文章目录"></nav>
+    </details>
+  </aside>
+  <article class="note-paper" aria-labelledby="note-title">
+    <header>
+      {% include note-byline.html entry=page %}
+      <h1 id="note-title">{{ page.title | escape }}</h1>
+      {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+    </header>
+    {% if page.image %}
+    <figure class="note-cover">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" fetchpriority="high" width="1800" height="900">
+      {% if page.caption %}<figcaption>{{ page.caption | escape }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+    <div class="prose article-content">{{ content }}</div>
+    <footer>
+      <a href="{{ '/notes/' | relative_url }}">← 全部笔记</a>
+      <a href="#note-title">回到开头 ↑</a>
+    </footer>
+  </article>
+</div>

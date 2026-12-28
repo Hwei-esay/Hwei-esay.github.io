@@ -89,6 +89,12 @@ body.site-page { margin:0; color:var(--text); background:var(--bg); font-family:
   .tool-page .page-shell { width:calc(100% - 32px); }
 }
 @media(max-width:800px) { .tool-worktime .sidebar { position:static; } }
+@media(max-width:480px) {
+  .site-page .unified-header { flex-direction:column; gap:16px; }
+  .site-page .unified-header .site-brand { max-width:none; }
+  .site-page .unified-header .site-nav { width:100%; justify-content:space-between; gap:10px; }
+  .site-page .unified-header .site-nav a { padding:0; }
+}
 
 /* Projects: independent columns keep the original screenshot proportions. */
 .projects { max-width:1380px; margin:auto; padding:clamp(36px,5vw,72px) 5% 90px; }

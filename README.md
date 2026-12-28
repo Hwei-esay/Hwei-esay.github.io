@@ -46,10 +46,17 @@ ruby scripts/validate_site_structure.rb
 
 ## 内容目录
 
+- `_notes/`：Notes 图文博客，每篇笔记使用独立 Markdown 文件
 - `_tutorials/`：保留的教程源文件，不对外发布
 - `_data/sections.yml`：站点 section registry，集中维护导航、集合入口和首页展示数量
 - `tools/`：随网站发布的独立研究工具
 - `CONTEXT.md`：仓库领域语言，方便后续人工和 AI agent 理解架构
+
+## 发布 Notes
+
+参考 `_notes/interference.md` 新建 `_notes/英文短名.md`，发布地址为 `/notes/英文短名/`。填写 `title`、`date`、`description`，可选 `topic`、`image`、`image_alt` 和 `caption`。列表按日期倒序排列。题图推荐 2:1，图和视频放进 `assets/notes/英文短名/`，正文引用站内资源时使用 `relative_url`。
+
+标题自动作为一级标题，正文用 `##` 和 `###` 分节。目录收录 H1 至 H3，较小屏幕上点「目录」展开。视频使用原生播放控件，配封面和文字说明。
 
 ## 发布研究简报
 
