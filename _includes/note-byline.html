@@ -1,0 +1,4 @@
+<div class="note-meta">
+  <time datetime="{{ include.entry.date | date_to_xmlschema }}">{{ include.entry.date | date: "%Y.%m.%d" }}</time>
+  {% if include.entry.topic %}<span>{{ include.entry.topic | escape }}</span>{% endif %}
+</div>

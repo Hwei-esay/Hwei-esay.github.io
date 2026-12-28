@@ -8,6 +8,12 @@
   url: "/projects/"
   description: "研究与开发项目"
   nav: true
+- key: notes
+  title: "Notes"
+  url: "/notes/"
+  description: "研究、代码与日常观察的图文笔记"
+  collection: "notes"
+  nav: true
 - key: tutorials
   title: "教程"
   url: "/tutorials/"

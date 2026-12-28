@@ -36,12 +36,21 @@ social:
 
 # 自定义集合，用来区分不同内容形态
 collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
   tutorials:
     output: false
     permalink: /tutorials/:name/
 
 # 默认 front matter，减少重复配置
 defaults:
+  - scope:
+      path: ""
+      type: "notes"
+    values:
+      layout: "journal"
+      section: "notes"
   - scope:
       path: ""
       type: "tutorials"

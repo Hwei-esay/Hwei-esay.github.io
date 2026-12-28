@@ -1,0 +1,32 @@
+---
+layout: default
+title: Notes
+permalink: /notes/
+section: notes
+collection_key: notes
+description: 研究、代码与日常观察的图文笔记。
+---
+<section class="notes-index" aria-labelledby="notes-title">
+  <header class="notes-heading">
+    <h1 id="notes-title">Notes</h1>
+    <p>研究、代码与日常观察</p>
+  </header>
+  {% assign entries = site.notes | sort: 'date' | reverse %}
+  {% for entry in entries %}
+  <article>
+    <a class="note-entry" href="{{ entry.url | relative_url }}">
+      {% if entry.image %}
+      <img src="{{ entry.image | relative_url }}" alt="{{ entry.image_alt | escape }}" width="1800" height="900"{% unless forloop.first %} loading="lazy"{% endunless %}>
+      {% endif %}
+      <div>
+        {% include note-byline.html entry=entry %}
+        <h2>{{ entry.title | escape }}</h2>
+        <p>{{ entry.description | escape }}</p>
+        <span class="note-read">阅读全文 <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+  </article>
+  {% else %}
+  <p>暂无笔记。</p>
+  {% endfor %}
+</section>
