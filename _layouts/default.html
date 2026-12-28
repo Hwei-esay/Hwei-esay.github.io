@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="{{ '/assets/css/site-theme.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% if page.section == 'notes' %}
-    <link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/notes.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% endif %}
     <script>
       window.MathJax = {
