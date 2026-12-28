@@ -120,7 +120,7 @@
 .note-paper .prose pre code { font-size: 14px; }
 .note-paper .highlight .k, .note-paper .highlight .kn { color: #aacee1; }
 .note-paper .highlight .nf, .note-paper .highlight .mi { color: #dad292; }
-.note-paper .prose th, .note-paper .prose td { min-width: 0; width: 25%; font-size: .9em; white-space: nowrap; }
+.note-paper .prose th, .note-paper .prose td { min-width: 0; font-size: .9em; white-space: nowrap; }
 .note-paper footer { border-top: 1px solid var(--line); margin-top: 42px; padding-top: 24px; color: var(--link); font-size: 15px; }
 .note-paper footer a:hover, .note-back:hover { text-decoration: underline; text-underline-offset: 5px; }
 @media (max-width: 850px) {
@@ -162,6 +162,6 @@
   .note-paper header p, .note-paper .prose { font-size: 16px; }
   .note-paper .prose h2 { font-size: 1.38em; }
   .note-paper figcaption { font-size: 13px; }
-  .note-paper .prose th, .note-paper .prose td { padding: 7px 9px; }
+  .note-paper .prose th, .note-paper .prose td { padding: 8px 6px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
